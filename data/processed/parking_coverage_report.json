@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-05T17:07:18.977275+00:00",
-  "note": "Each mapped centerline is counted once. A block-specific rule has matched endpoints. Street-level evidence includes citywide baselines and ownership. Unresolved segments may have individual mapped parking spaces or incomplete source rows.",
+  "generated_at_utc": "2026-12-05T22:37:35.542408+00:00",
+  "note": "Each mapped centerline is counted once. A block-specific rule has matched endpoints or official segment-level GIS classification. Street-level evidence includes citywide baselines and ownership. Unresolved segments may have individual mapped parking spaces or incomplete source rows.",
   "municipalities": {
     "somerville": {
       "resident_permit_required": 1013,
@@ -18,6 +18,18 @@
     },
     "cambridge": {
       "unknown": 2643
+    },
+    "brookline": {
+      "unknown": 1723
+    },
+    "boston": {
+      "unknown": 16706
+    },
+    "revere": {
+      "resident_permit_time_restricted": 1059,
+      "resident_permit_required": 285,
+      "unknown": 350,
+      "private_rules_apply": 17
     }
   },
   "segment_rule_coverage": {
@@ -38,7 +50,26 @@
       "street_level_evidence_only": 0,
       "unresolved": 2643,
       "total_segments": 2643
+    },
+    "brookline": {
+      "block_specific_rule": 0,
+      "street_level_evidence_only": 0,
+      "unresolved": 1723,
+      "total_segments": 1723
+    },
+    "boston": {
+      "block_specific_rule": 0,
+      "street_level_evidence_only": 0,
+      "unresolved": 16706,
+      "total_segments": 16706
+    },
+    "revere": {
+      "block_specific_rule": 1361,
+      "street_level_evidence_only": 0,
+      "unresolved": 350,
+      "total_segments": 1711
     }
   },
+  "segments_with_active_meter_evidence": 1249,
   "cambridge_segments_with_active_meter_evidence": 343
 }

@@ -81,11 +81,11 @@ def test_public_parking_facilities_have_valid_shared_grain_and_sources():
     features = facilities["features"]
     ids = [feature["properties"]["FACILITY_ID"] for feature in features]
 
-    assert len(features) == 38
+    assert len(features) == 86
     assert len(ids) == len(set(ids))
     assert Counter(
         feature["properties"]["MUNICIPALITY"] for feature in features
-    ) == {"Cambridge": 11, "Somerville": 20, "Medford": 7}
+    ) == {"Boston": 32, "Brookline": 16, "Cambridge": 11, "Somerville": 20, "Medford": 7}
     assert Counter(
         feature["properties"]["FACILITY_TYPE"]
         for feature in features
@@ -107,8 +107,8 @@ def test_public_parking_facilities_have_valid_shared_grain_and_sources():
         for feature in features
     )
     assert all(
-        -71.20 < feature["geometry"]["coordinates"][0] < -70.95
-        and 42.30 < feature["geometry"]["coordinates"][1] < 42.50
+        -71.22 < feature["geometry"]["coordinates"][0] < -70.95
+        and 42.22 < feature["geometry"]["coordinates"][1] < 42.50
         for feature in features
     )
     by_id = {feature["properties"]["FACILITY_ID"]: feature for feature in features}

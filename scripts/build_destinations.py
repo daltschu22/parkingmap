@@ -14,7 +14,7 @@ from urllib.request import urlopen
 
 SOURCE = "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer/0"
 OUTPUT = Path(__file__).resolve().parents[1] / "data/processed/destinations.json.gz"
-CITIES = ("Cambridge", "Medford", "Somerville")
+CITIES = ("Boston", "Brookline", "Cambridge", "Medford", "Revere", "Somerville")
 STATIONS = "https://api-v3.mbta.com/stops?filter%5Blocation_type%5D=1"
 RESTAURANTS = "https://data.somervillema.gov/resource/nneb-s3f7.json"
 FIELDS = "OBJECTID,FULL_NUMBER_STANDARDIZED,STREET_NAME,GEOGRAPHIC_TOWN,POSTCODE,BUILDING_NAME"
@@ -62,7 +62,7 @@ def download_city(city):
             label = f"{number} {street.title()}"
             geom = feature["geometry"]
             point = (round(geom["y"], 6), round(geom["x"], 6))
-            if not (42.3 < point[0] < 42.5 and -71.24 < point[1] < -71.05):
+            if not (42.22 < point[0] < 42.50 and -71.24 < point[1] < -70.95):
                 raise ValueError(f"Unexpected coordinates in {city}: {point}")
             key = (label, str(row["POSTCODE"] or "")[:5])
             addresses[key].add(point)

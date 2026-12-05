@@ -1,12 +1,14 @@
 {
   "type": "FeatureCollection",
   "properties": {
-    "generated_at_utc": "2026-12-05T17:03:33.310998+00:00",
-    "feature_count": 38,
+    "generated_at_utc": "2026-12-05T20:42:57.281896+00:00",
+    "feature_count": 86,
     "municipality_counts": {
       "Cambridge": 11,
       "Somerville": 20,
-      "Medford": 7
+      "Medford": 7,
+      "Brookline": 16,
+      "Boston": 32
     },
     "sources": {
       "cambridge": {
@@ -246,6 +248,22 @@
             "Municipal and Business"
           ]
         }
+      },
+      "brookline_lots": {
+        "url": "https://services1.arcgis.com/Oknk0tvfHOElpgGU/arcgis/rest/services/Public_Parking_Feeder_Map_New_WFL1/FeatureServer/3/query",
+        "where": "1=1",
+        "fetched_at_utc": "2026-12-05T20:41:46.942758+00:00",
+        "bytes": 14297,
+        "sha256": "bb27806b914151c417f48912a307e3ef37ac1ad6973dd792a6686fb2c852a15d",
+        "feature_count": 16
+      },
+      "boston_lots": {
+        "url": "https://gisportal.boston.gov/arcgis/rest/services/BTD/Cartegraph_BTD_readonly/MapServer/35/query",
+        "where": "1=1",
+        "fetched_at_utc": "2026-12-05T20:42:43.431226+00:00",
+        "bytes": 25285,
+        "sha256": "e485a3ef9c6d7d45ec4ee1143f07d9fb069cd02ecc39987e6750a8245e18c096",
+        "feature_count": 36
       }
     },
     "note": "Facilities are public parking locations, not a promise that a space is currently available. Posted rates, hours, permits, temporary closures, and other restrictions control."
@@ -1437,6 +1455,1494 @@
         "SOURCE_URL": "https://www.medfordma.org/departments/parking",
         "DETAILS_URL": "https://www.medfordma.org/fs/resource-manager/view/4f346969-fbba-4806-aa85-89ad87466fd6",
         "SOURCE_FORMAT": "official-geopdf-map",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.126991,
+          42.34485
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1215",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Fuller Street (EV*)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Between Harvard St and Centre St",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (4 hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 50,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Available",
+        "SPECIAL_RESTRICTIONS": "10 overnight guest spaces (permit/fee required); 3 overnight rental spaces; 1292-1295 rentals",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.121376,
+          42.343929
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1216",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "John Street Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Across street from Lot 3",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (3hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 14,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "14 overnight rental spaces; 1336-1349 rentals",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.122425,
+          42.343976
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1217",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Babcock Street (EV) Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Babcock St and John St (enter on John St)",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (3hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 65,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Available",
+        "SPECIAL_RESTRICTIONS": "18 overnight guest spaces (permit/fee required); 47 overnight rental spaces; 1368-1414 rentals",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.123127,
+          42.342574
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1218",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Centre Street East (EV)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Smaller lot across from Lot 2",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (4hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 143,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Available",
+        "SPECIAL_RESTRICTIONS": "20 overnight guest spaces (permit/fee required); 10 overnight rental spaces; 1221-1230 rentals",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.123869,
+          42.34202
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1219",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Centre Street West",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Larger lot behind CVS at 25-39 Centre St",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (4hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 56,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "56 overnight rental spaces",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.121453,
+          42.341262
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1220",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Courtyard Mariott Hotel",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "40 Webster Street",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (3hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 13,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "13 overnight guest spaces (permit/fee required); 1415-1427 guest",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.122516,
+          42.335049
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1221",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "School Street Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Across from Brookline Public Library (Main)",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (3hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 24,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "14 overnight rental spaces; 1494-1507 rentals",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.118217,
+          42.333667
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1222",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Kent & Webster (EV*) Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Behind Starbucks at 15 Harvard St, near Lot 7",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (3hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 39,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Available",
+        "SPECIAL_RESTRICTIONS": "16 overnight guest spaces (permit/fee required); 23 overnight rental spaces; 1550-1572 rentals",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.117288,
+          42.333077
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1223",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Kent & Station Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Between 21 and 33 Kent Street, near Lot 6",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (13hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 45,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "11 overnight rental spaces",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.120062,
+          42.334327
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1224",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Town Hall Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "333 Washington St",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (3hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 42,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.127121,
+          42.331496
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1225",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Brookline Hills MBTA",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "46 Tappan St",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (13hr limit, Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 10,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.144262,
+          42.337336
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1226",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Beacon Street Median",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "1806-1856 Beacon Street",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 24,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "16 overnight rental spaces",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.14302,
+          42.337588
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1227",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Beacon Street Median",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "1806-1856 Beacon Street",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 23,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "23 overnight guest spaces (permit/fee required)",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.111761,
+          42.344806
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1228",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Beacon Street Median",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Between Hawes St and Borland St",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 11,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.129275,
+          42.339912
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1229",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Beacon Street Median",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Inbound side of Beacon from 1539-1443",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": 76,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "60 overnight rental spaces",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.116907,
+          42.332744
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "brookline:lot-1230",
+        "MUNICIPALITY": "Brookline",
+        "NAME": "Station Street Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Station Street facing Brookline Village T",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "Town of Brookline",
+        "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+        "PARKING_REGULATIONS": "Metered town parking lot (Mon\u2013Sat 8:00 a.m.\u20138:00 p.m., $2.00/hr; free Sundays & holidays). Brookline prohibits overnight street parking 2:00\u20136:00 a.m.",
+        "TOTAL_SPACES": null,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in town GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+        "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+        "SOURCE_URL": "https://www.brooklinema.gov/170/Parking",
+        "DETAILS_URL": "https://www.brooklinema.gov/170/Parking",
+        "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.128713,
+          42.287492
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-8-1",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 8 (Roslindale)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "10 Tafthill Ter, Roslindale, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 92,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.083182,
+          42.329139
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-28-2",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 28 (Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "44 Warren/Ziegler, Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 25,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.132549,
+          42.352054
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-3-3",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 3 (Allston-Brighton)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "115 Harvard Ave, Allston-Brighton, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 60,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.060655,
+          42.302407
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-20-4",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 20 (Dorchester)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "191 Adams St, Dorchester, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 22,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.112228,
+          42.318098
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-32-5",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 32 (Jamaica Plain)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "490 Centre St, Jamaica Plain, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 33,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.066975,
+          42.306663
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-15-6",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 15 (Dorchester)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "254 Bowdoin St, Dorchester, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 18,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.156226,
+          42.285724
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-34-7",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 34 (West Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "1891 Centre St, West Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 18,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.154137,
+          42.285594
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-10-8",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 10 (West Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "39 Corey St, West Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 53,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.067079,
+          42.318108
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-22-9",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 22 (Dorchester)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "730 Dudley St, Dorchester, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 12,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.03772,
+          42.375601
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-26-10",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 26 (East Boston)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "36 Bennington St, East Boston, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 26,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.083864,
+          42.309163
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-23-11",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 23 (Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "20 Georgia St, Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 40,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.107254,
+          42.322192
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-7-12",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 7 (Jamaica Plain)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "350 Centre St, Jamaica Plain, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 24,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.072209,
+          42.291304
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-17-13",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 17 (Dorchester)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "575 Washington St, Dorchester, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 42,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.037642,
+          42.374856
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-5-14",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 5 (East Boston)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "166 London St, East Boston, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 35,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.046575,
+          42.336421
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-18-15",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 18 (South Boston)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "450 West Broadway, South Boston, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 60,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.038405,
+          42.335905
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-21-16",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 21 (South Boston)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "650 East Broadway, South Boston, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 22,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.083899,
+          42.331298
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-1-17",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 1 (Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "30 Ruggles St, Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 72,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.152779,
+          42.349673
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-2-18",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 2 (Allston-Brighton)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "398 Market St, Allston-Brighton, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 42,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.037212,
+          42.374379
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-4-19",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 4 (East Boston)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "40 Porter St, East Boston, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 35,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.115133,
+          42.311335
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-6-20",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 6 (Jamaica Plain)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "737 Centre St, Jamaica Plain, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 103,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.124837,
+          42.255525
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-11-21",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 11 (Hyde Park)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "1269 Hyde Park Ave, Hyde Park, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 8,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.123121,
+          42.256628
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-12-22",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 12 (Hyde Park)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "37 Winthorp St, Hyde Park, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 135,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.09268,
+          42.268813
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-13-23",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 13 (Mattapan)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "451 River St, Mattapan, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 90,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.095273,
+          42.268707
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-14-24",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 14 (Mattapan)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "23 Fiarway St, Mattapan, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 40,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.066139,
+          42.318115
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-16-25",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 16 (Dorchester)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "8 Belden St, Dorchester, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 32,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.065358,
+          42.318183
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-19-26",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 19 (Dorchester)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "16 Hamlet St, Dorchester, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 100,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.09884,
+          42.315656
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-24-27",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 24 (Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "3087 Washington St, Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 15,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.075958,
+          42.324471
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-27-28",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 27 (Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "25 Blue Hill Ave, Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 18,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.076311,
+          42.326446
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-30-29",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 30 (Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "353 Dudley St, Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 28,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.071615,
+          42.289576
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-31-30",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 31 (Dorchester)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "629 Washington St, Dorchester, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 24,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.097295,
+          42.316518
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-33-31",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 33 (Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "3042 Washington St, Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 39,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.088248,
+          42.330404
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "boston:lot-25-32",
+        "MUNICIPALITY": "Boston",
+        "NAME": "Municipal Lot 25 (Roxbury)",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "14 Roxbury St, Roxbury, Boston, MA",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Boston (BTD)",
+        "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+        "PARKING_REGULATIONS": "Boston municipal neighborhood parking lot. Check posted meter hours, rates, and time limits; municipal meters are free on Sundays and holidays.",
+        "TOTAL_SPACES": 12,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in BTD GIS",
+        "SPECIAL_RESTRICTIONS": "",
+        "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+        "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+        "SOURCE_URL": "https://www.boston.gov/departments/transportation",
+        "DETAILS_URL": "https://www.boston.gov/departments/transportation",
+        "SOURCE_FORMAT": "arcgis-mapserver-geojson",
         "SOURCE_CONFIDENCE": "high"
       }
     }

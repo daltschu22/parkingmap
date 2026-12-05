@@ -151,3 +151,46 @@ test('stayWarnings flags upcoming permit cutoffs, midnight lot closures, and too
     assert.equal(warn3.tooShort, true);
     assert.ok(warn3.warnings.some(w => w.includes('30 min limit')));
 });
+
+test('Brookline overnight ban, Boston tow-away, and Revere multi-window permit schedules work', () => {
+    const brooklineMeter = {
+        kind: 'meter',
+        city: 'Brookline',
+        name: 'Harvard St',
+        rate: '2.00',
+        meter_schedule: [{ days: [1, 2, 3, 4, 5, 6], window: [480, 1200] }],
+        permit_window: [120, 360],
+        free_sunday: true,
+        free_holidays: true
+    };
+    assert.equal(visitor.visitorEligible(brooklineMeter, arrival.parseArrival('2026-06-16T21:00')), true);
+    assert.equal(visitor.noMeterFee(brooklineMeter, arrival.parseArrival('2026-06-16T21:00')), true);
+    assert.equal(visitor.visitorEligible(brooklineMeter, arrival.parseArrival('2026-06-17T02:30')), false);
+    const bkWarn = visitor.stayWarnings(brooklineMeter, arrival.parseArrival('2026-06-17T01:30'), 120);
+    assert.ok(bkWarn.warnings.some(w => w.includes('Overnight ban starts at 2am')));
+
+    const bostonTowMeter = {
+        kind: 'meter',
+        city: 'Boston',
+        name: 'Boylston St',
+        meter_schedule: [{ days: [1, 2, 3, 4, 5], window: [570, 960] }],
+        closures: [{ day: 2, months: [], weeks: [], window: [960, 1080] }],
+        free_sunday: true,
+        free_holidays: true
+    };
+    assert.equal(visitor.visitorEligible(bostonTowMeter, arrival.parseArrival('2026-06-16T16:30')), false);
+    const bosWarn = visitor.stayWarnings(bostonTowMeter, arrival.parseArrival('2026-06-16T15:30'), 120);
+    assert.ok(bosWarn.warnings.some(w => w.includes('Tow-away starts at 4pm')));
+
+    const revereDouble = {
+        kind: 'sunday',
+        city: 'Revere',
+        name: 'Beach St',
+        permit_schedule: { days: [0, 1, 2, 3, 4, 5, 6], windows: [[0, 360], [420, 720]], holidays_excluded: true },
+        free_holidays: true
+    };
+    assert.equal(visitor.visitorEligible(revereDouble, arrival.parseArrival('2026-06-16T02:00')), false);
+    assert.equal(visitor.visitorEligible(revereDouble, arrival.parseArrival('2026-06-16T09:00')), false);
+    assert.equal(visitor.visitorEligible(revereDouble, arrival.parseArrival('2026-06-16T14:00')), true);
+    assert.equal(visitor.visitorEligible(revereDouble, arrival.parseArrival('2026-11-26T09:00')), true); // Holiday
+});

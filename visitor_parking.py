@@ -82,7 +82,7 @@ def parse_max_minutes(text: str | None) -> int | None:
     value = int(match.group(1))
     unit = match.group(2)
     minutes = value * 60 if unit.startswith("h") else value
-    return minutes if 5 <= minutes <= 720 else None
+    return minutes if 5 <= minutes <= 840 else None
 
 
 def meter_schedule(hours: str | None) -> list[dict] | None:
@@ -133,6 +133,14 @@ def facility_meter_schedule(municipality: str, regulations: str) -> tuple[list[d
         spans = [time_window(m) for m in SPAN_FLEX.finditer(text)]
         if spans:
             return [{"days": [1, 2, 3, 4, 5, 6], "window": spans[0]}], True, True
+
+    if municipality == "Brookline" and "metered" in low:
+        spans = [time_window(m) for m in SPAN_FLEX.finditer(text)]
+        if spans:
+            return [{"days": [1, 2, 3, 4, 5, 6], "window": spans[0]}], True, True
+
+    if municipality == "Boston" and "free on sundays" in low:
+        return None, True, True
 
     return None, False, False
 
@@ -476,6 +484,226 @@ def cambridge_options(features, source):
             **({"max_minutes": max_min} if max_min is not None else {}),
             source=source,
             citation="Cambridge meter inventory",
+        )
+
+
+_BOSTON_DAY_MASKS = {
+    "MON-SAT": [1, 2, 3, 4, 5, 6],
+    "MON-FRI": [1, 2, 3, 4, 5],
+    "SAT": [6],
+    "SUN-SAT": [0, 1, 2, 3, 4, 5, 6],
+    "SUN": [0],
+}
+
+_DIR_LABELS = {
+    "N": "North side",
+    "S": "South side",
+    "E": "East side",
+    "W": "West side",
+    "NE": "NE side",
+    "NW": "NW side",
+    "SE": "SE side",
+    "SW": "SW side",
+}
+
+
+def boston_pay_policy_schedule(pay_policy: str | None) -> tuple[list[dict] | None, int | None, bool]:
+    """Parse Boston IPS pay_policy into (meter_schedule, max_minutes, free_sunday)."""
+    if not (pay_policy or "").strip():
+        return None, None, True
+    schedule: list[dict] = []
+    max_minutes: int | None = None
+    includes_sunday = False
+    for clause in pay_policy.split(","):
+        clause = clause.strip()
+        if not clause:
+            continue
+        match = re.match(
+            rf"^{CLOCK}\s*-\s*{CLOCK}\s+([A-Z-]+)\s+\$[\d.]+\s+(\d+)$",
+            clause,
+            re.I,
+        )
+        if not match:
+            return None, max_minutes, not includes_sunday
+        days_key = match.group(7).upper()
+        days = _BOSTON_DAY_MASKS.get(days_key)
+        if not days:
+            return None, max_minutes, not includes_sunday
+        if 0 in days:
+            includes_sunday = True
+        start = _to_minutes(match.group(1), match.group(2), match.group(3))
+        end = _to_minutes(match.group(4), match.group(5), match.group(6))
+        if end == 0 and match.group(4) == "12" and match.group(6).lower() == "a":
+            end = 1440
+        schedule.append({"days": days, "window": [start, end]})
+        mins = int(match.group(8))
+        if 5 <= mins <= 840 and (max_minutes is None or mins < max_minutes):
+            max_minutes = mins
+    return (schedule or None), max_minutes, (not includes_sunday)
+
+
+def boston_tow_away_closures(tow_away: str | None) -> list[dict]:
+    """Parse Boston meter tow_away strings (e.g. '04:00PM-06:00PM MON-FRI') into closures."""
+    if not (tow_away or "").strip():
+        return []
+    closures: list[dict] = []
+    for clause in tow_away.split(","):
+        match = re.match(rf"^\s*{CLOCK}\s*-\s*{CLOCK}\s+([A-Z-]+)\s*$", clause.strip(), re.I)
+        if not match:
+            continue
+        days = _BOSTON_DAY_MASKS.get(match.group(7).upper())
+        if not days:
+            continue
+        window = [
+            _to_minutes(match.group(1), match.group(2), match.group(3)),
+            _to_minutes(match.group(4), match.group(5), match.group(6)),
+        ]
+        for day in days:
+            closures.append({"day": day, "months": [], "weeks": [], "window": window})
+    return closures
+
+
+def boston_options(features, source):
+    """Aggregate active Boston meters by block, curb side, and policy."""
+    groups: dict[tuple, list[tuple[dict, float, float]]] = defaultdict(list)
+    for feature in features:
+        props = feature["properties"]
+        if str(props.get("STATUS", "")).casefold() != "in service":
+            continue
+        lon, lat = feature["geometry"]["coordinates"][:2]
+        key = (
+            props.get("MATCHED_SEGMENT_ID") or f"{props.get('STNAME')}|{props.get('BLOCK')}",
+            props.get("SIDE_OF_STREET") or "",
+            props.get("PAY_POLICY") or "",
+            props.get("TOW_AWAY") or "",
+        )
+        groups[key].append((props, lat, lon))
+
+    for items in groups.values():
+        props = items[0][0]
+        count = len(items)
+        avg_lat = round(sum(item[1] for item in items) / count, 6)
+        avg_lon = round(sum(item[2] for item in items) / count, 6)
+        side = _DIR_LABELS.get((props.get("SIDE_OF_STREET") or "").upper(), "")
+        zone = props.get("PAY_BY_PHONE_ZONE")
+        where_parts = [side] if side else []
+        where_parts.append(
+            f"{count} meters on this block" if count > 1 else f"Meter {props['SPACE_ID']}"
+        )
+        if zone:
+            where_parts.append(f"Zone {zone}")
+        m_sched, max_min, free_sunday = boston_pay_policy_schedule(props.get("PAY_POLICY"))
+        closures = boston_tow_away_closures(props.get("TOW_AWAY"))
+        rule_parts = [v for v in (props.get("MAX_TIME"), props.get("OPERATION_HOURS")) if v]
+        rule_parts.append("Rates vary by zone ($1.25–$3.75/hr)")
+        extra: dict = {}
+        if m_sched:
+            extra["meter_schedule"] = m_sched
+        if max_min is not None:
+            extra["max_minutes"] = max_min
+        if closures:
+            extra["closure"] = closures[0]
+            extra["closures"] = closures
+            extra["restrictions"] = f"Tow-away zone: {props['TOW_AWAY']}."
+        yield dict(
+            kind="meter",
+            name=props.get("MATCHED_STREET") or props.get("STNAME") or "Boston meter",
+            city="Boston",
+            point=[avg_lat, avg_lon],
+            where=" · ".join(where_parts),
+            space_count=count,
+            rule=" · ".join(rule_parts),
+            free_sunday=free_sunday,
+            free_holidays=True,
+            **extra,
+            source=source,
+            citation="Boston BTD meter inventory",
+        )
+
+
+def brookline_options(features, source):
+    """Aggregate active public Brookline meters by block and tariff."""
+    groups: dict[tuple, list[tuple[dict, float, float]]] = defaultdict(list)
+    for feature in features:
+        props = feature["properties"]
+        if props.get("PERMIT_ONLY") or str(props.get("STATUS", "")).casefold() != "in service":
+            continue
+        lon, lat = feature["geometry"]["coordinates"][:2]
+        key = (
+            props.get("MATCHED_SEGMENT_ID") or props.get("BLOCK") or props["SPACE_ID"],
+            props.get("RATE_DESC") or props.get("OPERATION_HOURS") or "",
+        )
+        groups[key].append((props, lat, lon))
+
+    for items in groups.values():
+        props = items[0][0]
+        count = len(items)
+        avg_lat = round(sum(item[1] for item in items) / count, 6)
+        avg_lon = round(sum(item[2] for item in items) / count, 6)
+        where = (
+            f"{count} meter spaces on this block"
+            if count > 1
+            else f"Meter {props['SPACE_ID']}"
+        )
+        max_min = parse_max_minutes(props.get("MAX_TIME"))
+        m_sched = meter_schedule(props.get("OPERATION_HOURS"))
+        yield dict(
+            kind="meter",
+            name=props.get("MATCHED_STREET") or "Brookline meter",
+            city="Brookline",
+            point=[avg_lat, avg_lon],
+            where=where,
+            space_count=count,
+            rule=" · ".join(
+                str(v) for v in (props.get("MAX_TIME"), props.get("OPERATION_HOURS")) if v
+            ),
+            rate=props.get("RATE") or "2.00",
+            meter_schedule=m_sched,
+            free_sunday=True,
+            free_holidays=True,
+            # Brookline prohibits street parking >1 hr between 2:00 AM and 6:00 AM every night.
+            permit_window=[120, 360],
+            restrictions="Townwide overnight street parking ban: no parking >1 hr 2:00 AM–6:00 AM.",
+            **({"max_minutes": max_min} if max_min is not None else {}),
+            source=source,
+            citation="Brookline GIS meter inventory",
+        )
+
+
+def revere_options(streets, source):
+    """Yield Revere visitor options for blocks with scheduled-only resident permits."""
+    seen = set()
+    for feature in streets:
+        props = feature["properties"]
+        if props.get("PARKING_ACCESS") != "resident_permit_time_restricted":
+            continue
+        schedule = props.get("PERMIT_SCHEDULE")
+        if not schedule:
+            continue
+        name = props.get("STNAME") or ""
+        label = props.get("REVERE_RESTRICTION_LABEL") or ""
+        key = (name.upper(), label)
+        if not name or key in seen:
+            continue
+        geom = feature["geometry"]
+        line = geom["coordinates"][0] if geom["type"] == "MultiLineString" else geom["coordinates"]
+        a, b = line[(len(line) - 1) // 2], line[len(line) // 2]
+        point = [round((a[i] + b[i]) / 2, 6) for i in (1, 0)]
+        seen.add(key)
+        from_to = " to ".join(t for t in (props.get("FROM_STREET"), props.get("TO_STREET")) if t)
+        yield dict(
+            kind="sunday",
+            name=name,
+            city="Revere",
+            point=point,
+            anchor=name,
+            anchor_type="street",
+            where=f"{from_to} · check posted signs" if from_to else "Street reference · check posted signs",
+            rule=f"Resident permit required {label}",
+            permit_schedule=schedule,
+            free_holidays=bool(schedule.get("holidays_excluded")),
+            source=source,
+            citation="Revere Resident Parking GIS",
         )
 
 

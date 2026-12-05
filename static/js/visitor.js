@@ -31,6 +31,9 @@ function _isPermitScheduleActive(schedule, local) {
     if (!schedule) return true;
     if (schedule.holidays_excluded && local.holiday) return false;
     if (Array.isArray(schedule.days) && !schedule.days.includes(local.day)) return false;
+    if (Array.isArray(schedule.windows) && schedule.windows.length) {
+        return schedule.windows.some(win => _inWindow(local.minute, win));
+    }
     if (Array.isArray(schedule.window) && !_inWindow(local.minute, schedule.window)) return false;
     return true;
 }
@@ -148,33 +151,42 @@ function stayWarnings(option, local, plannedMinutes = 0) {
     const somervilleSuspension = Boolean(option.sunday_permit_exception) &&
         (local.day === 0 || Boolean(local.somervilleHoliday || local.holiday));
 
-    // 1. Check upcoming permit-only window cutoff (e.g., 8pm RPP or 2:30am overnight RPP).
+    // 1. Check upcoming permit-only or overnight-ban window cutoff (e.g., 8pm RPP or 2am Brookline overnight ban).
     if (!somervilleSuspension && option.permit_window) {
         const mins = minutesUntilWindowStart(local.minute, option.permit_window);
         if (mins > 0 && mins < horizon) {
             cutoffMinutes = cutoffMinutes === null ? mins : Math.min(cutoffMinutes, mins);
-            warnings.push(`Permit-only starts at ${shortTime(option.permit_window[0])} (in ${formatDuration(mins)})`);
+            const label = option.city === 'Brookline' ? 'Overnight ban' : 'Permit-only';
+            warnings.push(`${label} starts at ${shortTime(option.permit_window[0])} (in ${formatDuration(mins)})`);
         }
     }
 
-    // 2. Check upcoming Medford permit schedule cutoff on the same day.
-    if (option.permit_schedule?.window && option.permit_schedule.days.includes(local.day) &&
-        !(option.permit_schedule.holidays_excluded && local.holiday)) {
-        const mins = minutesUntilWindowStart(local.minute, option.permit_schedule.window);
-        if (mins > 0 && mins < horizon) {
+    // 2. Check upcoming scheduled permit cutoff (Medford / Revere).
+    const schedWindows = Array.isArray(option.permit_schedule?.windows)
+        ? option.permit_schedule.windows
+        : (option.permit_schedule?.window ? [option.permit_schedule.window] : []);
+    if (schedWindows.length && !(option.permit_schedule.holidays_excluded && local.holiday)) {
+        for (const win of schedWindows) {
+            const mins = minutesUntilWindowStart(local.minute, win);
+            if (mins <= 0 || mins >= horizon) continue;
+            const targetDay = local.minute + mins >= 1440 ? (local.day + 1) % 7 : local.day;
+            if (Array.isArray(option.permit_schedule.days) && !option.permit_schedule.days.includes(targetDay)) {
+                continue;
+            }
             cutoffMinutes = cutoffMinutes === null ? mins : Math.min(cutoffMinutes, mins);
-            warnings.push(`Permit hours start at ${shortTime(option.permit_schedule.window[0])} (in ${formatDuration(mins)})`);
+            warnings.push(`Permit hours start at ${shortTime(win[0])} (in ${formatDuration(mins)})`);
         }
     }
 
-    // 3. Check upcoming lot closures (farmers market / street cleaning) during the stay.
+    // 3. Check upcoming lot closures or meter tow-away windows during the stay.
+    const closureLabel = option.kind === 'meter' ? 'Tow-away' : 'Lot closure';
     for (const closed of optionClosures(option)) {
         const sameDay = closureAppliesToDate(closed, local.day, local.month, local.week);
         if (sameDay) {
             const mins = minutesUntilWindowStart(local.minute, closed.window);
             if (mins > 0 && mins < horizon && local.minute + mins < 1440) {
                 cutoffMinutes = cutoffMinutes === null ? mins : Math.min(cutoffMinutes, mins);
-                warnings.push(`Lot closure starts at ${shortTime(closed.window[0])} (in ${formatDuration(mins)})`);
+                warnings.push(`${closureLabel} starts at ${shortTime(closed.window[0])} (in ${formatDuration(mins)})`);
             }
         }
         // Check closures starting just after midnight tomorrow (e.g. Monday 12:00am street cleaning).
@@ -190,7 +202,7 @@ function stayWarnings(option, local, plannedMinutes = 0) {
                 const mins = minsUntilMidnight + closed.window[0];
                 if (mins > 0 && mins < horizon) {
                     cutoffMinutes = cutoffMinutes === null ? mins : Math.min(cutoffMinutes, mins);
-                    warnings.push(`Lot closure starts at ${shortTime(closed.window[0])} (in ${formatDuration(mins)})`);
+                    warnings.push(`${closureLabel} starts at ${shortTime(closed.window[0])} (in ${formatDuration(mins)})`);
                 }
             }
         }
@@ -266,9 +278,9 @@ function sundayNote(option, local) {
     }
     if (option.kind === 'sunday') {
         if (holidayName) return `Permit enforcement is suspended for ${holidayName}. Other posted limits still apply.`;
-        return local.day === 0
+        return local.day === 0 && option.city !== 'Revere'
             ? 'Sunday resident-permit enforcement is suspended here. Other posted limits still apply.'
-            : 'Arrival is outside Medford’s published permit-enforcement hours for this street. Check posted signs.';
+            : `Arrival is outside ${option.city || 'municipal'}’s published permit-enforcement hours for this street. Check posted signs.`;
     }
     if ((local.day === 0 || holidayName) && option.sunday_permit_exception) {
         return holidayName
@@ -385,6 +397,7 @@ function scheduleAutocomplete(rawValue) {
     const query = (rawValue || '').trim();
     const box = document.getElementById('search-results');
     if (query.length < 2) {
+        if (typeof abortActiveSearch === 'function') abortActiveSearch();
         if (box) {
             box.hidden = true;
             box.replaceChildren();
@@ -394,12 +407,13 @@ function scheduleAutocomplete(rawValue) {
     }
     const version = searchRequestVersion;
     autocompleteTimer = window.setTimeout(async () => {
+        const signal = typeof nextSearchSignal === 'function' ? nextSearchSignal() : undefined;
         try {
             if (searchMode === 'street') {
-                const data = await fetchJson(`/api/streets/search?view=summary&q=${encodeURIComponent(query)}`);
+                const data = await fetchJson(`/api/streets/search?view=summary&q=${encodeURIComponent(query)}`, { signal });
                 if (version !== searchRequestVersion) return;
                 const sorted = (data.results || [])
-                    .sort((a, b) => a.municipality.localeCompare(b.municipality) || a.name.localeCompare(b.name))
+                    .toSorted((a, b) => a.municipality.localeCompare(b.municipality) || a.name.localeCompare(b.name))
                     .slice(0, 8);
                 if (!sorted.length) {
                     box.hidden = true;
@@ -423,7 +437,7 @@ function scheduleAutocomplete(rawValue) {
                 }
                 box.hidden = false;
             } else {
-                const { results } = await fetchJson('/api/destinations?q=' + encodeURIComponent(query));
+                const { results } = await fetchJson('/api/destinations?q=' + encodeURIComponent(query), { signal });
                 if (version !== searchRequestVersion) return;
                 renderDestinationSuggestions(results || []);
             }
@@ -434,6 +448,7 @@ function scheduleAutocomplete(rawValue) {
 }
 
 function handleAutocompleteKeydown(event) {
+    if (event.isComposing || event.keyCode === 229) return false;
     const box = document.getElementById('search-results');
     if (!box || box.hidden) return false;
     const buttons = [...box.querySelectorAll('.search-result-button')];
@@ -469,12 +484,13 @@ async function searchForDestination(query) {
         return;
     }
     setAppStatus('Finding your destination…');
+    const signal = typeof nextSearchSignal === 'function' ? nextSearchSignal() : undefined;
     try {
-        const { results } = await fetchJson('/api/destinations?q=' + encodeURIComponent(query));
+        const { results } = await fetchJson('/api/destinations?q=' + encodeURIComponent(query), { signal });
         if (version !== searchRequestVersion) return;
         if (!results.length) {
             if (!/^\d/.test(query)) return searchStreets(query, true);
-            setAppStatus('Address not found. Try the street number, street, and city in Cambridge, Medford, or Somerville.', true);
+            setAppStatus('Address not found. Try the street number, street, and city in Boston, Brookline, Cambridge, Medford, Revere, or Somerville.', true);
             return;
         }
         if (results.length === 1) {
@@ -484,13 +500,17 @@ async function searchForDestination(query) {
         renderDestinationSuggestions(results);
         setAppStatus('Choose your destination to see parking nearby.');
     } catch (error) {
-        if (version === searchRequestVersion) setAppStatus('Destination search could not load. Please try again.', true);
+        if (error?.name !== 'AbortError' && version === searchRequestVersion) {
+            setAppStatus('Destination search could not load. Please try again.', true);
+        }
     }
 }
 
 function openParkingOption(option, recenter = true) {
     ++detailRequestVersion;
     ++searchRequestVersion;
+    if (typeof abortActiveDetail === 'function') abortActiveDetail();
+    if (typeof abortActiveSearch === 'function') abortActiveSearch();
     searchResultStreetKeys.clear();
     selectStreet(null);
     document.getElementById('search-results').hidden = true;

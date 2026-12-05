@@ -57,6 +57,11 @@ MEDFORD_SQUARE_URL = "https://www.medfordma.org/departments/parking/parking-in-m
 MEDFORD_LOT_PIN = "https://maps.app.goo.gl/hJgGM8vwts6oacF48"
 MEDFORD_SQUARE_RAW = BASE_DIR / "data/raw/medford/medford-square-parking.txt"
 MEDFORD_MAPS_DIR = BASE_DIR / "data/raw/medford/maps"
+BROOKLINE_LOTS_PATH = BASE_DIR / "data/processed/brookline/lots.geojson"
+BROOKLINE_SOURCE_URL = "https://www.brooklinema.gov/170/Parking"
+BROOKLINE_LOTS_DETAILS_URL = "https://www.brooklinema.gov/170/Parking"
+BOSTON_LOTS_PATH = BASE_DIR / "data/processed/boston/lots.geojson"
+BOSTON_LOTS_SOURCE_URL = "https://www.boston.gov/departments/transportation"
 MEDFORD_METER_HOURS_TEXT = (
     "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; "
     "not enforced after 6:00 p.m., Sundays, or recognized holidays."
@@ -866,13 +871,134 @@ def fetch_medford_square():
     return _clippership_feature(), evidence, metadata
 
 
+def parse_brookline_facilities() -> tuple[list[dict], dict]:
+    """Convert preserved Brookline GIS municipal parking lot centroids to shared schema."""
+    if not BROOKLINE_LOTS_PATH.exists():
+        return [], {}
+    payload = json.loads(BROOKLINE_LOTS_PATH.read_text())
+    features = []
+    for item in payload.get("features", []):
+        coords = (item.get("geometry") or {}).get("coordinates") or []
+        if len(coords) < 2:
+            continue
+        p = item.get("properties") or {}
+        name = clean_text(p.get("NAME")) or f"Brookline Lot {p.get('LOT_NUM') or p.get('OBJECTID')}"
+        location = clean_text(p.get("LOCATION"))
+        time_limit = clean_text(p.get("TIME_LIMIT"))
+        spaces = parse_integer(p.get("NUM_SPACE"))
+        overnight_guest = parse_integer(p.get("OVERNIGHT_GUEST")) or 0
+        overnight_rental = parse_integer(p.get("OVERNIGHT_RENTAL")) or 0
+        has_ev = "(ev" in name.casefold()
+        limit_text = f"{time_limit} limit, " if time_limit else ""
+        regs = (
+            f"Metered town parking lot ({limit_text}Mon–Sat 8:00 a.m.–8:00 p.m., $2.00/hr; "
+            "free Sundays & holidays). Brookline prohibits overnight street parking 2:00–6:00 a.m."
+        )
+        special_parts = []
+        if overnight_guest > 0:
+            special_parts.append(f"{overnight_guest} overnight guest spaces (permit/fee required)")
+        if overnight_rental > 0:
+            special_parts.append(f"{overnight_rental} overnight rental spaces")
+        if clean_text(p.get("NOTES")):
+            special_parts.append(clean_text(p.get("NOTES")))
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [float(coords[0]), float(coords[1])]},
+                "properties": {
+                    "FACILITY_ID": f"brookline:lot-{p.get('OBJECTID')}",
+                    "MUNICIPALITY": "Brookline",
+                    "NAME": name,
+                    "FACILITY_TYPE": "Municipal Parking Lot",
+                    "ADDRESS": location or "Brookline, MA",
+                    "OWNERSHIP_TYPE": "Municipal",
+                    "OPERATOR": "Town of Brookline",
+                    "PUBLIC_ACCESS": "Town-managed metered public parking lot",
+                    "PARKING_REGULATIONS": regs,
+                    "TOTAL_SPACES": spaces if spaces and spaces > 0 else None,
+                    "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+                    "EV_CHARGING": "Available" if has_ev else "Not listed in town GIS",
+                    "SPECIAL_RESTRICTIONS": "; ".join(special_parts),
+                    "SNOW_EMERGENCY_PARKING": "See Town of Brookline snow emergency guidance",
+                    "SOURCE_TITLE": "Town of Brookline GIS Public Parking Lots",
+                    "SOURCE_URL": BROOKLINE_SOURCE_URL,
+                    "DETAILS_URL": BROOKLINE_LOTS_DETAILS_URL,
+                    "SOURCE_FORMAT": "arcgis-featureserver-geojson",
+                    "SOURCE_CONFIDENCE": "high",
+                },
+            }
+        )
+    return features, (payload.get("properties") or {}).get("source", {})
+
+
+def parse_boston_facilities() -> tuple[list[dict], dict]:
+    """Convert preserved Boston BTD municipal parking lot centroids to shared schema."""
+    if not BOSTON_LOTS_PATH.exists():
+        return [], {}
+    payload = json.loads(BOSTON_LOTS_PATH.read_text())
+    features = []
+    for item in payload.get("features", []):
+        coords = (item.get("geometry") or {}).get("coordinates") or []
+        if len(coords) < 2:
+            continue
+        p = item.get("properties") or {}
+        lot_num = p.get("lotnumber")
+        street = clean_text(p.get("street"))
+        if lot_num is None or not street:
+            continue
+        addr_num = clean_text(p.get("addressnumber"))
+        street_display = street.title() if street.isupper() else street
+        address = f"{addr_num} {street_display}".strip()
+        neighborhood = clean_text(p.get("neighborhood"))
+        name = (
+            f"Municipal Lot {lot_num} ({neighborhood})"
+            if neighborhood
+            else f"Municipal Lot {lot_num} — {street_display}"
+        )
+        spaces = parse_integer(p.get("numberofspaces"))
+        ev_count = parse_integer(p.get("numberofevchargingstations"))
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": [float(coords[0]), float(coords[1])]},
+                "properties": {
+                    "FACILITY_ID": f"boston:lot-{lot_num}-{p.get('objectid')}",
+                    "MUNICIPALITY": "Boston",
+                    "NAME": name,
+                    "FACILITY_TYPE": "Municipal Parking Lot",
+                    "ADDRESS": f"{address}, {neighborhood}, Boston, MA" if neighborhood else f"{address}, Boston, MA",
+                    "OWNERSHIP_TYPE": "Municipal",
+                    "OPERATOR": "City of Boston (BTD)",
+                    "PUBLIC_ACCESS": "City-managed public municipal parking lot",
+                    "PARKING_REGULATIONS": (
+                        "Boston municipal neighborhood parking lot. Check posted meter hours, "
+                        "rates, and time limits; municipal meters are free on Sundays and holidays."
+                    ),
+                    "TOTAL_SPACES": spaces if spaces and spaces > 0 else None,
+                    "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+                    "EV_CHARGING": (
+                        f"{ev_count} EV charging station(s)" if ev_count else "Not listed in BTD GIS"
+                    ),
+                    "SPECIAL_RESTRICTIONS": clean_text(p.get("notes")),
+                    "SNOW_EMERGENCY_PARKING": "Check Boston snow emergency rules",
+                    "SOURCE_TITLE": "City of Boston BTD Municipal Parking Lots GIS",
+                    "SOURCE_URL": BOSTON_LOTS_SOURCE_URL,
+                    "DETAILS_URL": BOSTON_LOTS_SOURCE_URL,
+                    "SOURCE_FORMAT": "arcgis-mapserver-geojson",
+                    "SOURCE_CONFIDENCE": "high",
+                },
+            }
+        )
+    return features, (payload.get("properties") or {}).get("source", {})
+
+
 def validate_combined(features: list[dict]) -> None:
     ids = [feature["properties"]["FACILITY_ID"] for feature in features]
     if len(ids) != len(set(ids)):
         raise SourceValidationError("Public parking facility IDs are not unique")
     for feature in features:
         lon, lat = feature["geometry"]["coordinates"]
-        if not (-71.20 < lon < -70.95 and 42.30 < lat < 42.50):
+        if not (-71.22 < lon < -70.95 and 42.22 < lat < 42.50):
             raise SourceValidationError(
                 f"Facility coordinate is outside the expected region: {lon}, {lat}"
             )
@@ -954,7 +1080,15 @@ def build() -> tuple[dict, list[tuple[Path, bytes, dict]]]:
     medford_feature, medford_evidence, medford_metadata = fetch_medford_square()
     medford_geopdf_features, medford_geopdf_sources = parse_medford_geopdf_lots()
     medford_features = [medford_feature, *medford_geopdf_features]
-    features = cambridge_features + somerville_features + medford_features
+    brookline_features, brookline_source = parse_brookline_facilities()
+    boston_features, boston_source = parse_boston_facilities()
+    features = (
+        cambridge_features
+        + somerville_features
+        + medford_features
+        + brookline_features
+        + boston_features
+    )
     validate_combined(features)
 
     now = datetime.now(timezone.utc).isoformat()
@@ -967,10 +1101,14 @@ def build() -> tuple[dict, list[tuple[Path, bytes, dict]]]:
                 "Cambridge": len(cambridge_features),
                 "Somerville": len(somerville_features),
                 "Medford": len(medford_features),
+                "Brookline": len(brookline_features),
+                "Boston": len(boston_features),
             },
             "sources": {
                 "medford_square": medford_metadata,
                 "medford_geopdf_lots": medford_geopdf_sources,
+                "brookline_lots": brookline_source,
+                "boston_lots": boston_source,
                 "cambridge": {
                     **cambridge_metadata,
                     "authority_url": CAMBRIDGE_SOURCE_URL,
@@ -1090,10 +1228,22 @@ def build_from_snapshot() -> dict:
     ]
     medford_geopdf_features, medford_geopdf_sources = parse_medford_geopdf_lots()
     medford_features = [_clippership_feature(), *medford_geopdf_features]
-    features = cambridge_features + somerville_features + medford_features
+    brookline_features, brookline_source = parse_brookline_facilities()
+    boston_features, boston_source = parse_boston_facilities()
+    features = (
+        cambridge_features
+        + somerville_features
+        + medford_features
+        + brookline_features
+        + boston_features
+    )
     validate_combined(features)
     sources = dict(existing["properties"]["sources"])
     sources["medford_geopdf_lots"] = medford_geopdf_sources
+    if brookline_source:
+        sources["brookline_lots"] = brookline_source
+    if boston_source:
+        sources["boston_lots"] = boston_source
     return {
         "type": "FeatureCollection",
         "properties": {
@@ -1104,6 +1254,8 @@ def build_from_snapshot() -> dict:
                 "Cambridge": len(cambridge_features),
                 "Somerville": len(somerville_features),
                 "Medford": len(medford_features),
+                "Brookline": len(brookline_features),
+                "Boston": len(boston_features),
             },
             "sources": sources,
         },

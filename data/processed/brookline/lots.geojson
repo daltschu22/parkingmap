@@ -1,0 +1,387 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "municipality": "Brookline",
+    "source_id": "brookline_gis",
+    "source": {
+      "url": "https://services1.arcgis.com/Oknk0tvfHOElpgGU/arcgis/rest/services/Public_Parking_Feeder_Map_New_WFL1/FeatureServer/3/query",
+      "where": "1=1",
+      "fetched_at_utc": "2026-12-05T20:41:46.942758+00:00",
+      "bytes": 14297,
+      "sha256": "bb27806b914151c417f48912a307e3ef37ac1ad6973dd792a6686fb2c852a15d",
+      "feature_count": 16
+    },
+    "generated_at_utc": "2026-12-05T20:41:47.193054+00:00",
+    "feature_count": 16
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.126991,
+          42.34485
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1215,
+        "NAME": "Fuller Street (EV*)",
+        "LOCATION": "Between Harvard St and Centre St",
+        "OWNER": "TOWN",
+        "METER_NOS": "1286-1335",
+        "NUM_SPACE": 50,
+        "TIME_LIMIT": "4 hr",
+        "OVERNIGHT_RENTAL": 3,
+        "OVERNIGHT_GUEST": 10,
+        "NOTES": "1292-1295 rentals",
+        "LOT_NUM": 8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.121376,
+          42.343929
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1216,
+        "NAME": "John Street Lot",
+        "LOCATION": "Across street from Lot 3",
+        "OWNER": "TOWN",
+        "METER_NOS": "1336-1349",
+        "NUM_SPACE": 14,
+        "TIME_LIMIT": "3hr",
+        "OVERNIGHT_RENTAL": 14,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": "1336-1349 rentals",
+        "LOT_NUM": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.122425,
+          42.343976
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1217,
+        "NAME": "Babcock Street (EV) Lot",
+        "LOCATION": "Babcock St and John St (enter on John St)",
+        "OWNER": "TOWN",
+        "METER_NOS": "1350-1414",
+        "NUM_SPACE": 65,
+        "TIME_LIMIT": "3hr",
+        "OVERNIGHT_RENTAL": 47,
+        "OVERNIGHT_GUEST": 18,
+        "NOTES": "1368-1414 rentals",
+        "LOT_NUM": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.123127,
+          42.342574
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1218,
+        "NAME": "Centre Street East (EV)",
+        "LOCATION": "Smaller lot across from Lot 2",
+        "OWNER": "TOWN",
+        "METER_NOS": "1100-1242",
+        "NUM_SPACE": 143,
+        "TIME_LIMIT": "4hr",
+        "OVERNIGHT_RENTAL": 10,
+        "OVERNIGHT_GUEST": 20,
+        "NOTES": "1221-1230 rentals",
+        "LOT_NUM": 11
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.123869,
+          42.34202
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1219,
+        "NAME": "Centre Street West",
+        "LOCATION": "Larger lot behind CVS at 25-39 Centre St",
+        "OWNER": "TOWN",
+        "METER_NOS": "none",
+        "NUM_SPACE": 56,
+        "TIME_LIMIT": "4hr",
+        "OVERNIGHT_RENTAL": 56,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": " ",
+        "LOT_NUM": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.121453,
+          42.341262
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1220,
+        "NAME": "Courtyard Mariott Hotel",
+        "LOCATION": "40 Webster Street",
+        "OWNER": "TOWN",
+        "METER_NOS": "1415-1427",
+        "NUM_SPACE": 13,
+        "TIME_LIMIT": "3hr",
+        "OVERNIGHT_RENTAL": 0,
+        "OVERNIGHT_GUEST": 13,
+        "NOTES": "1415-1427 guest",
+        "LOT_NUM": 9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.122516,
+          42.335049
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1221,
+        "NAME": "School Street Lot",
+        "LOCATION": "Across from Brookline Public Library (Main)",
+        "OWNER": "TOWN",
+        "METER_NOS": "1494-1507",
+        "NUM_SPACE": 24,
+        "TIME_LIMIT": "3hr",
+        "OVERNIGHT_RENTAL": 14,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": "1494-1507 rentals",
+        "LOT_NUM": 5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.118217,
+          42.333667
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1222,
+        "NAME": "Kent & Webster (EV*) Lot",
+        "LOCATION": "Behind Starbucks at 15 Harvard St, near Lot 7",
+        "OWNER": "TOWN",
+        "METER_NOS": "1550-1588",
+        "NUM_SPACE": 39,
+        "TIME_LIMIT": "3hr",
+        "OVERNIGHT_RENTAL": 23,
+        "OVERNIGHT_GUEST": 16,
+        "NOTES": "1550-1572 rentals",
+        "LOT_NUM": 6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.117288,
+          42.333077
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1223,
+        "NAME": "Kent & Station Lot",
+        "LOCATION": "Between 21 and 33 Kent Street, near Lot 6",
+        "OWNER": "TOWN",
+        "METER_NOS": "none",
+        "NUM_SPACE": 45,
+        "TIME_LIMIT": "13hr",
+        "OVERNIGHT_RENTAL": 11,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": " ",
+        "LOT_NUM": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.120062,
+          42.334327
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1224,
+        "NAME": "Town Hall Lot",
+        "LOCATION": "333 Washington St",
+        "OWNER": "TOWN",
+        "METER_NOS": "1508-1549",
+        "NUM_SPACE": 42,
+        "TIME_LIMIT": "3hr",
+        "OVERNIGHT_RENTAL": 0,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": " ",
+        "LOT_NUM": 13
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.127121,
+          42.331496
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1225,
+        "NAME": "Brookline Hills MBTA",
+        "LOCATION": "46 Tappan St",
+        "OWNER": "TOWN",
+        "METER_NOS": " ",
+        "NUM_SPACE": 10,
+        "TIME_LIMIT": "13hr",
+        "OVERNIGHT_RENTAL": 0,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": " ",
+        "LOT_NUM": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.144262,
+          42.337336
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1226,
+        "NAME": "Beacon Street Median",
+        "LOCATION": "1806-1856 Beacon Street",
+        "OWNER": "TOWN",
+        "METER_NOS": " ",
+        "NUM_SPACE": 24,
+        "TIME_LIMIT": " ",
+        "OVERNIGHT_RENTAL": 16,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": " ",
+        "LOT_NUM": 10
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.14302,
+          42.337588
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1227,
+        "NAME": "Beacon Street Median",
+        "LOCATION": "1806-1856 Beacon Street",
+        "OWNER": "TOWN",
+        "METER_NOS": " ",
+        "NUM_SPACE": 23,
+        "TIME_LIMIT": " ",
+        "OVERNIGHT_RENTAL": 0,
+        "OVERNIGHT_GUEST": 23,
+        "NOTES": " ",
+        "LOT_NUM": 10
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.111761,
+          42.344806
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1228,
+        "NAME": "Beacon Street Median",
+        "LOCATION": "Between Hawes St and Borland St",
+        "OWNER": "TOWN",
+        "METER_NOS": " ",
+        "NUM_SPACE": 11,
+        "TIME_LIMIT": " ",
+        "OVERNIGHT_RENTAL": 0,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": " ",
+        "LOT_NUM": 14
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.129275,
+          42.339912
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1229,
+        "NAME": "Beacon Street Median",
+        "LOCATION": " Inbound side of Beacon from 1539-1443",
+        "OWNER": "TOWN",
+        "METER_NOS": " ",
+        "NUM_SPACE": 76,
+        "TIME_LIMIT": " ",
+        "OVERNIGHT_RENTAL": 60,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": " ",
+        "LOT_NUM": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.116907,
+          42.332744
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1230,
+        "NAME": "Station Street Lot",
+        "LOCATION": "Station Street facing Brookline Village T",
+        "OWNER": "TOWN",
+        "METER_NOS": " ",
+        "NUM_SPACE": 0,
+        "TIME_LIMIT": " ",
+        "OVERNIGHT_RENTAL": 0,
+        "OVERNIGHT_GUEST": 0,
+        "NOTES": " ",
+        "LOT_NUM": 0
+      }
+    }
+  ]
+}

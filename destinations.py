@@ -12,7 +12,7 @@ from pathlib import Path
 from street_names import normalize_street_name
 
 SNAPSHOT = Path(__file__).parent / "data/processed/destinations.json.gz"
-CITIES = ("Cambridge", "Medford", "Somerville")
+CITIES = ("Boston", "Brookline", "Cambridge", "Medford", "Revere", "Somerville")
 
 # Well-known civic hubs and campuses anchored strictly to MassGIS civic addresses
 # already present in destinations.json.gz (no invented coordinates).
@@ -28,6 +28,18 @@ LOCAL_HUBS = (
     ("MIT", "77 Massachusetts Avenue", "Cambridge", "Campus"),
     ("Harvard University", "1350 Massachusetts Avenue", "Cambridge", "Campus"),
     ("Tufts University", "419 Boston Avenue", "Medford", "Campus"),
+    ("Brookline Town Hall", "333 Washington Street", "Brookline", "Civic landmark"),
+    ("Coolidge Corner", "290 Harvard Street", "Brookline", "Neighborhood square"),
+    ("Brookline Village", "15 Harvard Street", "Brookline", "Neighborhood square"),
+    ("Fenway Park", "4 Jersey Street", "Boston", "Venue"),
+    ("Boston Public Library", "700 Boylston Street", "Boston", "Civic landmark"),
+    ("Copley Square", "560 Boylston Street", "Boston", "Neighborhood square"),
+    ("Faneuil Hall", "1 Faneuil Hall Square", "Boston", "Civic landmark"),
+    ("Boston City Hall", "1 City Hall Plaza", "Boston", "Civic landmark"),
+    ("TD Garden", "100 Legends Way", "Boston", "Venue"),
+    ("Boston University", "1 Silber Way", "Boston", "Campus"),
+    ("Northeastern University", "360 Huntington Avenue 02115", "Boston", "Campus"),
+    ("Revere City Hall", "281 Broadway", "Revere", "Civic landmark"),
 )
 
 KIND_PRIORITY = {
@@ -98,20 +110,26 @@ def destination_index():
                 seen.add((name, address))
 
     def _lookup_address(address: str, town: str):
-        key = normalize_street_name(address)
+        zip_match = re.search(r"\s(\d{5})$", address.strip())
+        zipcode = zip_match.group(1) if zip_match else None
+        clean_addr = address[: zip_match.start()].strip() if zip_match else address
+        key = normalize_street_name(clean_addr)
         if not key:
             return None
-        matches = {
-            p
-            for n, city, _, _, p in numbers[key.split()[0]]
-            if n == key and city == town
-        }
-        return matches.pop() if len(matches) == 1 else None
+        matches = sorted(
+            {
+                p
+                for n, city, postal, _, p in numbers[key.split()[0]]
+                if n == key and city == town and (not zipcode or postal == zipcode)
+            }
+        )
+        return matches[0] if len(matches) == 1 else None
 
     for hub_name, address, town, kind in LOCAL_HUBS:
         point = _lookup_address(address, town)
         if point:
-            places.append((normalize_street_name(hub_name), hub_name, address, town, point, kind))
+            display_addr = re.sub(r"\s+\d{5}$", "", address)
+            places.append((normalize_street_name(hub_name), hub_name, display_addr, town, point, kind))
 
     for venue, address, town, _source in data.get("venues", []):
         point = _lookup_address(address, town)

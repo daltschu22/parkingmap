@@ -6,6 +6,10 @@ from build_parking_rules import meter_action
 from curb_sections import match_section
 from street_names import normalize_street_name
 from visitor_parking import (
+    boston_options,
+    boston_pay_policy_schedule,
+    boston_tow_away_closures,
+    brookline_options,
     cambridge_options,
     closure_hours,
     daily_hours,
@@ -13,6 +17,7 @@ from visitor_parking import (
     medford_permit_schedule,
     meter_schedule,
     parse_max_minutes,
+    revere_options,
 )
 
 
@@ -218,3 +223,60 @@ def test_curb_section_offsets_slice_single_block_and_reject_ambiguous():
     assert len(traces[0]) == 2
     # North side offset must have higher latitude than the centerline.
     assert all(lat > 42.396000 for lat, _lon in traces[0])
+
+
+def test_boston_pay_policy_and_tow_away_parsing():
+    sched, max_m, free_sun = boston_pay_policy_schedule(
+        "08:00AM-08:00PM SAT $0.25 120, 09:30AM-04:00PM MON-FRI $0.25 120, 06:00PM-08:00PM MON-FRI $0.25 120"
+    )
+    assert max_m == 120
+    assert free_sun is True
+    assert len(sched) == 3
+    assert sched[1] == {"days": [1, 2, 3, 4, 5], "window": [570, 960]}
+
+    _, _, sun_free = boston_pay_policy_schedule("08:00AM-08:00PM SUN-SAT $0.25 120")
+    assert sun_free is False
+
+    closures = boston_tow_away_closures("04:00PM-06:00PM MON-FRI")
+    assert len(closures) == 5
+    assert closures[0]["window"] == [960, 1080]
+
+
+def test_brookline_options_exclude_permit_only_and_attach_overnight_ban():
+    features = [
+        {
+            "geometry": {"type": "Point", "coordinates": [-71.122, 42.342]},
+            "properties": {
+                "SPACE_ID": "B1",
+                "STATUS": "In Service",
+                "PERMIT_ONLY": False,
+                "MATCHED_SEGMENT_ID": "100",
+                "MATCHED_STREET": "Harvard St",
+                "OPERATION_HOURS": "8:00AM-8:00PM (Mon-Sat)",
+                "MAX_TIME": "3 hour",
+                "RATE": "2.00",
+                "RATE_DESC": "3 hr limit, 8AM - 8PM, $2.00/hr",
+            },
+        },
+        {
+            "geometry": {"type": "Point", "coordinates": [-71.123, 42.342]},
+            "properties": {
+                "SPACE_ID": "B2",
+                "STATUS": "Permit Only",
+                "PERMIT_ONLY": True,
+                "MATCHED_SEGMENT_ID": "100",
+                "MATCHED_STREET": "Harvard St",
+                "OPERATION_HOURS": "7:00AM-8:00PM (Mon-Sat)",
+                "MAX_TIME": "13 hour",
+                "RATE": "2.00",
+                "RATE_DESC": "13 hr limit, 7AM - 8PM, $2.00/hr PERMIT ONLY",
+            },
+        },
+    ]
+    opts = list(brookline_options(features, "https://www.brooklinema.gov/170/Parking"))
+    assert len(opts) == 1
+    assert opts[0]["rate"] == "2.00"
+    assert opts[0]["max_minutes"] == 180
+    assert opts[0]["permit_window"] == [120, 360]
+    assert opts[0]["free_sunday"] is True
+    assert opts[0]["free_holidays"] is True

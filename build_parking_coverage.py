@@ -321,28 +321,37 @@ def build_coverage_report(features: list[dict]) -> dict:
         )
         access = props["PARKING_ACCESS"]
         access_counts[city][access] += 1
-        if props["PARKING_RULE_MATCH_LEVEL"] == "segment_endpoint_match":
+        if props["PARKING_RULE_MATCH_LEVEL"] in {"segment_endpoint_match", "revere_gis_segment"}:
             counts["block_specific_rule"] += 1
         elif access == "unknown":
             counts["unresolved"] += 1
         else:
             counts["street_level_evidence_only"] += 1
-        if props.get("PARKING_CAMBRIDGE_ACTIVE_METER_COUNT_ESTIMATE", 0) > 0:
+        if (
+            props.get("PARKING_CAMBRIDGE_ACTIVE_METER_COUNT_ESTIMATE", 0) > 0
+            or (props.get("PARKING_METER_BLOCK_COUNT") or 0) > 0
+        ):
             active_meter_segments += 1
-    if not {"somerville", "medford", "cambridge"}.issubset(coverage):
+    if not {"somerville", "medford", "cambridge", "brookline", "boston", "revere"}.issubset(coverage):
         raise ValueError("Missing municipality in the mapped street network")
     for counts in coverage.values():
         counts["total_segments"] = sum(counts.values())
     return {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "note": (
-            "Each mapped centerline is counted once. A block-specific rule has matched endpoints. "
-            "Street-level evidence includes citywide baselines and ownership. Unresolved segments "
-            "may have individual mapped parking spaces or incomplete source rows."
+            "Each mapped centerline is counted once. A block-specific rule has matched endpoints "
+            "or official segment-level GIS classification. Street-level evidence includes citywide "
+            "baselines and ownership. Unresolved segments may have individual mapped parking spaces "
+            "or incomplete source rows."
         ),
         "municipalities": dict(access_counts),
         "segment_rule_coverage": coverage,
-        "cambridge_segments_with_active_meter_evidence": active_meter_segments,
+        "segments_with_active_meter_evidence": active_meter_segments,
+        "cambridge_segments_with_active_meter_evidence": sum(
+            1
+            for f in features
+            if f["properties"].get("PARKING_CAMBRIDGE_ACTIVE_METER_COUNT_ESTIMATE", 0) > 0
+        ),
     }
 
 

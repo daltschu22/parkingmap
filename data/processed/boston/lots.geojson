@@ -1,0 +1,691 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "municipality": "Boston",
+    "source_id": "boston_gis",
+    "source": {
+      "url": "https://gisportal.boston.gov/arcgis/rest/services/BTD/Cartegraph_BTD_readonly/MapServer/35/query",
+      "where": "1=1",
+      "fetched_at_utc": "2026-12-05T20:42:43.431226+00:00",
+      "bytes": 25285,
+      "sha256": "e485a3ef9c6d7d45ec4ee1143f07d9fb069cd02ecc39987e6750a8245e18c096",
+      "feature_count": 36
+    },
+    "generated_at_utc": "2026-12-05T20:42:46.209761+00:00",
+    "feature_count": 32
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.128713,
+          42.287492
+        ]
+      },
+      "properties": {
+        "objectid": 1,
+        "addressnumber": 10,
+        "street": "TAFTHILL TER",
+        "neighborhood": "Roslindale",
+        "lotnumber": 8,
+        "numberofspaces": 92,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "Boston"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.083182,
+          42.329139
+        ]
+      },
+      "properties": {
+        "objectid": 2,
+        "addressnumber": 44,
+        "street": "Warren/Ziegler",
+        "neighborhood": "Roxbury",
+        "lotnumber": 28,
+        "numberofspaces": 25,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.132549,
+          42.352054
+        ]
+      },
+      "properties": {
+        "objectid": 3,
+        "addressnumber": 115,
+        "street": "Harvard Ave",
+        "neighborhood": "Allston-Brighton",
+        "lotnumber": 3,
+        "numberofspaces": 60,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.060655,
+          42.302407
+        ]
+      },
+      "properties": {
+        "objectid": 4,
+        "addressnumber": 191,
+        "street": "Adams St",
+        "neighborhood": "Dorchester",
+        "lotnumber": 20,
+        "numberofspaces": 22,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.112228,
+          42.318098
+        ]
+      },
+      "properties": {
+        "objectid": 5,
+        "addressnumber": 490,
+        "street": "Centre St",
+        "neighborhood": "Jamaica Plain",
+        "lotnumber": 32,
+        "numberofspaces": 33,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.066975,
+          42.306663
+        ]
+      },
+      "properties": {
+        "objectid": 6,
+        "addressnumber": 254,
+        "street": "Bowdoin St",
+        "neighborhood": "Dorchester",
+        "lotnumber": 15,
+        "numberofspaces": 18,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.156226,
+          42.285724
+        ]
+      },
+      "properties": {
+        "objectid": 7,
+        "addressnumber": 1891,
+        "street": "Centre St",
+        "neighborhood": "West Roxbury",
+        "lotnumber": 34,
+        "numberofspaces": 18,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.154137,
+          42.285594
+        ]
+      },
+      "properties": {
+        "objectid": 8,
+        "addressnumber": 39,
+        "street": "Corey St",
+        "neighborhood": "West Roxbury",
+        "lotnumber": 10,
+        "numberofspaces": 53,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.067079,
+          42.318108
+        ]
+      },
+      "properties": {
+        "objectid": 9,
+        "addressnumber": 730,
+        "street": "DUDLEY ST",
+        "neighborhood": "Dorchester",
+        "lotnumber": 22,
+        "numberofspaces": 12,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.03772,
+          42.375601
+        ]
+      },
+      "properties": {
+        "objectid": 10,
+        "addressnumber": 36,
+        "street": "Bennington St",
+        "neighborhood": "East Boston",
+        "lotnumber": 26,
+        "numberofspaces": 26,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.083864,
+          42.309163
+        ]
+      },
+      "properties": {
+        "objectid": 11,
+        "addressnumber": 20,
+        "street": "GEORGIA ST",
+        "neighborhood": "Roxbury",
+        "lotnumber": 23,
+        "numberofspaces": 40,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.107254,
+          42.322192
+        ]
+      },
+      "properties": {
+        "objectid": 12,
+        "addressnumber": 350,
+        "street": "Centre St",
+        "neighborhood": "Jamaica Plain",
+        "lotnumber": 7,
+        "numberofspaces": 24,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.072209,
+          42.291304
+        ]
+      },
+      "properties": {
+        "objectid": 13,
+        "addressnumber": 575,
+        "street": "Washington St",
+        "neighborhood": "Dorchester",
+        "lotnumber": 17,
+        "numberofspaces": 42,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.037642,
+          42.374856
+        ]
+      },
+      "properties": {
+        "objectid": 14,
+        "addressnumber": 166,
+        "street": "LONDON ST",
+        "neighborhood": "East Boston",
+        "lotnumber": 5,
+        "numberofspaces": 35,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.046575,
+          42.336421
+        ]
+      },
+      "properties": {
+        "objectid": 15,
+        "addressnumber": 450,
+        "street": "WEST BROADWAY",
+        "neighborhood": "South Boston",
+        "lotnumber": 18,
+        "numberofspaces": 60,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.038405,
+          42.335905
+        ]
+      },
+      "properties": {
+        "objectid": 16,
+        "addressnumber": 650,
+        "street": "EAST BROADWAY",
+        "neighborhood": "South Boston",
+        "lotnumber": 21,
+        "numberofspaces": 22,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.083899,
+          42.331298
+        ]
+      },
+      "properties": {
+        "objectid": 17,
+        "addressnumber": 30,
+        "street": "Ruggles St",
+        "neighborhood": "Roxbury",
+        "lotnumber": 1,
+        "numberofspaces": 72,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.152779,
+          42.349673
+        ]
+      },
+      "properties": {
+        "objectid": 18,
+        "addressnumber": 398,
+        "street": "Market St",
+        "neighborhood": "Allston-Brighton",
+        "lotnumber": 2,
+        "numberofspaces": 42,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.037212,
+          42.374379
+        ]
+      },
+      "properties": {
+        "objectid": 19,
+        "addressnumber": 40,
+        "street": "Porter St",
+        "neighborhood": "East Boston",
+        "lotnumber": 4,
+        "numberofspaces": 35,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.115133,
+          42.311335
+        ]
+      },
+      "properties": {
+        "objectid": 20,
+        "addressnumber": 737,
+        "street": "Centre St",
+        "neighborhood": "Jamaica Plain",
+        "lotnumber": 6,
+        "numberofspaces": 103,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.124837,
+          42.255525
+        ]
+      },
+      "properties": {
+        "objectid": 21,
+        "addressnumber": 1269,
+        "street": "Hyde Park Ave",
+        "neighborhood": "Hyde Park",
+        "lotnumber": 11,
+        "numberofspaces": 8,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.123121,
+          42.256628
+        ]
+      },
+      "properties": {
+        "objectid": 22,
+        "addressnumber": 37,
+        "street": "Winthorp St",
+        "neighborhood": "Hyde Park",
+        "lotnumber": 12,
+        "numberofspaces": 135,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.09268,
+          42.268813
+        ]
+      },
+      "properties": {
+        "objectid": 23,
+        "addressnumber": 451,
+        "street": "River St",
+        "neighborhood": "Mattapan",
+        "lotnumber": 13,
+        "numberofspaces": 90,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.095273,
+          42.268707
+        ]
+      },
+      "properties": {
+        "objectid": 24,
+        "addressnumber": 23,
+        "street": "Fiarway St",
+        "neighborhood": "Mattapan",
+        "lotnumber": 14,
+        "numberofspaces": 40,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.066139,
+          42.318115
+        ]
+      },
+      "properties": {
+        "objectid": 25,
+        "addressnumber": 8,
+        "street": "BELDEN ST",
+        "neighborhood": "Dorchester",
+        "lotnumber": 16,
+        "numberofspaces": 32,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.065358,
+          42.318183
+        ]
+      },
+      "properties": {
+        "objectid": 26,
+        "addressnumber": 16,
+        "street": "HAMLET ST",
+        "neighborhood": "Dorchester",
+        "lotnumber": 19,
+        "numberofspaces": 100,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.09884,
+          42.315656
+        ]
+      },
+      "properties": {
+        "objectid": 27,
+        "addressnumber": 3087,
+        "street": "Washington St",
+        "neighborhood": "Roxbury",
+        "lotnumber": 24,
+        "numberofspaces": 15,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.075958,
+          42.324471
+        ]
+      },
+      "properties": {
+        "objectid": 28,
+        "addressnumber": 25,
+        "street": "Blue Hill Ave",
+        "neighborhood": "Roxbury",
+        "lotnumber": 27,
+        "numberofspaces": 18,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.076311,
+          42.326446
+        ]
+      },
+      "properties": {
+        "objectid": 29,
+        "addressnumber": 353,
+        "street": "DUDLEY ST",
+        "neighborhood": "Roxbury",
+        "lotnumber": 30,
+        "numberofspaces": 28,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.071615,
+          42.289576
+        ]
+      },
+      "properties": {
+        "objectid": 30,
+        "addressnumber": 629,
+        "street": "Washington St",
+        "neighborhood": "Dorchester",
+        "lotnumber": 31,
+        "numberofspaces": 24,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.097295,
+          42.316518
+        ]
+      },
+      "properties": {
+        "objectid": 31,
+        "addressnumber": 3042,
+        "street": "Washington St",
+        "neighborhood": "Roxbury",
+        "lotnumber": 33,
+        "numberofspaces": 39,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.088248,
+          42.330404
+        ]
+      },
+      "properties": {
+        "objectid": 32,
+        "addressnumber": 14,
+        "street": "ROXBURY ST",
+        "neighborhood": "Roxbury",
+        "lotnumber": 25,
+        "numberofspaces": 12,
+        "numberofevchargingstations": null,
+        "notes": "",
+        "city": "BOSTON"
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 
 :root {
     color-scheme: dark;
+    interpolate-size: allow-keywords;
     --accent: #38bdf8;
     --accent-strong: #0ea5e9;
     --accent-soft: rgba(56, 189, 248, 0.14);
@@ -34,6 +35,7 @@
     margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
 }
@@ -60,6 +62,7 @@ button {
 
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 summary:focus-visible,
 a:focus-visible {
     outline: 3px solid var(--amber);
@@ -163,7 +166,7 @@ a:focus-visible {
 #search-input:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-soft);
-    outline: none;
+    outline: 2px solid transparent;
 }
 
 .icon-button {
@@ -533,11 +536,13 @@ a:focus-visible {
 .tool-panel > summary::after {
     color: var(--muted);
     content: "+";
+    content: "+" / "";
     font-size: 1rem;
 }
 
 .tool-panel[open] > summary::after {
     content: "−";
+    content: "−" / "";
 }
 
 .summary-note {
@@ -916,6 +921,7 @@ a:focus-visible {
         min-width: 0;
         height: auto;
         max-height: min(70vh, 42rem);
+        max-height: min(70dvh, 42rem);
         border: 0;
         border-top: 1px solid var(--line);
         border-radius: 1.25rem 1.25rem 0 0;
@@ -1198,7 +1204,7 @@ a:focus-visible {
     display: grid; place-items: center; border: 2px solid white; border-radius: 50%;
     background: #192a40; color: white; font: bold 22px/1 system-ui; box-shadow: 0 1px 6px #0008;
 }
-#search-results { max-height: min(34vh, 18rem); overflow-y: auto; }
+#search-results { max-height: min(34vh, 18rem); max-height: min(34dvh, 18rem); overflow-y: auto; }
 
 @media (max-width: 560px) {
     .parking-filter-bar {

@@ -12,7 +12,7 @@ Each city may be its own ingestion challenge. Expect city-specific data sources,
 
 Official public data comes first. Download and preserve PDFs, maps, HTML pages, GIS files, and other source artifacts when they are needed to reproduce parsing. Some sources will require PDF text extraction; some may require OCR or manual georeferencing. Street-level imagery, sign recognition, meter detection, or DGX-backed image processing can be considered later when official sources are missing or need verification, but imagery should not replace official rules without confidence/source notes.
 
-Current implemented coverage starts with Somerville, Medford, and Cambridge. Medford permit rows and Cambridge meter polygons are intentionally retained as segment evidence until curb matching exists.
+Current implemented coverage includes Boston, Brookline, Cambridge, Medford, Revere, and Somerville. Medford permit rows and Cambridge/Brookline/Boston meters are intentionally retained as segment evidence until curb matching exists; Revere uses official segment-level resident-parking GIS geometry.
 
 ## Commands
 
@@ -22,7 +22,11 @@ Current implemented coverage starts with Somerville, Medford, and Cambridge. Med
 - Build Medford street geometry: `uv run python build_medford_streets.py`
 - Build Medford resident-permit seed rules: `uv run python build_medford_rules_seed.py`
 - Build Cambridge street geometry and parking summaries: `uv run python build_cambridge_data.py`
-- Build Somerville/Cambridge public lot and garage points: `uv run python build_public_parking_facilities.py`
+- Build Brookline street geometry, meters, accessible spaces, and lots: `uv run python build_brookline_data.py`
+- Build Boston street geometry, meters, municipal lots, and street sweeping: `uv run python build_boston_data.py`
+- Build Revere street geometry and segment-level resident parking rules: `uv run python build_revere_data.py`
+- Build regional public lot and garage points: `uv run python build_public_parking_facilities.py`
+- Build regional destination address index: `uv run python scripts/build_destinations.py`
 - Build coverage and Medford segment evidence: `uv run python build_parking_coverage.py`
 - Build Mapillary imagery metadata: `MAPILLARY_ACCESS_TOKEN=... uv run python scripts/build_imagery_index.py --provider mapillary --municipality somerville --limit 25`
 - Run the app: `uv run python -m parkingmap`

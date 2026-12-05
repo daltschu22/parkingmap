@@ -15,12 +15,16 @@ from typing import Literal
 from destinations import search_destinations
 from street_names import normalize_street_name as _normalize_street_name
 from visitor_parking import (
+    boston_options,
+    boston_pay_policy_schedule,
+    brookline_options,
     cambridge_options,
     facility_options,
     medford_permit_schedule,
     medford_sunday_options,
     medford_sunday_rule,
     meter_schedule,
+    revere_options,
     somerville_options,
 )
 
@@ -30,7 +34,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-APP_VERSION = "2026-12-05-improvements-v2"
+APP_VERSION = "2026-12-05-boston-brookline-revere-v1"
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
@@ -82,6 +86,15 @@ _cambridge_streets_cache = None
 _cambridge_rules_cache = None
 _cambridge_meter_spaces_cache = None
 _cambridge_accessible_spaces_cache = None
+_brookline_streets_cache = None
+_brookline_rules_cache = None
+_brookline_meters_cache = None
+_brookline_accessible_spaces_cache = None
+_boston_streets_cache = None
+_boston_rules_cache = None
+_boston_meters_cache = None
+_boston_sweeping_cache = None
+_revere_streets_cache = None
 _public_parking_facilities_cache = None
 _imagery_index_cache = None
 _imagery_detection_cache = None
@@ -105,6 +118,17 @@ CAMBRIDGE_METER_SPACES_PATH = (
 CAMBRIDGE_ACCESSIBLE_SPACES_PATH = (
     DATA_DIR / "processed" / "cambridge" / "accessible_spaces.geojson"
 )
+BROOKLINE_STREETS_PATH = DATA_DIR / "processed" / "brookline" / "streets.geojson"
+BROOKLINE_RULES_PATH = DATA_DIR / "processed" / "brookline" / "parking_rules.json"
+BROOKLINE_METERS_PATH = DATA_DIR / "processed" / "brookline" / "meters.geojson"
+BROOKLINE_ACCESSIBLE_SPACES_PATH = (
+    DATA_DIR / "processed" / "brookline" / "accessible_spaces.geojson"
+)
+BOSTON_STREETS_PATH = DATA_DIR / "processed" / "boston" / "streets.geojson"
+BOSTON_RULES_PATH = DATA_DIR / "processed" / "boston" / "parking_rules.json"
+BOSTON_METERS_PATH = DATA_DIR / "processed" / "boston" / "meters.geojson"
+BOSTON_SWEEPING_PATH = DATA_DIR / "processed" / "boston" / "street_sweeping.json"
+REVERE_STREETS_PATH = DATA_DIR / "processed" / "revere" / "streets.geojson"
 PUBLIC_PARKING_FACILITIES_PATH = (
     DATA_DIR / "processed" / "public_parking_facilities.geojson"
 )
@@ -129,6 +153,16 @@ MEDFORD_STREET_SOURCE_URL = (
 CAMBRIDGE_PARKING_SOURCE_URL = (
     "https://github.com/cambridgegis/cambridgegis_data/tree/main/Traffic"
 )
+BROOKLINE_PARKING_SOURCE_URL = "https://www.brooklinema.gov/170/Parking"
+BOSTON_PARKING_SOURCE_URL = (
+    "https://www.boston.gov/departments/parking-clerk/how-use-parking-meters"
+)
+BOSTON_SWEEPING_SOURCE_URL = (
+    "https://www.boston.gov/departments/public-works/street-cleaning-boston"
+)
+REVERE_PARKING_SOURCE_URL = (
+    "https://www.revere.org/departments/parking-clerk/residential-parking"
+)
 
 
 @app.middleware("http")
@@ -142,13 +176,22 @@ async def add_response_headers(request: Request, call_next):
         "camera=(), geolocation=(self), microphone=(), payment=()"
     )
     response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
+    response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    if (
+        request.url.scheme == "https"
+        or request.headers.get("x-forwarded-proto", "").lower() == "https"
+    ):
+        response.headers["Strict-Transport-Security"] = (
+            "max-age=31536000; includeSubDomains"
+        )
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
         "script-src 'self' https://static.cloudflareinsights.com; "
         "style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data: blob: https://tile.openstreetmap.org "
         "https://server.arcgisonline.com; "
-        "connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        "connect-src 'self'; object-src 'none'; base-uri 'none'; "
+        "form-action 'self'; frame-ancestors 'none'"
     )
     if request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = (
@@ -621,6 +664,106 @@ def load_cambridge_rules():
     return _cambridge_rules_cache
 
 
+def load_brookline_streets():
+    global _brookline_streets_cache
+    if _brookline_streets_cache is None:
+        if BROOKLINE_STREETS_PATH.exists():
+            _brookline_streets_cache = json.loads(BROOKLINE_STREETS_PATH.read_text())
+        else:
+            _brookline_streets_cache = {"type": "FeatureCollection", "features": []}
+    return _brookline_streets_cache
+
+
+def load_brookline_rules():
+    global _brookline_rules_cache
+    if _brookline_rules_cache is None:
+        if BROOKLINE_RULES_PATH.exists():
+            _brookline_rules_cache = json.loads(BROOKLINE_RULES_PATH.read_text()).get("segments", {})
+        else:
+            _brookline_rules_cache = {}
+    return _brookline_rules_cache
+
+
+def load_brookline_meters():
+    global _brookline_meters_cache
+    if _brookline_meters_cache is None:
+        if BROOKLINE_METERS_PATH.exists():
+            _brookline_meters_cache = json.loads(BROOKLINE_METERS_PATH.read_text())
+            for feature in _brookline_meters_cache["features"]:
+                props = feature["properties"]
+                props["PAYMENT_SCHEDULE"] = meter_schedule(props.get("OPERATION_HOURS"))
+        else:
+            _brookline_meters_cache = {"type": "FeatureCollection", "features": []}
+    return _brookline_meters_cache
+
+
+def load_brookline_accessible_spaces():
+    global _brookline_accessible_spaces_cache
+    if _brookline_accessible_spaces_cache is None:
+        if BROOKLINE_ACCESSIBLE_SPACES_PATH.exists():
+            _brookline_accessible_spaces_cache = json.loads(
+                BROOKLINE_ACCESSIBLE_SPACES_PATH.read_text()
+            )
+        else:
+            _brookline_accessible_spaces_cache = {"type": "FeatureCollection", "features": []}
+    return _brookline_accessible_spaces_cache
+
+
+def load_boston_streets():
+    global _boston_streets_cache
+    if _boston_streets_cache is None:
+        if BOSTON_STREETS_PATH.exists():
+            _boston_streets_cache = json.loads(BOSTON_STREETS_PATH.read_text())
+        else:
+            _boston_streets_cache = {"type": "FeatureCollection", "features": []}
+    return _boston_streets_cache
+
+
+def load_boston_rules():
+    global _boston_rules_cache
+    if _boston_rules_cache is None:
+        if BOSTON_RULES_PATH.exists():
+            _boston_rules_cache = json.loads(BOSTON_RULES_PATH.read_text()).get("segments", {})
+        else:
+            _boston_rules_cache = {}
+    return _boston_rules_cache
+
+
+def load_boston_meters():
+    global _boston_meters_cache
+    if _boston_meters_cache is None:
+        if BOSTON_METERS_PATH.exists():
+            _boston_meters_cache = json.loads(BOSTON_METERS_PATH.read_text())
+            for feature in _boston_meters_cache["features"]:
+                props = feature["properties"]
+                sched, _max_m, free_sun = boston_pay_policy_schedule(props.get("PAY_POLICY"))
+                props["PAYMENT_SCHEDULE"] = sched
+                props["FREE_SUNDAY"] = free_sun
+        else:
+            _boston_meters_cache = {"type": "FeatureCollection", "features": []}
+    return _boston_meters_cache
+
+
+def load_boston_street_sweeping():
+    global _boston_sweeping_cache
+    if _boston_sweeping_cache is None:
+        if BOSTON_SWEEPING_PATH.exists():
+            _boston_sweeping_cache = json.loads(BOSTON_SWEEPING_PATH.read_text()).get("streets", {})
+        else:
+            _boston_sweeping_cache = {}
+    return _boston_sweeping_cache
+
+
+def load_revere_streets():
+    global _revere_streets_cache
+    if _revere_streets_cache is None:
+        if REVERE_STREETS_PATH.exists():
+            _revere_streets_cache = json.loads(REVERE_STREETS_PATH.read_text())
+        else:
+            _revere_streets_cache = {"type": "FeatureCollection", "features": []}
+    return _revere_streets_cache
+
+
 def get_enriched_streets():
     global _enriched_streets_cache
     if _enriched_streets_cache is not None:
@@ -822,6 +965,141 @@ def get_enriched_streets():
         updated_feature["properties"] = props
         features.append(updated_feature)
 
+    brookline_rules = load_brookline_rules()
+    brookline_updated = _generated_at(BROOKLINE_RULES_PATH)
+    brookline_source_date = _source_date_label(BROOKLINE_RULES_PATH)
+    for feature in load_brookline_streets().get("features", []):
+        props = dict(feature.get("properties", {}))
+        seg_id = str(props.get("MASSDOT_OBJECTID") or "")
+        rule = brookline_rules.get(seg_id, {})
+        ownership = str(props.get("OWNERSHIP") or "").strip().lower()
+        meter_count = int(rule.get("meter_count_estimate") or 0)
+        active_meter_count = int(rule.get("active_meter_count_estimate") or 0)
+        accessible_count = int(rule.get("accessible_space_count") or 0)
+        if ownership == "private":
+            category = "private_rules_apply"
+            note = "Private way; parking rules are set by property owners and posted signage."
+        elif active_meter_count > 0:
+            category = "unknown"
+            note = (
+                f"Brookline GIS shows {active_meter_count} active public meter(s) near this block. "
+                "Brookline also enforces a townwide 2-hour daytime limit (Mon–Sat) on non-metered "
+                "streets and prohibits overnight street parking >1 hr from 2:00 AM–6:00 AM."
+            )
+        else:
+            category = "unknown"
+            note = (
+                "Exact curb signs are not mapped here. Brookline enforces a townwide 2-hour daytime "
+                "limit (Mon–Sat, exempt Sundays/holidays) and a 2:00 AM–6:00 AM overnight street parking ban."
+            )
+        props["PARKING_ACCESS"] = category
+        props["PARKING_DISPLAY_STATUS"] = _parking_display_status(category)
+        props["PARKING_NOTE"] = note
+        props["PARKING_RULE_SOURCE"] = (
+            "MassGIS/MassDOT Roads ownership" if category == "private_rules_apply" else ""
+        )
+        props["PARKING_SOURCE_URL"] = (
+            BROOKLINE_PARKING_SOURCE_URL if category == "private_rules_apply" else ""
+        )
+        props["PARKING_RULE_MATCH_LEVEL"] = (
+            "ownership_private" if category == "private_rules_apply" else ""
+        )
+        props["PARKING_CONFIDENCE"] = (
+            "medium" if category == "private_rules_apply" else "none"
+        )
+        props["PARKING_EVIDENCE"] = _cambridge_evidence_category(rule)
+        props["PARKING_EVIDENCE_SOURCE"] = "Town of Brookline GIS Public Parking"
+        props["PARKING_EVIDENCE_SOURCE_URL"] = BROOKLINE_PARKING_SOURCE_URL
+        props["PARKING_EVIDENCE_MATCH_LEVEL"] = (
+            rule.get("meter_match_confidence", "nearest_segment_approx")
+            if meter_count or accessible_count
+            else "none"
+        )
+        props["PARKING_EVIDENCE_CONFIDENCE"] = "low" if meter_count or accessible_count else "none"
+        props["PARKING_DATA_UPDATED_AT"] = brookline_updated
+        props["PARKING_SOURCE_DATE"] = brookline_source_date
+        props["PARKING_METER_BLOCK_COUNT"] = active_meter_count or None
+        props["PARKING_METER_HOURS"] = _format_count_values(rule.get("meter_operation_hours", []))
+        props["PARKING_METER_MAX_TIMES"] = _format_count_values(rule.get("meter_max_times", []))
+        props["PARKING_METER_RATES"] = _format_count_values(rule.get("meter_rates", []))
+        props["PARKING_MATCH_DISTANCE"] = _format_distance_summary(rule.get("meter_match_distance_meters"))
+        updated_feature = dict(feature)
+        updated_feature["properties"] = props
+        features.append(updated_feature)
+
+    boston_rules = load_boston_rules()
+    boston_updated = _generated_at(BOSTON_RULES_PATH)
+    boston_source_date = _source_date_label(BOSTON_RULES_PATH)
+    for feature in load_boston_streets().get("features", []):
+        props = dict(feature.get("properties", {}))
+        seg_id = str(props.get("MASSDOT_OBJECTID") or "")
+        rule = boston_rules.get(seg_id, {})
+        ownership = str(props.get("OWNERSHIP") or "").strip().lower()
+        meter_count = int(rule.get("meter_count_estimate") or 0)
+        active_meter_count = int(rule.get("active_meter_count_estimate") or 0)
+        if ownership == "private":
+            category = "private_rules_apply"
+            note = "Private way; parking rules are set by property owners and posted signage."
+        elif active_meter_count > 0:
+            category = "unknown"
+            note = (
+                f"Curb-level resident rules are not mapped for this block. Boston GIS shows "
+                f"{active_meter_count} active meter(s) near this segment; use the exact meter markers "
+                "and posted signs rather than treating the whole street as metered."
+            )
+        else:
+            category = "unknown"
+            note = (
+                "Curb-level parking rules are not mapped for this Boston street. Resident-only, "
+                "street sweeping, tow-away, or posted limits may apply; check posted signs."
+            )
+        props["PARKING_ACCESS"] = category
+        props["PARKING_DISPLAY_STATUS"] = _parking_display_status(category)
+        props["PARKING_NOTE"] = note
+        props["PARKING_RULE_SOURCE"] = (
+            "MassGIS/MassDOT Roads ownership" if category == "private_rules_apply" else ""
+        )
+        props["PARKING_SOURCE_URL"] = (
+            BOSTON_PARKING_SOURCE_URL if category == "private_rules_apply" else ""
+        )
+        props["PARKING_RULE_MATCH_LEVEL"] = (
+            "ownership_private" if category == "private_rules_apply" else ""
+        )
+        props["PARKING_CONFIDENCE"] = (
+            "medium" if category == "private_rules_apply" else "none"
+        )
+        props["PARKING_EVIDENCE"] = _cambridge_evidence_category(rule)
+        props["PARKING_EVIDENCE_SOURCE"] = "City of Boston GIS Parking Meters"
+        props["PARKING_EVIDENCE_SOURCE_URL"] = BOSTON_PARKING_SOURCE_URL
+        props["PARKING_EVIDENCE_MATCH_LEVEL"] = (
+            rule.get("meter_match_confidence", "nearest_segment_approx") if meter_count else "none"
+        )
+        props["PARKING_EVIDENCE_CONFIDENCE"] = "low" if meter_count else "none"
+        props["PARKING_DATA_UPDATED_AT"] = boston_updated
+        props["PARKING_SOURCE_DATE"] = boston_source_date
+        props["PARKING_METER_BLOCK_COUNT"] = active_meter_count or None
+        props["PARKING_METER_HOURS"] = _format_count_values(rule.get("meter_operation_hours", []))
+        props["PARKING_METER_MAX_TIMES"] = _format_count_values(rule.get("meter_max_times", []))
+        props["PARKING_MATCH_DISTANCE"] = _format_distance_summary(rule.get("meter_match_distance_meters"))
+        updated_feature = dict(feature)
+        updated_feature["properties"] = props
+        features.append(updated_feature)
+
+    revere_updated = _generated_at(REVERE_STREETS_PATH)
+    revere_source_date = _source_date_label(REVERE_STREETS_PATH)
+    for feature in load_revere_streets().get("features", []):
+        props = dict(feature.get("properties", {}))
+        category = props.get("PARKING_ACCESS") or "unknown"
+        props["PARKING_ACCESS"] = category
+        props["PARKING_DISPLAY_STATUS"] = _parking_display_status(category)
+        props["PARKING_RULE_SOURCE"] = "City of Revere Resident Parking GIS"
+        props["PARKING_SOURCE_URL"] = REVERE_PARKING_SOURCE_URL
+        props["PARKING_DATA_UPDATED_AT"] = revere_updated
+        props["PARKING_SOURCE_DATE"] = revere_source_date
+        updated_feature = dict(feature)
+        updated_feature["properties"] = props
+        features.append(updated_feature)
+
     _enriched_streets_cache = {
         "type": "FeatureCollection",
         "features": features,
@@ -835,7 +1113,11 @@ def street_segments() -> dict:
     for feature in get_enriched_streets()["features"]:
         props = feature["properties"]
         city = props["MUNICIPALITY"].lower()
-        source_id = props.get("CAMBRIDGE_SEGMENT_ID") or props.get("MASSDOT_OBJECTID")
+        source_id = (
+            props.get("CAMBRIDGE_SEGMENT_ID")
+            or props.get("REVERE_OBJECTID")
+            or props.get("MASSDOT_OBJECTID")
+        )
         if source_id is None:
             # Somerville publishes no segment ID. Keep links stable across row reordering.
             source_id = hashlib.sha256(
@@ -1011,6 +1293,34 @@ def _cambridge_accessible_indexed() -> tuple[dict, list[tuple[tuple[float, float
     return collection.get("properties", {}), indexed
 
 
+@lru_cache(maxsize=2)
+def _regional_meters_indexed(
+    active_only: bool,
+) -> tuple[dict, list[tuple[tuple[float, float, float, float] | None, dict]]]:
+    features = []
+    for collection in (
+        load_cambridge_meter_spaces(),
+        load_brookline_meters(),
+        load_boston_meters(),
+    ):
+        for feature in collection.get("features", []):
+            if not active_only or _in_service(feature):
+                features.append(feature)
+    indexed = [(_geometry_bbox(feature["geometry"]), feature) for feature in features]
+    metadata = {"scope": "regional", "feature_count": len(features)}
+    return metadata, indexed
+
+
+@lru_cache(maxsize=1)
+def _regional_accessible_indexed() -> tuple[dict, list[tuple[tuple[float, float, float, float] | None, dict]]]:
+    features = [
+        *load_cambridge_accessible_spaces().get("features", []),
+        *load_brookline_accessible_spaces().get("features", []),
+    ]
+    indexed = [(_geometry_bbox(feature["geometry"]), feature) for feature in features]
+    return {"scope": "regional", "feature_count": len(features)}, indexed
+
+
 @lru_cache(maxsize=1)
 def _encoded_public_parking_facilities() -> bytes:
     return _encode_json(load_public_parking_facilities())
@@ -1071,9 +1381,12 @@ def _visitor_options() -> bytes:
         *somerville_options(load_streets()["features"], load_parking_rules(),
                             _normalize_street_name, SOMERVILLE_RULE_SOURCE_URL),
         *cambridge_options(load_cambridge_meter_spaces()["features"], CAMBRIDGE_PARKING_SOURCE_URL),
+        *brookline_options(load_brookline_meters()["features"], BROOKLINE_PARKING_SOURCE_URL),
+        *boston_options(load_boston_meters()["features"], BOSTON_PARKING_SOURCE_URL),
         *facility_options(load_public_parking_facilities()["features"]),
         *medford_sunday_options(load_medford_streets()["features"], load_medford_rules(),
                                 _normalize_street_name, MEDFORD_RULE_SOURCE_URL),
+        *revere_options(load_revere_streets()["features"], REVERE_PARKING_SOURCE_URL),
     ])
 
 
@@ -1085,6 +1398,57 @@ def find_destinations(q: str = Query(min_length=2, max_length=120)):
 @app.get("/api/visitor-parking")
 def get_visitor_parking():
     return _encoded_json_response(_visitor_options())
+
+
+@app.get("/api/parking-evidence/meters")
+def get_regional_meters(
+    active_only: bool = False,
+    bbox: str | None = Query(default=None, max_length=120),
+):
+    """Return mapped meter evidence across Cambridge, Brookline, and Boston."""
+    parsed_bbox = _parse_bbox(bbox)
+    metadata, indexed = _regional_meters_indexed(active_only)
+    if parsed_bbox:
+        features = [
+            feature
+            for fbbox, feature in indexed
+            if _bboxes_intersect(fbbox, parsed_bbox)
+        ]
+    else:
+        features = [feature for _, feature in indexed]
+    return _encoded_json_response(
+        _encode_json(
+            {
+                "type": "FeatureCollection",
+                "properties": {**metadata, "feature_count": len(features)},
+                "features": features,
+            }
+        )
+    )
+
+
+@app.get("/api/parking-evidence/accessible")
+def get_regional_accessible_spaces(
+    bbox: str | None = Query(default=None, max_length=120),
+):
+    """Return mapped public accessible spaces across Cambridge and Brookline."""
+    parsed_bbox = _parse_bbox(bbox)
+    metadata, indexed = _regional_accessible_indexed()
+    if parsed_bbox:
+        features = [
+            feature
+            for fbbox, feature in indexed
+            if _bboxes_intersect(fbbox, parsed_bbox)
+        ]
+    else:
+        features = [feature for _, feature in indexed]
+    return _json_response(
+        {
+            "type": "FeatureCollection",
+            "properties": {**metadata, "feature_count": len(features)},
+            "features": features,
+        }
+    )
 
 
 @app.get("/api/parking-evidence/cambridge/meters")
@@ -1183,6 +1547,13 @@ def get_street_details(segment_id: str):
             for row in rule.get(f"schedule_{schedule.lower()}_rows", [])
             if isinstance(row, dict)
         ]
+    if props["MUNICIPALITY"] == "Boston":
+        sweeping = load_boston_street_sweeping().get(
+            _normalize_street_name(props.get("STNAME")), []
+        )
+        if sweeping:
+            props["SWEEPING_ROWS"] = sweeping
+            props["SWEEPING_SOURCE_URL"] = BOSTON_SWEEPING_SOURCE_URL
     return _json_response(props)
 
 
@@ -1210,7 +1581,7 @@ def search_streets(
         return _json_response({"results": []} if view == "summary" else {"type": "FeatureCollection", "features": []})
 
     indexed = _street_search_index()
-    cities = ("CAMBRIDGE", "MEDFORD", "SOMERVILLE")
+    cities = ("BOSTON", "BROOKLINE", "CAMBRIDGE", "MEDFORD", "REVERE", "SOMERVILLE")
 
     # 1. Exact municipality search (e.g. "Cambridge", "Somerville", "Medford")
     if norm_query in cities:
@@ -1319,12 +1690,37 @@ def get_stats():
 
     cambridge_meters = load_cambridge_meter_spaces().get("features", [])
     cambridge_accessible = load_cambridge_accessible_spaces().get("features", [])
+    brookline_meters = load_brookline_meters().get("features", [])
+    brookline_accessible = load_brookline_accessible_spaces().get("features", [])
+    boston_meters = load_boston_meters().get("features", [])
     public_facilities = load_public_parking_facilities().get("features", [])
+    cambridge_active_meters = sum(_in_service(feature) for feature in cambridge_meters)
+    brookline_active_meters = sum(_in_service(feature) for feature in brookline_meters)
+    boston_active_meters = sum(_in_service(feature) for feature in boston_meters)
     parking_evidence_counts = {
         "cambridge_meter_spaces": len(cambridge_meters),
-        "cambridge_active_meter_spaces": sum(_in_service(feature) for feature in cambridge_meters),
+        "cambridge_active_meter_spaces": cambridge_active_meters,
         "cambridge_accessible_spaces": len(cambridge_accessible),
+        "brookline_meter_spaces": len(brookline_meters),
+        "brookline_active_meter_spaces": brookline_active_meters,
+        "brookline_accessible_spaces": len(brookline_accessible),
+        "boston_meter_spaces": len(boston_meters),
+        "boston_active_meter_spaces": boston_active_meters,
+        "total_active_meter_spaces": (
+            cambridge_active_meters + brookline_active_meters + boston_active_meters
+        ),
+        "total_accessible_spaces": len(cambridge_accessible) + len(brookline_accessible),
         "public_parking_facilities": len(public_facilities),
+        "boston_public_parking_facilities": sum(
+            1
+            for feature in public_facilities
+            if feature.get("properties", {}).get("MUNICIPALITY") == "Boston"
+        ),
+        "brookline_public_parking_facilities": sum(
+            1
+            for feature in public_facilities
+            if feature.get("properties", {}).get("MUNICIPALITY") == "Brookline"
+        ),
         "cambridge_public_parking_facilities": sum(
             1
             for feature in public_facilities

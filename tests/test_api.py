@@ -20,6 +20,11 @@ def test_health_is_lightweight_and_hardened():
     assert "geolocation=(self)" in response.headers["permissions-policy"]
     assert "default-src 'self'" in response.headers["content-security-policy"]
 
+    head_response = client.head("/api/health")
+    assert head_response.status_code == 200
+    assert head_response.content == b""
+    assert head_response.headers["x-content-type-options"] == "nosniff"
+
 
 def test_stats_normalizes_missing_ownership():
     response = client.get("/api/stats")

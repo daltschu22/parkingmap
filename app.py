@@ -1036,9 +1036,11 @@ def get_version():
     return _json_response({"app_version": APP_VERSION, "static_version": STATIC_VERSION})
 
 
-@app.get("/api/health")
-def get_health():
+@app.api_route("/api/health", methods=["GET", "HEAD"])
+def get_health(request: Request):
     """Return a lightweight health response without loading map datasets."""
+    if request.method == "HEAD":
+        return Response(status_code=200, media_type="application/json")
     return _json_response({"status": "ok", "app_version": APP_VERSION})
 
 

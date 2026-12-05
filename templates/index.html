@@ -1,18 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-app-version="{{ app_version }}">
+<html lang="en" data-app-version="{{ static_version }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0b1220">
     <title>Can I Park Here?</title>
-    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v={{ app_version }}">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
-          integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
-          integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="">
-    <link rel="stylesheet" href="/static/css/style.css?v={{ app_version }}">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v={{ static_version }}">
+    <link rel="stylesheet" href="/static/vendor/leaflet@1.9.4/leaflet.css?v={{ static_version }}">
+    <link rel="stylesheet" href="/static/vendor/leaflet.markercluster@1.5.3/MarkerCluster.css?v={{ static_version }}">
+    <link rel="stylesheet" href="/static/vendor/leaflet.markercluster@1.5.3/MarkerCluster.Default.css?v={{ static_version }}">
+    <link rel="stylesheet" href="/static/css/style.css?v={{ static_version }}">
 </head>
 <body>
     <div class="app-container">
@@ -38,7 +35,7 @@
                 <label class="visually-hidden" id="search-label" for="search-input">Destination address or place name</label>
                 <div class="search-container">
                     <div class="search-field">
-                        <input type="search" id="search-input" placeholder="Where are you going?" autocomplete="off" maxlength="100">
+                        <input type="search" id="search-input" placeholder="Where are you going?" autocomplete="off" maxlength="100" aria-autocomplete="list" aria-controls="search-results">
                         <button type="button" id="clear-search-btn" class="icon-button clear-search-button" aria-label="Clear search" hidden>
                             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
                         </button>
@@ -50,21 +47,35 @@
                         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
                     </button>
                 </div>
-                <details id="arrival-editor">
-                    <summary>Arrival <strong id="arrival-label">Now</strong></summary>
-                    <form id="arrival-form">
-                        <label for="arrival-time">Arrival date and time in Boston</label>
-                        <input type="datetime-local" id="arrival-time" required>
-                        <small>Check posted signs for holiday schedules and temporary changes.</small>
-                        <div><button type="submit">Set arrival</button>
-                            <button type="button" id="arrival-now">Use now</button></div>
-                    </form>
-                </details>
+                <div class="timing-row">
+                    <details id="arrival-editor">
+                        <summary>Arrival <strong id="arrival-label">Now</strong><span id="arrival-holiday" class="holiday-pill" hidden></span></summary>
+                        <form id="arrival-form">
+                            <label for="arrival-time">Arrival date and time in Boston</label>
+                            <input type="datetime-local" id="arrival-time" required>
+                            <small>Evaluates Massachusetts legal holidays automatically. Check posted signs for temporary changes.</small>
+                            <div class="arrival-form-actions"><button type="submit">Set arrival</button>
+                                <button type="button" id="arrival-now">Use now</button></div>
+                        </form>
+                    </details>
+                    <label class="stay-control" for="stay-select">
+                        <span>Stay</span>
+                        <select id="stay-select" aria-label="Planned stay duration">
+                            <option value="0">Any</option>
+                            <option value="30">30 min</option>
+                            <option value="60">1 hr</option>
+                            <option value="120" selected>2 hr</option>
+                            <option value="180">3 hr</option>
+                            <option value="240">4 hr</option>
+                            <option value="360">6+ hr</option>
+                        </select>
+                    </label>
+                </div>
                 <div id="destination-context" hidden>
                     <button type="button" id="center-destination" title="Center the map on your destination"></button>
                 </div>
                 <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
-                <div id="search-results" class="search-results" aria-label="Search results" hidden></div>
+                <div id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></div>
             </section>
 
             <div class="sidebar-body" id="sidebar-body">
@@ -98,15 +109,16 @@
 
                         <fieldset class="evidence-controls">
                             <legend>Close-up map layers</legend>
-                            <label><input type="checkbox" data-evidence-layer="public-facilities"><span class="evidence-control-symbol evidence-control-symbol--facility" aria-hidden="true">P</span><span>Public-access lots and garages <small>(all facility pins)</small></span></label>
-                            <label><input type="checkbox" data-evidence-layer="meters" checked><span class="evidence-control-symbol evidence-control-symbol--meter" aria-hidden="true"></span><span>Active Cambridge meter spaces</span></label>
-                            <label><input type="checkbox" data-evidence-layer="accessible"><span class="evidence-control-symbol evidence-control-symbol--accessible" aria-hidden="true">♿</span><span>Cambridge accessible spaces</span></label>
-                            <label><input type="checkbox" id="street-context"><span>Show permit, restricted and unconfirmed streets</span></label>
+                            <label><input type="checkbox" data-evidence-layer="public-facilities"><span class="evidence-control-symbol evidence-control-symbol--facility" aria-hidden="true">P</span><span>Public-access lots and garages <small>(all facility pins)</small><em class="layer-state-note" data-layer-note="public-facilities"></em></span></label>
+                            <label><input type="checkbox" data-evidence-layer="meters" checked><span class="evidence-control-symbol evidence-control-symbol--meter" aria-hidden="true"></span><span>Active Cambridge meter spaces<em class="layer-state-note" data-layer-note="meters"></em></span></label>
+                            <label><input type="checkbox" data-evidence-layer="accessible"><span class="evidence-control-symbol evidence-control-symbol--accessible" aria-hidden="true">♿</span><span>Cambridge accessible spaces<em class="layer-state-note" data-layer-note="accessible"></em></span></label>
+                            <label><input type="checkbox" id="street-context"><span class="evidence-control-symbol evidence-control-symbol--street" aria-hidden="true">—</span><span>Show permit, restricted and unconfirmed streets</span></label>
                             <p class="evidence-help">Individual spaces and facility pins appear at street zoom. Availability is not live.</p>
                         </fieldset>
 
                         <div class="street-key" aria-label="Street line meanings">
-                            <span><i class="street-key-line street-key-line--restricted"></i>Localized restriction or private street</span>
+                            <span><i class="street-key-line street-key-line--restricted"></i>Localized permit rule or private way</span>
+                            <span><i class="street-key-line street-key-line--permit"></i>Somerville citywide permit baseline</span>
                             <span><i class="street-key-line street-key-line--unknown"></i>Exact curb not confirmed</span>
                             <span><i class="street-key-line street-key-line--selected"></i>Selected map segment</span>
                         </div>
@@ -140,12 +152,10 @@
         </main>
     </div>
 
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
-            integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin=""></script>
-    <script src="/static/js/arrival.js?v={{ app_version }}"></script>
-    <script src="/static/js/main.js?v={{ app_version }}"></script>
-    <script src="/static/js/visitor.js?v={{ app_version }}"></script>
+    <script src="/static/vendor/leaflet@1.9.4/leaflet.js?v={{ static_version }}"></script>
+    <script src="/static/vendor/leaflet.markercluster@1.5.3/leaflet.markercluster.js?v={{ static_version }}"></script>
+    <script src="/static/js/arrival.js?v={{ static_version }}"></script>
+    <script src="/static/js/main.js?v={{ static_version }}"></script>
+    <script src="/static/js/visitor.js?v={{ static_version }}"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ from pathlib import Path
 import pdfplumber
 from pypdf import PdfReader
 
+from street_names import normalize_street_name
 from visitor_parking import public_time_limit
 
 BASE_DIR = Path(__file__).parent
@@ -22,7 +23,7 @@ PDF_PATH = DATA_DIR / "traffic-regulations.pdf"
 STREETS_PATH = DATA_DIR / "streets.geojson"
 OUTPUT_PATH = DATA_DIR / "parking_rules_by_street.json"
 SOURCE_METADATA_PATH = PDF_PATH.with_suffix(PDF_PATH.suffix + ".metadata.json")
-PARSER_VERSION = 3
+PARSER_VERSION = 4
 
 
 class SourceValidationError(ValueError):
@@ -35,47 +36,6 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
-
-
-def normalize_street_name(value: str | None) -> str:
-    if not value:
-        return ""
-
-    text = re.sub(r"[^A-Za-z0-9 ]+", " ", value.upper())
-    text = re.sub(r"\s+", " ", text).strip()
-    if not text:
-        return ""
-
-    token_map = {
-        "STREET": "ST",
-        "ST": "ST",
-        "AVENUE": "AVE",
-        "AVE": "AVE",
-        "ROAD": "RD",
-        "RD": "RD",
-        "DRIVE": "DR",
-        "DR": "DR",
-        "PLACE": "PL",
-        "PL": "PL",
-        "COURT": "CT",
-        "CT": "CT",
-        "TERRACE": "TER",
-        "TER": "TER",
-        "PARKWAY": "PKWY",
-        "PKWY": "PKWY",
-        "SQUARE": "SQ",
-        "SQ": "SQ",
-        "HIGHWAY": "HWY",
-        "HWY": "HWY",
-        "LANE": "LN",
-        "LN": "LN",
-        "BOULEVARD": "BLVD",
-        "BLVD": "BLVD",
-        "CIRCLE": "CIR",
-        "CIR": "CIR",
-    }
-    tokens = [token_map.get(token, token) for token in text.split()]
-    return " ".join(tokens)
 
 
 def load_street_candidates() -> tuple[list[str], dict[str, str]]:
@@ -164,6 +124,13 @@ def schedule_rows(document, start: int, end: int) -> list[dict]:
 
 
 def meter_action(restriction: str) -> str:
+    """Classify a Schedule F (Metered Parking Zones) row.
+
+    Schedule F lists metered parking zones; ordinary rows often state only a
+    time limit, hours, footage, or blank default without repeating the word
+    'meter'. Only explicit removals, proposals, seasonal notices, and
+    non-visitor prohibitions/EV-only rows are excluded from active meter listings.
+    """
     text = restriction.casefold()
     if re.search(r"\b(remov\w*|rescind\w*)\b", text):
         return "seasonal_removal" if "seasonal" in text else "removal"
@@ -171,9 +138,15 @@ def meter_action(restriction: str) -> str:
         return "proposed"
     if "seasonal" in text:
         return "seasonal"
-    if re.search(r"\bmeters?\b|\bmetered\b", text):
-        return "installation" if re.search(r"\binstall\w*\b", text) else "meter_listed"
-    return "other"
+    if re.search(
+        r"\b(?:npat|nphtc|no parking|no stopping|tow zone|fire lane|"
+        r"electric vehicles?|actively charging|ev charging|handicap|disabled)\b",
+        text,
+    ):
+        return "other"
+    if re.search(r"\binstall\w*\b", text) and re.search(r"\bmeters?\b|\bmetered\b", text):
+        return "installation"
+    return "meter_listed"
 
 
 def meter_count(restriction: str) -> int | None:
@@ -271,6 +244,14 @@ def build_rules() -> dict:
     for schedule, rows in schedules.items():
         for row in rows:
             key = normalize_street_name(row["location"])
+            if key not in streets and key:
+                suffix_matches = [
+                    f"{key} {suffix}"
+                    for suffix in ("ST", "AVE", "RD", "DR", "PL", "CT", "TER", "LN", "BLVD")
+                    if f"{key} {suffix}" in streets
+                ]
+                if len(suffix_matches) == 1:
+                    key = suffix_matches[0]
             if schedule == "F":
                 row["action"] = meter_action(row["restriction"])
             if key not in streets:

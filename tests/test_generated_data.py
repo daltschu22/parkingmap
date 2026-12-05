@@ -81,11 +81,11 @@ def test_public_parking_facilities_have_valid_shared_grain_and_sources():
     features = facilities["features"]
     ids = [feature["properties"]["FACILITY_ID"] for feature in features]
 
-    assert len(features) == 32
+    assert len(features) == 38
     assert len(ids) == len(set(ids))
     assert Counter(
         feature["properties"]["MUNICIPALITY"] for feature in features
-    ) == {"Cambridge": 11, "Somerville": 20, "Medford": 1}
+    ) == {"Cambridge": 11, "Somerville": 20, "Medford": 7}
     assert Counter(
         feature["properties"]["FACILITY_TYPE"]
         for feature in features
@@ -208,3 +208,25 @@ def test_medford_time_windows_are_not_reported_as_unconditional_permit_rules():
 
     assert counts["resident_permit_time_restricted"] == 104
     assert counts["resident_permit_required"] == 136
+    assert counts["private_rules_apply"] == 281
+
+
+def test_medford_geopdf_lots_exclude_business_only_salem_street():
+    facilities = load_json("data/processed/public_parking_facilities.geojson")
+    medford_names = {
+        f["properties"]["NAME"]
+        for f in facilities["features"]
+        if f["properties"]["MUNICIPALITY"] == "Medford"
+    }
+    assert "Clippership Drive Lot" in medford_names
+    assert "Governors Avenue Parking Lot" in medford_names
+    assert "West Medford Parking Lot" in medford_names
+    assert "Salem Street Parking Lot" not in medford_names
+
+
+def test_somerville_schedule_f_retains_davis_square_holland_st_meters():
+    rules = load_json("data/parking_rules_by_street.json")
+    assert rules["streets"]["HOLLAND ST"]["has_metered_segment"] is True
+    assert rules["streets"]["HERBERT ST"]["has_metered_segment"] is True
+    assert rules["streets"]["MEACHAM RD"]["has_metered_segment"] is True
+    assert rules["streets"]["CEDAR ST"]["has_metered_segment"] is False

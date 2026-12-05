@@ -39,16 +39,16 @@ def test_stats_separate_cambridge_point_evidence_from_street_rules():
         "cambridge_meter_spaces": 3310,
         "cambridge_active_meter_spaces": 2562,
         "cambridge_accessible_spaces": 154,
-        "public_parking_facilities": 32,
-        "medford_public_parking_facilities": 1,
+        "public_parking_facilities": 38,
+        "medford_public_parking_facilities": 7,
         "cambridge_public_parking_facilities": 11,
         "somerville_public_parking_facilities": 20,
     }
     assert stats["parking_access"]["unknown"] >= 2643
     assert stats["parking_access"].get("metered_segments_known", 0) == 0
     assert stats["parking_display"] == {
-        "restricted": 493,
-        "unknown": 6594,
+        "restricted": 774,
+        "unknown": 6313,
     }
 
 
@@ -135,7 +135,7 @@ def test_public_facilities_are_exposed_and_experimental_imagery_is_not_in_ui():
 
     assert facilities.status_code == 200
     features = facilities.json()["features"]
-    assert len(features) == 32
+    assert len(features) == 38
     assert {feature["properties"]["MUNICIPALITY"] for feature in features} == {
         "Medford",
         "Cambridge",
@@ -143,6 +143,76 @@ def test_public_facilities_are_exposed_and_experimental_imagery_is_not_in_ui():
     }
     assert "Public-access lots and garages" in page.text
     assert "Use my location" in page.text
-    assert "leaflet.markercluster@1.5.3" in page.text
+    assert "/static/vendor/leaflet.markercluster@1.5.3" in page.text
+    assert "https://unpkg.com" not in page.text
+    assert "unpkg.com" not in page.headers["content-security-policy"]
     assert "Mapillary sign references" not in page.text
     assert "Reference-matched detections" not in page.text
+
+
+def test_street_search_normalizes_suffixes_and_avoids_midword_substrings():
+    for query, expected_cities in (
+        ("Otis Street Cambridge", {"Cambridge"}),
+        ("Beacon Street", {"Cambridge", "Somerville"}),
+        ("Highland Avenue", {"Cambridge", "Medford", "Somerville"}),
+        ("Main Street", {"Cambridge", "Medford", "Somerville"}),
+        ("Massachusetts Avenue", {"Cambridge", "Medford"}),
+        ("Mass Ave", {"Cambridge", "Medford"}),
+    ):
+        resp = client.get("/api/streets/search", params={"q": query, "view": "summary"})
+        assert resp.status_code == 200
+        cities = {row["municipality"] for row in resp.json()["results"]}
+        assert expected_cities.issubset(cities), (query, cities)
+
+    elm = client.get("/api/streets/search", params={"q": "Elm St Somerville", "view": "summary"})
+    assert elm.status_code == 200
+    names = {row["name"].upper() for row in elm.json()["results"]}
+    assert "ELM ST" in names
+    assert "BELMONT ST" not in names
+
+    too_short = client.get("/api/streets/search", params={"q": ""})
+    assert too_short.status_code == 422
+
+
+def test_bbox_filtering_reduces_cambridge_meter_and_street_payloads():
+    harvard = client.get(
+        "/api/parking-evidence/cambridge/meters",
+        params={"active_only": "true", "bbox": "-71.125,42.370,-71.115,42.378"},
+    )
+    medford = client.get(
+        "/api/parking-evidence/cambridge/meters",
+        params={"active_only": "true", "bbox": "-71.120,42.415,-71.100,42.425"},
+    )
+    bad = client.get(
+        "/api/parking-evidence/cambridge/meters",
+        params={"bbox": "not-a-bbox"},
+    )
+    assert harvard.status_code == 200
+    assert 50 < len(harvard.json()["features"]) < 1000
+    assert medford.status_code == 200
+    assert len(medford.json()["features"]) == 0
+    assert bad.status_code == 422
+
+    map_slice = client.get(
+        "/api/streets",
+        params={"view": "map", "bbox": "-71.125,42.394,-71.118,42.399"},
+    )
+    assert map_slice.status_code == 200
+    assert 10 < len(map_slice.json()["features"]) < 500
+
+
+def test_street_details_include_real_source_date_and_schedules():
+    # Somerville corridor rule + edition date
+    som = client.get("/api/streets/search", params={"q": "Highland Ave Somerville", "view": "summary"}).json()["results"][0]
+    detail = client.get(f"/api/streets/segments/{som['segment_ids'][0]}").json()
+    assert "2026" in detail["PARKING_SOURCE_DATE"]
+    assert detail.get("CORRIDOR_RULE")
+
+    # Medford weekday time-window street exposes structured PERMIT_SCHEDULE
+    charn = client.get("/api/streets/search", params={"q": "Charnwood Road Medford", "view": "summary"}).json()["results"][0]
+    med_detail = client.get(f"/api/streets/segments/{charn['segment_ids'][0]}").json()
+    assert med_detail["PERMIT_SCHEDULE"] == {
+        "days": [1, 2, 3, 4, 5],
+        "window": [420, 1140],
+        "holidays_excluded": True,
+    }

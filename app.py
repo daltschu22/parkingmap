@@ -2,16 +2,27 @@
 Parking Map - Interactive street parking-rule visualization.
 """
 
+from contextlib import asynccontextmanager
 import hashlib
 import json
 import os
 import re
+import threading
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
-from destinations import normalize_street_name as _normalize_street_name, search_destinations
-from visitor_parking import (cambridge_options, facility_options, medford_sunday_options,
-                             medford_sunday_rule, meter_schedule, somerville_options)
+
+from destinations import search_destinations
+from street_names import normalize_street_name as _normalize_street_name
+from visitor_parking import (
+    cambridge_options,
+    facility_options,
+    medford_permit_schedule,
+    medford_sunday_options,
+    medford_sunday_rule,
+    meter_schedule,
+    somerville_options,
+)
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
@@ -19,14 +30,44 @@ from starlette.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-app = FastAPI(title="Parking Map")
-app.add_middleware(GZipMiddleware, minimum_size=1_000, compresslevel=6)
-APP_VERSION = "2026-11-17-live-sheet-v1"
+APP_VERSION = "2026-12-05-improvements-v2"
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
 TEMPLATES_DIR = BASE_DIR / "templates"
 STATIC_DIR = BASE_DIR / "static"
+
+
+def _compute_static_version() -> str:
+    """Hash static assets so immutable cache headers automatically bust on edits."""
+    digest = hashlib.sha256()
+    for path in sorted(STATIC_DIR.rglob("*")):
+        if path.is_file():
+            digest.update(str(path.relative_to(STATIC_DIR)).encode())
+            digest.update(path.read_bytes())
+    return digest.hexdigest()[:12]
+
+
+STATIC_VERSION = _compute_static_version()
+
+
+def _warm_caches_background() -> None:
+    try:
+        _visitor_options()
+        _encoded_map_streets()
+    except Exception:
+        pass
+
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    if os.getenv("PARKINGMAP_SKIP_WARMUP") != "1":
+        threading.Thread(target=_warm_caches_background, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Parking Map", lifespan=_lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=1_000, compresslevel=6)
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 templates = Jinja2Templates(directory=TEMPLATES_DIR)
@@ -80,6 +121,7 @@ IMAGERY_REFERENCE_MATCHES_PATH = (
 SOMERVILLE_RULE_SOURCE_URL = "https://s3.amazonaws.com/somervillema-live/s3fs-public/traffic-commission-rules-regulations.pdf"
 SOMERVILLE_STREET_SOURCE_URL = "https://data.somervillema.gov/"
 MEDFORD_RULE_SOURCE_URL = "https://www.medfordma.org/fs/resource-manager/view/c2132e77-d61f-40b1-9aa8-1add88772e3d"
+MEDFORD_OWNERSHIP_SOURCE_URL = "https://www.medfordma.org/fs/resource-manager/view/3f8a4be0-0e79-46b8-9c72-c7241deab7db"
 MEDFORD_STREET_SOURCE_URL = (
     "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/"
     "MassDOTRoads_gdb/FeatureServer/0"
@@ -102,9 +144,9 @@ async def add_response_headers(request: Request, call_next):
     response.headers["Cross-Origin-Opener-Policy"] = "same-origin"
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
-        "script-src 'self' https://unpkg.com https://static.cloudflareinsights.com; "
-        "style-src 'self' 'unsafe-inline' https://unpkg.com; "
-        "img-src 'self' data: blob: https://unpkg.com https://tile.openstreetmap.org "
+        "script-src 'self' https://static.cloudflareinsights.com; "
+        "style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data: blob: https://tile.openstreetmap.org "
         "https://server.arcgisonline.com; "
         "connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
     )
@@ -148,6 +190,29 @@ def _generated_at(path: Path) -> str:
         or (content.get("properties") or {}).get("generated_at_utc")
         or ""
     )
+
+
+@lru_cache(maxsize=None)
+def _source_date_label(path: Path) -> str:
+    """Return the official municipal source edition or fetch date, not just build time."""
+    if not path.exists():
+        return ""
+    content = json.loads(path.read_text())
+    source = content.get("source") or {}
+    if source.get("edition"):
+        return f"{source['edition']} edition"
+    if source.get("last_modified"):
+        return str(source["last_modified"])
+    if source.get("downloaded_at_utc"):
+        return str(source["downloaded_at_utc"])
+    sources = content.get("sources") or {}
+    for key in ("metered_spaces", "street_centerlines"):
+        item = sources.get(key) or {}
+        if item.get("last_modified"):
+            return str(item["last_modified"])
+        if item.get("fetched_at_utc"):
+            return str(item["fetched_at_utc"])
+    return _generated_at(path)
 
 
 def _classify_parking_access(properties: dict, rules: dict) -> tuple[str, str]:
@@ -619,6 +684,22 @@ def get_enriched_streets():
             else "none"
         )
         props["PARKING_DATA_UPDATED_AT"] = _generated_at(PARKING_RULES_PATH)
+        props["PARKING_SOURCE_DATE"] = _source_date_label(PARKING_RULES_PATH)
+        corridor_row = next(
+            (
+                r
+                for r in rule.get("schedule_d_rows", [])
+                if isinstance(r, dict)
+                and str(r.get("from") or "").strip().casefold().startswith("all unless otherwise")
+            ),
+            None,
+        )
+        if corridor_row and ownership == "public":
+            props["CORRIDOR_RULE"] = corridor_row.get("restriction") or ""
+            props["PARKING_NOTE"] = (
+                f"Corridor Schedule D rule (unless otherwise posted): {corridor_row['restriction']}. "
+                + props["PARKING_NOTE"]
+            )
         updated_feature = dict(feature)
         updated_feature["properties"] = props
         features.append(updated_feature)
@@ -631,6 +712,10 @@ def get_enriched_streets():
         segment_evidence = medford_segment_rules.get(
             str(props.get("MASSDOT_OBJECTID") or "")
         )
+        if segment_evidence and segment_evidence.get("ownership"):
+            props["OWNERSHIP"] = segment_evidence["ownership"]
+            if segment_evidence.get("ownership_source"):
+                props["OWNERSHIP_SOURCE"] = segment_evidence["ownership_source"]
         street_key = _normalize_street_name(props.get("STNAME"))
         rows = medford_rules.get(street_key, [])
         partial_rows = [
@@ -647,13 +732,19 @@ def get_enriched_streets():
                 if rows
                 else "none"
             )
+        schedule = medford_permit_schedule(rows) if category == "resident_permit_time_restricted" else None
         props["PARKING_ACCESS"] = category
         props["SUNDAY_PERMIT_EXCEPTION"] = props.get("OWNERSHIP") == "Public" and bool(medford_sunday_rule(rows))
+        props["PERMIT_SCHEDULE"] = schedule
         props["PARKING_DISPLAY_STATUS"] = _parking_display_status(category)
         props["PARKING_NOTE"] = note
         if category == "private_rules_apply":
-            props["PARKING_RULE_SOURCE"] = "MassGIS/MassDOT Roads ownership"
-            props["PARKING_SOURCE_URL"] = MEDFORD_STREET_SOURCE_URL
+            if "Medford Engineering" in str(props.get("OWNERSHIP_SOURCE") or ""):
+                props["PARKING_RULE_SOURCE"] = "Medford List of Public Roads and Private Ways"
+                props["PARKING_SOURCE_URL"] = MEDFORD_OWNERSHIP_SOURCE_URL
+            else:
+                props["PARKING_RULE_SOURCE"] = "MassGIS/MassDOT Roads ownership"
+                props["PARKING_SOURCE_URL"] = MEDFORD_STREET_SOURCE_URL
         else:
             props["PARKING_RULE_SOURCE"] = "Medford Resident Permit Parking Streets"
             props["PARKING_SOURCE_URL"] = MEDFORD_RULE_SOURCE_URL
@@ -662,6 +753,7 @@ def get_enriched_streets():
             segment_evidence.get("confidence") if segment_evidence else None
         )
         props["PARKING_DATA_UPDATED_AT"] = _generated_at(MEDFORD_SEGMENT_RULES_PATH)
+        props["PARKING_SOURCE_DATE"] = _source_date_label(MEDFORD_RULES_PATH)
         props["PARKING_MEDFORD_RULE_COUNT"] = len(rows)
         props["PARKING_MEDFORD_PARTIAL_RULE_COUNT"] = len(partial_rows)
         props["PARKING_MEDFORD_MATCHED_PARTIAL_RULE_COUNT"] = (
@@ -707,6 +799,7 @@ def get_enriched_streets():
             "low" if meter_count or accessible_count else "none"
         )
         props["PARKING_DATA_UPDATED_AT"] = _generated_at(CAMBRIDGE_RULES_PATH)
+        props["PARKING_SOURCE_DATE"] = _source_date_label(CAMBRIDGE_RULES_PATH)
         props["PARKING_CAMBRIDGE_METER_COUNT_ESTIMATE"] = meter_count
         props["PARKING_CAMBRIDGE_ACTIVE_METER_COUNT_ESTIMATE"] = active_meter_count
         props["PARKING_CAMBRIDGE_INACTIVE_METER_COUNT_ESTIMATE"] = max(
@@ -755,18 +848,82 @@ def street_segments() -> dict:
     return segments
 
 
+def _geometry_bbox(geometry: dict) -> tuple[float, float, float, float] | None:
+    gtype = geometry.get("type")
+    coords = geometry.get("coordinates")
+    if not coords:
+        return None
+    if gtype == "Point":
+        x, y = coords[0], coords[1]
+        return (x, y, x, y)
+    if gtype == "LineString":
+        pts = coords
+    elif gtype == "MultiLineString":
+        pts = [p for line in coords for p in line]
+    elif gtype == "Polygon":
+        pts = [p for ring in coords for p in ring]
+    elif gtype == "MultiPolygon":
+        pts = [p for poly in coords for ring in poly for p in ring]
+    else:
+        return None
+    if not pts:
+        return None
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def _parse_bbox(raw: str | None) -> tuple[float, float, float, float] | None:
+    if not raw:
+        return None
+    parts = [p.strip() for p in raw.split(",")]
+    if len(parts) != 4:
+        raise HTTPException(status_code=422, detail="bbox must be west,south,east,north")
+    try:
+        west, south, east, north = (float(p) for p in parts)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="bbox values must be numbers") from exc
+    if west > east or south > north:
+        raise HTTPException(status_code=422, detail="bbox min coordinates must not exceed max coordinates")
+    return (west, south, east, north)
+
+
+def _bboxes_intersect(
+    a: tuple[float, float, float, float] | None,
+    b: tuple[float, float, float, float],
+) -> bool:
+    if a is None:
+        return False
+    return not (a[2] < b[0] or a[0] > b[2] or a[3] < b[1] or a[1] > b[3])
+
+
 @lru_cache(maxsize=1)
-def _encoded_map_streets() -> bytes:
-    fields = ("MUNICIPALITY", "STNAME", "PARKING_ACCESS", "PARKING_DISPLAY_STATUS", "SUNDAY_PERMIT_EXCEPTION")
-    features = [
-        {
-            "type": "Feature",
-            "id": key,
-            "geometry": feature["geometry"],
-            "properties": {field: feature["properties"].get(field) for field in fields},
-        }
+def _map_street_features_indexed() -> list[tuple[tuple[float, float, float, float] | None, dict]]:
+    fields = (
+        "MUNICIPALITY",
+        "STNAME",
+        "PARKING_ACCESS",
+        "PARKING_DISPLAY_STATUS",
+        "SUNDAY_PERMIT_EXCEPTION",
+        "PERMIT_SCHEDULE",
+    )
+    return [
+        (
+            _geometry_bbox(feature["geometry"]),
+            {
+                "type": "Feature",
+                "id": key,
+                "geometry": feature["geometry"],
+                "properties": {field: feature["properties"].get(field) for field in fields},
+            },
+        )
         for key, feature in street_segments().items()
     ]
+
+
+@lru_cache(maxsize=1)
+def _encoded_map_streets() -> bytes:
+    features = [feature for _, feature in _map_street_features_indexed()]
     return _encode_json({"type": "FeatureCollection", "features": features})
 
 
@@ -779,17 +936,10 @@ def street_search_groups() -> dict:
         if not name:
             continue
         city = props["MUNICIPALITY"]
-        geometry = feature["geometry"]
-        lines = (
-            geometry["coordinates"]
-            if geometry["type"] == "MultiLineString"
-            else [geometry["coordinates"]]
-        )
-        points = [point for line in lines for point in line]
-        if not points:
+        bbox_tuple = _geometry_bbox(feature["geometry"])
+        if not bbox_tuple:
             continue
-        xs, ys = zip(*((point[0], point[1]) for point in points))
-        west, south, east, north = min(xs), min(ys), max(xs), max(ys)
+        west, south, east, north = bbox_tuple
         group = groups.setdefault(
             (city, name),
             {
@@ -825,13 +975,40 @@ def _in_service(feature: dict) -> bool:
 
 
 @lru_cache(maxsize=2)
-def _encoded_cambridge_meter_spaces(active_only: bool) -> bytes:
+def _cambridge_meters_indexed(
+    active_only: bool,
+) -> tuple[dict, list[tuple[tuple[float, float, float, float] | None, dict]]]:
     collection = load_cambridge_meter_spaces()
-    if active_only:
-        features = [feature for feature in collection["features"] if _in_service(feature)]
-        metadata = {**collection.get("properties", {}), "feature_count": len(features)}
-        collection = {**collection, "properties": metadata, "features": features}
-    return _encode_json(collection)
+    features = [
+        feature
+        for feature in collection["features"]
+        if not active_only or _in_service(feature)
+    ]
+    indexed = [(_geometry_bbox(feature["geometry"]), feature) for feature in features]
+    metadata = {**collection.get("properties", {}), "feature_count": len(features)}
+    return metadata, indexed
+
+
+@lru_cache(maxsize=2)
+def _encoded_cambridge_meter_spaces(active_only: bool) -> bytes:
+    metadata, indexed = _cambridge_meters_indexed(active_only)
+    return _encode_json(
+        {
+            "type": "FeatureCollection",
+            "properties": metadata,
+            "features": [feature for _, feature in indexed],
+        }
+    )
+
+
+@lru_cache(maxsize=1)
+def _cambridge_accessible_indexed() -> tuple[dict, list[tuple[tuple[float, float, float, float] | None, dict]]]:
+    collection = load_cambridge_accessible_spaces()
+    indexed = [
+        (_geometry_bbox(feature["geometry"]), feature)
+        for feature in collection.get("features", [])
+    ]
+    return collection.get("properties", {}), indexed
 
 
 @lru_cache(maxsize=1)
@@ -840,31 +1017,48 @@ def _encoded_public_parking_facilities() -> bytes:
 
 
 @app.get("/", response_class=HTMLResponse)
-async def index(request: Request):
+def index(request: Request):
     """Render the main map page."""
     return templates.TemplateResponse(
         request=request,
         name="index.html",
-        context={"request": request, "app_version": APP_VERSION},
+        context={
+            "request": request,
+            "app_version": APP_VERSION,
+            "static_version": STATIC_VERSION,
+        },
     )
 
 
 @app.get("/api/version")
-async def get_version():
+def get_version():
     """Return running application version for deployment verification."""
-    return _json_response({"app_version": APP_VERSION})
+    return _json_response({"app_version": APP_VERSION, "static_version": STATIC_VERSION})
 
 
 @app.get("/api/health")
-async def get_health():
+def get_health():
     """Return a lightweight health response without loading map datasets."""
     return _json_response({"status": "ok", "app_version": APP_VERSION})
 
 
 @app.get("/api/streets")
-async def get_streets(view: Literal["full", "map"] = "full"):
+def get_streets(
+    view: Literal["full", "map"] = "full",
+    bbox: str | None = Query(default=None, max_length=120),
+):
     """Return GeoJSON with either complete details or just the map styling fields."""
+    parsed_bbox = _parse_bbox(bbox)
     if view == "map":
+        if parsed_bbox:
+            filtered = [
+                feature
+                for fbbox, feature in _map_street_features_indexed()
+                if _bboxes_intersect(fbbox, parsed_bbox)
+            ]
+            return _encoded_json_response(
+                _encode_json({"type": "FeatureCollection", "features": filtered})
+            )
         return _encoded_json_response(_encoded_map_streets())
     return _encoded_json_response(_encoded_enriched_streets())
 
@@ -887,54 +1081,91 @@ def find_destinations(q: str = Query(min_length=2, max_length=120)):
 
 
 @app.get("/api/visitor-parking")
-async def get_visitor_parking():
+def get_visitor_parking():
     return _encoded_json_response(_visitor_options())
 
 
 @app.get("/api/parking-evidence/cambridge/meters")
-async def get_cambridge_meter_spaces(active_only: bool = False):
+def get_cambridge_meter_spaces(
+    active_only: bool = False,
+    bbox: str | None = Query(default=None, max_length=120),
+):
     """Return Cambridge metered-space evidence geometry as GeoJSON."""
+    parsed_bbox = _parse_bbox(bbox)
+    if parsed_bbox:
+        metadata, indexed = _cambridge_meters_indexed(active_only)
+        features = [
+            feature
+            for fbbox, feature in indexed
+            if _bboxes_intersect(fbbox, parsed_bbox)
+        ]
+        return _encoded_json_response(
+            _encode_json(
+                {
+                    "type": "FeatureCollection",
+                    "properties": {**metadata, "feature_count": len(features)},
+                    "features": features,
+                }
+            )
+        )
     return _encoded_json_response(_encoded_cambridge_meter_spaces(active_only))
 
 
 @app.get("/api/parking-evidence/cambridge/accessible")
-async def get_cambridge_accessible_spaces():
+def get_cambridge_accessible_spaces(
+    bbox: str | None = Query(default=None, max_length=120),
+):
     """Return Cambridge accessible-space evidence geometry as GeoJSON."""
+    parsed_bbox = _parse_bbox(bbox)
+    if parsed_bbox:
+        metadata, indexed = _cambridge_accessible_indexed()
+        features = [
+            feature
+            for fbbox, feature in indexed
+            if _bboxes_intersect(fbbox, parsed_bbox)
+        ]
+        return _json_response(
+            {
+                "type": "FeatureCollection",
+                "properties": {**metadata, "feature_count": len(features)},
+                "features": features,
+            }
+        )
     return _json_response(load_cambridge_accessible_spaces())
 
 
 @app.get("/api/parking-evidence/public-facilities")
-async def get_public_parking_facilities():
+def get_public_parking_facilities():
     """Return source-backed public lot and garage locations as GeoJSON."""
     return _encoded_json_response(_encoded_public_parking_facilities())
 
 
 @app.get("/api/parking-evidence/imagery")
-async def get_imagery_index():
+def get_imagery_index():
     """Return street-level imagery metadata evidence as GeoJSON."""
     return _json_response(load_imagery_index())
 
 
 @app.get("/api/parking-evidence/imagery/detections")
-async def get_imagery_detections():
+def get_imagery_detections():
     """Return image-derived parking evidence detections as GeoJSON."""
     return _json_response(load_imagery_detections())
 
 
 @app.get("/api/parking-evidence/imagery/reference-signs")
-async def get_imagery_reference_signs():
+def get_imagery_reference_signs():
     """Return Mapillary parking-sign reference features as GeoJSON."""
     return _json_response(load_imagery_reference_signs())
 
 
 @app.get("/api/parking-evidence/imagery/reference-matches")
-async def get_imagery_reference_matches():
+def get_imagery_reference_matches():
     """Return image detections matched to parking-sign reference features."""
     return _json_response(load_imagery_reference_matches())
 
 
 @app.get("/api/streets/segments/{segment_id}")
-async def get_street_details(segment_id: str):
+def get_street_details(segment_id: str):
     feature = street_segments().get(segment_id)
     if feature is None:
         raise HTTPException(status_code=404, detail="Unknown street segment")
@@ -953,47 +1184,82 @@ async def get_street_details(segment_id: str):
     return _json_response(props)
 
 
+@lru_cache(maxsize=1)
+def _street_search_index() -> list[tuple[str, str, list[str], dict]]:
+    """Pre-normalize street features once for fast, suffix-normalized search."""
+    indexed = []
+    for feature in get_enriched_streets().get("features", []):
+        props = feature.get("properties") or {}
+        city = str(props.get("MUNICIPALITY") or "").upper()
+        norm_name = _normalize_street_name(props.get("STNAME"))
+        indexed.append((city, norm_name, norm_name.split(), feature))
+    return indexed
+
+
 @app.get("/api/streets/search")
-async def search_streets(
-    q: str = Query(default="", max_length=100),
+def search_streets(
+    q: str = Query(min_length=2, max_length=100),
     view: Literal["full", "summary"] = "full",
 ):
-    """Search streets by street name, municipality, or both."""
-    streets = get_enriched_streets()
+    """Search streets by normalized street name, municipality, or both."""
+    norm_query = _normalize_street_name(q)
+    norm_query = re.sub(r"\bMASS AVE\b", "MASSACHUSETTS AVE", norm_query)
+    if len(norm_query) < 2:
+        return _json_response({"results": []} if view == "summary" else {"type": "FeatureCollection", "features": []})
 
-    features = streets.get("features", [])
-    query = q.casefold().strip()
-    municipality_matches = [
-        f
-        for f in features
-        if str(f.get("properties", {}).get("MUNICIPALITY") or "").casefold() == query
-    ]
-    street_matches = [
-        f
-        for f in features
-        if query in str(f.get("properties", {}).get("STNAME") or "").casefold()
-    ]
+    indexed = _street_search_index()
+    cities = ("CAMBRIDGE", "MEDFORD", "SOMERVILLE")
 
-    if municipality_matches:
-        filtered_features = municipality_matches
-    elif street_matches:
-        filtered_features = street_matches
+    # 1. Exact municipality search (e.g. "Cambridge", "Somerville", "Medford")
+    if norm_query in cities:
+        filtered_features = [f for city, _, _, f in indexed if city == norm_query]
     else:
-        query_terms = query.split()
-        filtered_features = [
-            f
-            for f in features
-            if all(
-                term
-                in " ".join(
-                    [
-                        str(f.get("properties", {}).get("MUNICIPALITY") or ""),
-                        str(f.get("properties", {}).get("STNAME") or ""),
+        # 2. Exact normalized street name match (e.g. "Cambridge St" stays exact, not city+street)
+        exact_street = [f for _, norm_name, _, f in indexed if norm_name == norm_query]
+        if exact_street:
+            filtered_features = exact_street
+        else:
+            # 3. Disambiguate optional municipality term at start or end ("Otis Street Cambridge", "Cambridge Otis St")
+            tokens = norm_query.split()
+            city_filter = None
+            street_tokens = tokens
+            if len(tokens) >= 2 and tokens[-1] in cities:
+                city_filter = tokens[-1]
+                street_tokens = tokens[:-1]
+            elif len(tokens) >= 2 and tokens[0] in cities:
+                city_filter = tokens[0]
+                street_tokens = tokens[1:]
+
+            street_query = " ".join(street_tokens)
+            # Prefer exact normalized street match within optional city, then whole-token match, then prefix match.
+            exact_in_city = [
+                f
+                for city, norm_name, _, f in indexed
+                if (not city_filter or city == city_filter) and norm_name == street_query
+            ]
+            if exact_in_city:
+                filtered_features = exact_in_city
+            else:
+                word_matches = [
+                    f
+                    for city, _, name_tokens, f in indexed
+                    if (not city_filter or city == city_filter)
+                    and name_tokens
+                    and all(tok in name_tokens for tok in street_tokens)
+                ]
+                if word_matches:
+                    filtered_features = word_matches
+                else:
+                    filtered_features = [
+                        f
+                        for city, _, name_tokens, f in indexed
+                        if (not city_filter or city == city_filter)
+                        and name_tokens
+                        and all(
+                            any(nt.startswith(tok) for nt in name_tokens)
+                            for tok in street_tokens
+                        )
                     ]
-                ).casefold()
-                for term in query_terms
-            )
-        ]
 
     if view == "summary":
         groups = street_search_groups()
@@ -1008,7 +1274,7 @@ async def search_streets(
 
 
 @app.get("/api/stats")
-async def get_stats():
+def get_stats():
     """Return statistics about the street data."""
     global _stats_cache
     if _stats_cache is not None:
@@ -1091,7 +1357,7 @@ def main():
     import uvicorn
 
     port = int(os.getenv("PORT", "8000"))
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    uvicorn.run(app, host="0.0.0.0", port=port, proxy_headers=True)
 
 
 if __name__ == "__main__":

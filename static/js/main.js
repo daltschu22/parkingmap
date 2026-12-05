@@ -245,6 +245,29 @@ function setBaseLayer(layerName) {
     });
 }
 
+const CAMBRIDGE_BOUNDS = L.latLngBounds([42.350, -71.165], [42.406, -71.060]);
+
+function inWindow(minute, [start, end]) {
+    return start < end ? minute >= start && minute < end : minute >= start || minute < end;
+}
+
+function isPermitScheduleActive(schedule, local) {
+    if (!schedule) return true;
+    if (schedule.holidays_excluded && local.holiday) return false;
+    if (Array.isArray(schedule.days) && !schedule.days.includes(local.day)) return false;
+    if (Array.isArray(schedule.window) && !inWindow(local.minute, schedule.window)) return false;
+    return true;
+}
+
+function isStreetPermitSuspended(properties, local) {
+    if (properties.PERMIT_SCHEDULE) {
+        return !isPermitScheduleActive(properties.PERMIT_SCHEDULE, local);
+    }
+    if (!properties.SUNDAY_PERMIT_EXCEPTION) return false;
+    const isSomerville = String(properties.MUNICIPALITY || '').trim().toLowerCase() === 'somerville';
+    return local.day === 0 || (isSomerville ? Boolean(local.somervilleHoliday) : Boolean(local.holiday));
+}
+
 function getFeatureDisplayStatus(properties = {}) {
     if (properties.PARKING_DISPLAY_STATUS) return properties.PARKING_DISPLAY_STATUS;
     const access = properties.PARKING_ACCESS || 'unknown';
@@ -265,6 +288,7 @@ function getStreetStyle(feature) {
     const displayStatus = getFeatureDisplayStatus(properties);
     const detailed = map.getZoom() >= 15;
     const weight = detailed ? 2.1 : 1.15;
+    const local = arrivalClock();
 
     // Somerville's permit rule is a citywide baseline, not proof about both curbs
     // on every rendered centerline. The dashed line denotes the baseline only.
@@ -274,8 +298,8 @@ function getStreetStyle(feature) {
         'resident_permit_required',
         'resident_permit_segment_rules_known'
     ].includes(access);
-    if (properties.SUNDAY_PERMIT_EXCEPTION && arrivalClock().day === 0) {
-        return {color: COLORS.unknown, weight: 1, opacity: 0.35, dashArray: null};
+    if (isStreetPermitSuspended(properties, local)) {
+        return { color: COLORS.unknown, weight: 1, opacity: 0.35, dashArray: null };
     }
     if (somervilleBaseline) {
         return { color: '#a16207', weight: detailed ? 2.2 : 1.25, opacity: 0.7, dashArray: '3 4' };
@@ -386,10 +410,25 @@ function getAtGlanceAnswer(properties = {}) {
     const access = properties.PARKING_ACCESS || 'unknown';
     const evidence = properties.PARKING_EVIDENCE || 'none';
     const displayStatus = getFeatureDisplayStatus(properties);
+    const local = arrivalClock();
 
-    if (properties.SUNDAY_PERMIT_EXCEPTION && arrivalClock().day === 0) {
-        return {tone: 'caution', title: 'Sunday permit exception',
-            summary: 'The resident-permit requirement is suspended on the selected Sunday. Check the signs for loading, no-parking areas and other limits on this curb.'};
+    if (properties.PERMIT_SCHEDULE && !isPermitScheduleActive(properties.PERMIT_SCHEDULE, local)) {
+        const why = local.holiday && properties.PERMIT_SCHEDULE.holidays_excluded
+            ? `on ${local.holiday}`
+            : (local.day === 0 ? 'on the selected Sunday' : 'at the selected arrival time');
+        return {
+            tone: 'caution',
+            title: 'Outside scheduled permit hours',
+            summary: `Medford’s documented permit restriction is not active ${why}. Check posted signs for loading, street cleaning, or other curb rules.`
+        };
+    }
+    if (isStreetPermitSuspended(properties, local)) {
+        const holidayName = municipality === 'somerville' ? local.somervilleHoliday : local.holiday;
+        return {
+            tone: 'caution',
+            title: holidayName ? `Holiday permit exception (${holidayName})` : 'Sunday permit exception',
+            summary: `The resident-permit requirement is suspended ${holidayName ? `for ${holidayName}` : 'on the selected Sunday'}. Check the signs for loading, no-parking areas and other limits on this curb.`
+        };
     }
     if (municipality === 'cambridge' && evidence === 'active_meter_spaces_nearby') {
         return {
@@ -545,12 +584,16 @@ function showStreetDetails(properties = {}) {
     const answer = getAtGlanceAnswer(properties);
     const sourceUrl = properties.PARKING_SOURCE_URL;
     const evidenceUrl = properties.PARKING_EVIDENCE_SOURCE_URL;
+    const sourceDateRaw = properties.PARKING_SOURCE_DATE || '';
+    const sourceDate = /\bedition\b/i.test(sourceDateRaw) ? sourceDateRaw : formatDate(sourceDateRaw);
     const generated = formatDate(properties.PARKING_DATA_UPDATED_AT);
     const rows = [
         ...(properties.SUNDAY_PERMIT_EXCEPTION && properties.MUNICIPALITY === 'Somerville' ?
-            [['Sunday exception', 'Somerville Parking Department', 'https://www.somervillema.gov/departments/parking-department']] : []),
+            [['Sunday & holiday exception', 'Somerville Parking Department', 'https://www.somervillema.gov/departments/parking-department']] : []),
+        ['Corridor Schedule D rule', properties.CORRIDOR_RULE],
         ['Rule note', properties.PARKING_NOTE || 'No additional rule note is available.'],
         ['Rule source', properties.PARKING_RULE_SOURCE, sourceUrl],
+        ['Source edition / date', sourceDate],
         ['Rule confidence', properties.PARKING_CONFIDENCE],
         ['Rule match', properties.PARKING_RULE_MATCH_LEVEL],
         ['Mapped evidence', getParkingEvidenceText(properties.PARKING_EVIDENCE)],
@@ -558,6 +601,7 @@ function showStreetDetails(properties = {}) {
         ['Evidence confidence', properties.PARKING_EVIDENCE_CONFIDENCE],
         ['From / to', [properties.FROM_STREET, properties.TO_STREET].filter(Boolean).join(' to ')],
         ['Ownership', properties.OWNERSHIP],
+        ['Ownership source', properties.OWNERSHIP_SOURCE],
         ['One way', formatOneway(properties.ONEWAY)],
         ['Active meters matched to this block', properties.PARKING_CAMBRIDGE_ACTIVE_METER_COUNT_ESTIMATE],
         ['Distance to centerline', properties.PARKING_CAMBRIDGE_MATCH_DISTANCE],
@@ -571,14 +615,18 @@ function showStreetDetails(properties = {}) {
         [row.location, row.side, row.from, row.to, row.restriction].filter(Boolean).join(' · '),
         `${sourceUrl}#page=${row.page}`
     ]);
+    const freshnessText = sourceDate
+        ? `Source: ${sourceDate}${generated ? ` (processed ${generated})` : ''}. Posted curb signs always take priority.`
+        : (generated ? `Processed ${generated}. Posted curb signs always take priority.` : 'Posted curb signs always take priority.');
     container.innerHTML = `
         <article class="parking-answer parking-answer--${escapeHtml(answer.tone)}">
             <p class="answer-eyebrow">Can I park here?</p>
             <p class="answer-location">${escapeHtml(properties.STNAME || 'Unknown street')} · ${escapeHtml(properties.MUNICIPALITY || 'Unknown city')}</p>
             <h3 class="answer-title">${escapeHtml(answer.title)}</h3>
             <p class="answer-summary">${escapeHtml(answer.summary)}</p>
+            ${properties.CORRIDOR_RULE ? `<p class="answer-summary"><strong>Corridor rule:</strong> ${escapeHtml(properties.CORRIDOR_RULE)}</p>` : ''}
             ${renderFacts(streetFacts(properties, answer))}
-            ${generated ? `<p class="answer-freshness">Data generated ${escapeHtml(generated)}. Posted curb signs always take priority.</p>` : '<p class="answer-freshness">Posted curb signs always take priority.</p>'}
+            <p class="answer-freshness">${escapeHtml(freshnessText)}</p>
         </article>
         <details class="answer-details">
             <summary>Why this answer?</summary>
@@ -601,10 +649,18 @@ function showMeterDetails(properties = {}, expand = true) {
     if (!container) return;
     const status = properties.STATUS || 'Unknown';
     const active = isActiveMeter(properties);
-    const feeWaived = noMeterFee({kind: 'meter', city: 'Cambridge', meter_schedule: properties.PAYMENT_SCHEDULE}, arrivalClock());
+    const local = arrivalClock();
+    const feeWaived = noMeterFee({
+        kind: 'meter',
+        city: 'Cambridge',
+        meter_schedule: properties.PAYMENT_SCHEDULE,
+        free_sunday: true,
+        free_holidays: true
+    }, local);
     const street = properties.MATCHED_STREET || properties.NEAREST_STREET || 'Cambridge';
     const matchDistance = Number(properties.MATCH_DISTANCE_METERS);
     const rows = [
+        ['Space ID', properties.SPACE_ID],
         ['Payment zone', properties.PAY_BY_PHONE_ZONE],
         ['Source last edited', formatDate(properties.LAST_EDITED_DATE)],
         ['Nearest street match', Number.isFinite(matchDistance) ? `${street} · ${matchDistance.toFixed(1)} m (approximate)` : street],
@@ -614,7 +670,7 @@ function showMeterDetails(properties = {}, expand = true) {
         <article class="parking-answer parking-answer--${active ? 'allowed' : 'caution'}">
             <p class="answer-eyebrow">Mapped meter space</p>
             <p class="answer-location">${escapeHtml(street)} · Cambridge</p>
-            <h3 class="answer-title">${escapeHtml(active ? 'Meter is in service' : status)}</h3>
+            <h3 class="answer-title">${escapeHtml(active ? (feeWaived ? 'No meter fee at arrival' : 'Meter is in service') : status)}</h3>
             <p class="answer-summary">This shape represents a specific meter space, not the whole street. Confirm the meter display and curb signs.</p>
             ${renderFacts([['Hours', properties.OPERATION_HOURS || 'Unknown'], ['Rate', feeWaived ? 'No fee at arrival' : formatMeterRate(properties.RATE)], ['Posted maximum', properties.MAX_TIME || 'Unknown']])}
             <p class="answer-freshness">Availability and meter status are not live.</p>
@@ -647,44 +703,41 @@ function showAccessibleDetails(properties = {}) {
 }
 
 function showFacilityDetails(feature = {}) {
-    detailRequestVersion++;
     const properties = feature.properties || {};
-    const container = document.getElementById('street-details');
-    if (!container) return;
+    const matched = typeof visitorChoices !== 'undefined' && visitorChoices.find(
+        option => option.facility && option.facility === properties.FACILITY_ID
+    );
+    if (matched && typeof openParkingOption === 'function') {
+        openParkingOption(matched, false);
+        return;
+    }
     const coordinates = feature.geometry?.coordinates || [];
     const longitude = Number(coordinates[0]);
     const latitude = Number(coordinates[1]);
-    const directions = Number.isFinite(latitude) && Number.isFinite(longitude)
-        ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${latitude},${longitude}`)}`
-        : '';
-    const source = safeExternalUrl(properties.DETAILS_URL || properties.SOURCE_URL);
-    const spaces = properties.TOTAL_SPACES !== null && properties.TOTAL_SPACES !== undefined
-        ? String(properties.TOTAL_SPACES)
-        : 'Not listed';
-    const rows = [
-        ['Parking rules', properties.PARKING_REGULATIONS],
-        ['Public access', properties.PUBLIC_ACCESS],
-        ['Operator', properties.OPERATOR],
-        ['Accessible parking', properties.ACCESSIBLE_PARKING],
-        ['EV charging', properties.EV_CHARGING],
-        ['Special restrictions', properties.SPECIAL_RESTRICTIONS],
-        ['Snow emergency', properties.SNOW_EMERGENCY_PARKING],
-        ['Source confidence', properties.SOURCE_CONFIDENCE]
-    ];
-    container.innerHTML = `
-        <article class="parking-answer parking-answer--facility">
-            <p class="answer-eyebrow">Public parking location</p>
-            <p class="answer-location">${escapeHtml(properties.ADDRESS || properties.MUNICIPALITY || '')}</p>
-            <h3 class="answer-title">${escapeHtml(properties.NAME || 'Public parking facility')}</h3>
-            <p class="answer-summary">${escapeHtml(properties.PARKING_REGULATIONS || properties.PUBLIC_ACCESS || 'Check posted facility rules before parking.')}</p>
-            ${renderFacts([['Type', properties.FACILITY_TYPE || 'Parking'], ['Spaces', spaces], ['Access', properties.OWNERSHIP_TYPE || 'Public']])}
-            <p class="answer-freshness">Space availability is not live.</p>
-            <div class="answer-actions">
-                ${directions ? `<a class="answer-action answer-action--primary" href="${escapeHtml(directions)}" target="_blank" rel="noopener noreferrer">Directions</a>` : ''}
-                ${source ? `<a class="answer-action" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Official details</a>` : ''}
-            </div>
-        </article>
-        <details class="answer-details"><summary>Facility details</summary><div class="answer-detail-body">${renderDetailRows(rows)}</div></details>`;
+    if (typeof openParkingOption === 'function' && Number.isFinite(latitude) && Number.isFinite(longitude)) {
+        openParkingOption({
+            kind: (properties.PARKING_REGULATIONS || '').startsWith('0-3 hours free;') ? 'free' : 'lot',
+            name: properties.NAME || 'Public parking facility',
+            city: properties.MUNICIPALITY || '',
+            point: [latitude, longitude],
+            where: properties.ADDRESS || properties.FACILITY_TYPE || '',
+            rule: properties.PARKING_REGULATIONS || properties.PUBLIC_ACCESS || 'Check posted facility rules before parking.',
+            facility: properties.FACILITY_ID || 'facility',
+            facility_type: properties.FACILITY_TYPE,
+            ownership_type: properties.OWNERSHIP_TYPE,
+            operator: properties.OPERATOR,
+            total_spaces: properties.TOTAL_SPACES,
+            accessible_parking: properties.ACCESSIBLE_PARKING,
+            ev_charging: properties.EV_CHARGING,
+            snow_emergency: properties.SNOW_EMERGENCY_PARKING,
+            restrictions: ['No', 'None', 'N/A', ''].includes(properties.SPECIAL_RESTRICTIONS) ? null : properties.SPECIAL_RESTRICTIONS,
+            access: properties.PUBLIC_ACCESS,
+            source: properties.DETAILS_URL || properties.SOURCE_URL,
+            citation: properties.SOURCE_TITLE || 'Official details'
+        }, false);
+        return;
+    }
+    detailRequestVersion++;
     selectedStreetLayer = null;
     refreshSelectionStyles();
     showSelectionPanel();
@@ -757,6 +810,10 @@ function makeEvidenceDefinitions() {
         {
             key: 'meters',
             minZoom: 15,
+            bbox: true,
+            regionBounds: CAMBRIDGE_BOUNDS,
+            loadedBounds: null,
+            loadSeq: 0,
             label: 'Cambridge meter spaces',
             url: '/api/parking-evidence/cambridge/meters?active_only=true',
             group: meterEvidenceLayer,
@@ -790,6 +847,10 @@ function makeEvidenceDefinitions() {
         {
             key: 'accessible',
             minZoom: 15,
+            bbox: true,
+            regionBounds: CAMBRIDGE_BOUNDS,
+            loadedBounds: null,
+            loadSeq: 0,
             label: 'Cambridge accessible spaces',
             url: '/api/parking-evidence/cambridge/accessible',
             group: accessibleEvidenceLayer,
@@ -810,6 +871,39 @@ function makeEvidenceDefinitions() {
 }
 
 async function ensureEvidenceLayer(definition) {
+    if (definition.bbox) {
+        const view = map.getBounds();
+        if (definition.regionBounds && !view.intersects(definition.regionBounds)) {
+            definition.group.clearLayers();
+            definition.loadedBounds = null;
+            return;
+        }
+        if (definition.loadedBounds && definition.loadedBounds.contains(view)) return;
+        const padded = view.pad(0.35);
+        const bboxParam = [
+            padded.getWest().toFixed(5),
+            padded.getSouth().toFixed(5),
+            padded.getEast().toFixed(5),
+            padded.getNorth().toFixed(5)
+        ].join(',');
+        const sep = definition.url.includes('?') ? '&' : '?';
+        const seq = ++definition.loadSeq;
+        try {
+            const data = await fetchJson(`${definition.url}${sep}bbox=${bboxParam}`);
+            if (seq !== definition.loadSeq) return;
+            definition.group.clearLayers();
+            const geoJsonLayer = L.geoJSON(data, definition.options);
+            definition.group.addLayer(geoJsonLayer);
+            definition.loadedBounds = padded;
+            loadedEvidenceLayers.add(definition.key);
+        } catch (error) {
+            if (seq !== definition.loadSeq) return;
+            console.error(`Error loading ${definition.label}:`, error);
+            setAppStatus(`${definition.label} could not be loaded.`, true);
+        }
+        return;
+    }
+
     if (loadedEvidenceLayers.has(definition.key)) return;
     if (evidenceLoadPromises.has(definition.key)) return evidenceLoadPromises.get(definition.key);
     const loadPromise = fetchJson(definition.url)
@@ -837,16 +931,48 @@ async function ensureEvidenceLayer(definition) {
 }
 
 function updateActiveLayerCount() {
-    const count = [...document.querySelectorAll('[data-evidence-layer], #street-context')].filter((input) => input.checked).length;
+    let activeVisible = 0;
+    const zoom = map.getZoom();
+    for (const definition of evidenceDefinitions) {
+        const input = document.querySelector(`[data-evidence-layer="${definition.key}"]`);
+        const note = document.querySelector(`[data-layer-note="${definition.key}"]`);
+        if (!input?.checked) {
+            if (note) note.textContent = '';
+            continue;
+        }
+        const filterVisible = typeof visitorLayerVisible === 'function' ? visitorLayerVisible(definition.key) : true;
+        if (!filterVisible) {
+            if (note) {
+                note.textContent = definition.key === 'public-facilities' && typeof destination !== 'undefined' && destination
+                    ? ' (using destination pins)'
+                    : ' (paused by filter)';
+            }
+            continue;
+        }
+        if (zoom < (definition.minZoom || 0)) {
+            if (note) note.textContent = ' (zoom in to view)';
+            continue;
+        }
+        if (note) note.textContent = '';
+        activeVisible++;
+    }
+    if (document.getElementById('street-context')?.checked) activeVisible++;
     const label = document.getElementById('active-layer-count');
-    if (label) label.textContent = `${count} on`;
+    if (label) label.textContent = `${activeVisible} on`;
 }
 
 function updateMapEvidenceKey() {
     const container = document.getElementById('map-evidence-key-items');
     const control = document.querySelector('.map-evidence-key');
     if (!container || !control) return;
-    container.innerHTML = '<span class="map-evidence-key-row"><i class="visitor-section-key"></i>Approximate signed stretch</span>' +
+    container.innerHTML =
+        '<span class="map-evidence-key-colors">' +
+        '<span><i class="key-dot key-dot--meter"></i>Meter</span>' +
+        '<span><i class="key-dot key-dot--free"></i>Time limit / Free</span>' +
+        '<span><i class="key-dot key-dot--lot"></i>Lot</span>' +
+        '<span><i class="key-dot key-dot--sunday"></i>Permit off</span>' +
+        '</span>' +
+        '<span class="map-evidence-key-row"><i class="visitor-section-key"></i>Approximate signed stretch</span>' +
         '<span class="map-evidence-key-row"><i class="visitor-reference-key"></i>Address or intersection reference</span>' +
         '<span class="map-evidence-key-row"><i class="visitor-space-key"></i>Mapped space or facility</span>';
     updateActiveLayerCount();
@@ -868,13 +994,19 @@ function setupMapEvidenceKey() {
 function updateEvidenceRendering() {
     for (const definition of evidenceDefinitions) {
         const input = document.querySelector(`[data-evidence-layer="${definition.key}"]`);
-        if (input?.checked && visitorLayerVisible(definition.key) && map.getZoom() >= (definition.minZoom || 0)) {
+        const filterVisible = typeof visitorLayerVisible === 'function' ? visitorLayerVisible(definition.key) : true;
+        if (input?.checked && filterVisible && map.getZoom() >= (definition.minZoom || 0)) {
+            if (definition.regionBounds && !map.getBounds().intersects(definition.regionBounds)) {
+                if (map.hasLayer(definition.group)) map.removeLayer(definition.group);
+                continue;
+            }
             if (!map.hasLayer(definition.group)) definition.group.addTo(map);
             void ensureEvidenceLayer(definition);
         } else if (map.hasLayer(definition.group)) {
             map.removeLayer(definition.group);
         }
     }
+    updateActiveLayerCount();
 }
 
 function setupParkingEvidence() {
@@ -1082,10 +1214,12 @@ function setupControls() {
     });
     input?.addEventListener('input', () => {
         searchRequestVersion++;
-        document.getElementById('search-results').hidden = true;
         if (clearButton) clearButton.hidden = !input.value;
+        if (typeof scheduleAutocomplete === 'function') scheduleAutocomplete(input.value);
+        else document.getElementById('search-results').hidden = true;
     });
     input?.addEventListener('keydown', (event) => {
+        if (typeof handleAutocompleteKeydown === 'function' && handleAutocompleteKeydown(event)) return;
         if (event.key === 'Enter') document.getElementById('search-btn')?.click();
         if (event.key === 'Escape') clearSearch();
     });
@@ -1120,5 +1254,8 @@ document.addEventListener('DOMContentLoaded', () => {
 map.on('mouseout', resetHover);
 map.on('zoomend', () => {
     refreshSelectionStyles();
+    updateEvidenceRendering();
+});
+map.on('moveend', () => {
     updateEvidenceRendering();
 });

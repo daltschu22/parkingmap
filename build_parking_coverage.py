@@ -6,11 +6,16 @@ supports it. It does not infer legal parking rules from road geometry alone.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+
+import pdfplumber
+
+from street_names import normalize_street_name
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
@@ -18,51 +23,114 @@ MEDFORD_STREETS_PATH = DATA_DIR / "processed" / "medford" / "streets.geojson"
 MEDFORD_RULES_PATH = (
     DATA_DIR / "processed" / "medford" / "resident_permit_parking_rules.json"
 )
+MEDFORD_OWNERSHIP_PDF_PATH = (
+    DATA_DIR / "raw" / "medford" / "public-roads-private-ways.pdf"
+)
+MEDFORD_OWNERSHIP_OUTPUT_PATH = (
+    DATA_DIR / "processed" / "medford" / "street_ownership.json"
+)
 MEDFORD_SEGMENT_OUTPUT_PATH = (
     DATA_DIR / "processed" / "medford" / "segment_parking_evidence.json"
 )
 COVERAGE_OUTPUT_PATH = DATA_DIR / "processed" / "parking_coverage_report.json"
 
 
-TOKEN_MAP = {
-    "STREET": "ST",
-    "ST": "ST",
-    "AVENUE": "AVE",
-    "AVE": "AVE",
-    "ROAD": "RD",
-    "RD": "RD",
-    "DRIVE": "DR",
-    "DR": "DR",
-    "PLACE": "PL",
-    "PL": "PL",
-    "COURT": "CT",
-    "CT": "CT",
-    "TERRACE": "TER",
-    "TER": "TER",
-    "PARKWAY": "PKWY",
-    "PKWY": "PKWY",
-    "SQUARE": "SQ",
-    "SQ": "SQ",
-    "HIGHWAY": "HWY",
-    "HWY": "HWY",
-    "LANE": "LN",
-    "LN": "LN",
-    "BOULEVARD": "BLVD",
-    "BLVD": "BLVD",
-    "CIRCLE": "CIR",
-    "CIR": "CIR",
-    "WAY": "WAY",
-    "PARK": "PARK",
-    "LINE": "LINE",
-}
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
-def normalize_street_name(value: object) -> str:
-    if not value:
-        return ""
-    text = re.sub(r"[^A-Za-z0-9 ]+", " ", str(value).upper())
-    text = re.sub(r"\s+", " ", text).strip()
-    return " ".join(TOKEN_MAP.get(token, token) for token in text.split())
+def build_medford_ownership() -> dict:
+    """Parse Medford's official Engineering public/private street list (pages 2-25).
+
+    Only promotes unambiguous whole-street Private Way / Public Road designations.
+    Any street with partial block notes or mixed entries stays MixedOrPartial so
+    segment-level boundaries are never flattened.
+    """
+    if not MEDFORD_OWNERSHIP_PDF_PATH.exists():
+        return {"streets": {}, "counts": {}}
+    metadata_path = MEDFORD_OWNERSHIP_PDF_PATH.with_suffix(".pdf.metadata.json")
+    metadata = json.loads(metadata_path.read_text()) if metadata_path.exists() else {}
+    digest = _sha256_file(MEDFORD_OWNERSHIP_PDF_PATH)
+    if metadata.get("sha256") and metadata["sha256"] != digest:
+        raise ValueError("Medford public-roads-private-ways.pdf does not match fetch metadata")
+
+    rows_by_street: dict[str, list[dict]] = defaultdict(list)
+    with pdfplumber.open(MEDFORD_OWNERSHIP_PDF_PATH) as document:
+        for page in document.pages[1:]:
+            words = page.extract_words()
+            lines: list[list[dict]] = []
+            for word in sorted(words, key=lambda item: (round(item["top"] / 3), item["x0"])):
+                if not lines or abs(word["top"] - lines[-1][0]["top"]) > 4:
+                    lines.append([word])
+                else:
+                    lines[-1].append(word)
+            for line in lines:
+                full = " ".join(w["text"] for w in line).strip()
+                if (
+                    not full
+                    or len(full) == 1
+                    or full.startswith(
+                        ("LIST OF STREETS", "ENGINEERING", "PUBLIC / PRIVATE", "Street Name", "Z:\\")
+                    )
+                    or re.fullmatch(r"\d+ of \d+", full)
+                ):
+                    continue
+                col1 = " ".join(w["text"] for w in line if w["x0"] < 210).strip()
+                col2 = " ".join(w["text"] for w in line if 210 <= w["x0"] < 340).strip()
+                col3 = " ".join(w["text"] for w in line if w["x0"] >= 340).strip()
+                if not col1 or col2 == "LIST OF STREETS":
+                    continue
+                status_text = f"{col2} {col3}".strip()
+                if not status_text:
+                    continue
+                key = normalize_street_name(col1)
+                if status_text == "Private Way":
+                    kind = "Private"
+                elif status_text in {
+                    "Public Road",
+                    "Public Road DCR Jurisdiction",
+                    "Public Road MassDOT Jurisdiction",
+                    "Public Road MassDOT",
+                } or status_text.startswith("Public Road former name"):
+                    kind = "Public"
+                else:
+                    kind = "MixedOrPartial"
+                rows_by_street[key].append(
+                    {
+                        "page": page.page_number,
+                        "street_name": col1,
+                        "raw_status": status_text,
+                        "kind": kind,
+                    }
+                )
+
+    streets: dict[str, dict] = {}
+    counts = Counter()
+    for key, rows in sorted(rows_by_street.items()):
+        kinds = {row["kind"] for row in rows}
+        ownership = next(iter(kinds)) if len(kinds) == 1 else "MixedOrPartial"
+        counts[ownership] += 1
+        streets[key] = {
+            "ownership": ownership,
+            "rows": rows,
+        }
+
+    return {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "municipality": "medford",
+        "source_id": metadata.get("id", "medford_public_private_ways_pdf"),
+        "source_file": str(MEDFORD_OWNERSHIP_PDF_PATH.relative_to(BASE_DIR)),
+        "source_url": metadata.get("final_url") or metadata.get("url"),
+        "source_last_modified": metadata.get("last_modified"),
+        "source_downloaded_at_utc": metadata.get("downloaded_at_utc"),
+        "source_sha256": digest,
+        "counts": dict(counts),
+        "streets": streets,
+    }
 
 
 def load_json(path: Path) -> dict:
@@ -101,9 +169,10 @@ def summarize_rows(rows: list[dict], limit: int = 3) -> str:
     return " | ".join(part for part in parts if part)
 
 
-def build_medford_segment_evidence() -> dict:
+def build_medford_segment_evidence(ownership_data: dict | None = None) -> dict:
     streets = load_json(MEDFORD_STREETS_PATH)
     rule_rows = load_json(MEDFORD_RULES_PATH).get("rows", [])
+    ownership_streets = (ownership_data or {}).get("streets", {})
     rows_by_street: dict[str, list[dict]] = defaultdict(list)
     for row in rule_rows:
         key = normalize_street_name(row.get("street_name"))
@@ -119,7 +188,20 @@ def build_medford_segment_evidence() -> dict:
         object_id = str(props.get("MASSDOT_OBJECTID") or "")
         street_key = normalize_street_name(props.get("STNAME"))
         rows = rows_by_street.get(street_key, [])
-        ownership = str(props.get("OWNERSHIP") or "").strip().lower()
+        raw_ownership = str(props.get("OWNERSHIP") or "").strip()
+        ownership = raw_ownership.lower()
+        ownership_source = props.get("OWNERSHIP_SOURCE") or ""
+        ownership_pdf_row = ownership_streets.get(street_key)
+        # Only fill unresolved MassDOT ownership with unambiguous whole-street
+        # Medford Engineering designations; keep mixed/partial streets unresolved.
+        resolved_ownership = raw_ownership or "Unknown"
+        if ownership in ("", "unknown") and ownership_pdf_row:
+            pdf_own = ownership_pdf_row.get("ownership")
+            if pdf_own in ("Private", "Public"):
+                resolved_ownership = pdf_own
+                ownership = pdf_own.lower()
+                ownership_source = "Medford Engineering List of Public Roads and Private Ways"
+
         partial_rows = [
             row for row in rows if row.get("scope") == "partial_or_segment_specific"
         ]
@@ -135,7 +217,7 @@ def build_medford_segment_evidence() -> dict:
             category = "private_rules_apply"
             confidence = "high"
             match_level = "ownership_private"
-            note = "Private street; parking rules are set by owner/signage."
+            note = "Private way; parking rules are set by property owners and posted signage."
         elif full_rows:
             category = "resident_permit_required"
             confidence = "medium"
@@ -181,6 +263,8 @@ def build_medford_segment_evidence() -> dict:
             "parking_note": note,
             "confidence": confidence,
             "match_level": match_level,
+            "ownership": resolved_ownership,
+            "ownership_source": ownership_source,
             "street_key": street_key,
             "rule_count": len(rows),
             "partial_rule_count": len(partial_rows),
@@ -202,11 +286,13 @@ def build_medford_segment_evidence() -> dict:
         "source_files": [
             str(MEDFORD_STREETS_PATH.relative_to(BASE_DIR)),
             str(MEDFORD_RULES_PATH.relative_to(BASE_DIR)),
+            str(MEDFORD_OWNERSHIP_PDF_PATH.relative_to(BASE_DIR)),
         ],
         "parser_note": (
             "Segment evidence matches partial resident-permit rows to MassDOT centerline "
-            "FROM_STREET/TO_STREET values. Unmatched partial rows are intentionally not applied "
-            "to every segment on the street."
+            "FROM_STREET/TO_STREET values and fills unresolved MassDOT ownership from "
+            "unambiguous whole-street rows in Medford Engineering's public/private street list. "
+            "Mixed or partial streets stay unresolved."
         ),
         "segment_count": sum(counts.values()),
         "parking_access_counts": dict(counts),
@@ -263,7 +349,11 @@ def build_coverage_report(features: list[dict]) -> dict:
 def main() -> None:
     MEDFORD_SEGMENT_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     COVERAGE_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    medford_evidence = build_medford_segment_evidence()
+    medford_ownership = build_medford_ownership()
+    MEDFORD_OWNERSHIP_OUTPUT_PATH.write_text(
+        json.dumps(medford_ownership, indent=2) + "\n"
+    )
+    medford_evidence = build_medford_segment_evidence(medford_ownership)
     MEDFORD_SEGMENT_OUTPUT_PATH.write_text(
         json.dumps(medford_evidence, indent=2) + "\n"
     )
@@ -272,6 +362,7 @@ def main() -> None:
     coverage_report = build_coverage_report(get_enriched_streets()["features"])
     COVERAGE_OUTPUT_PATH.write_text(json.dumps(coverage_report, indent=2) + "\n")
 
+    print(f"Wrote {MEDFORD_OWNERSHIP_OUTPUT_PATH}")
     print(f"Wrote {MEDFORD_SEGMENT_OUTPUT_PATH}")
     print(f"Wrote {COVERAGE_OUTPUT_PATH}")
     print(f"Medford segments: {medford_evidence['segment_count']}")

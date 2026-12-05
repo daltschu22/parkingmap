@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-11-17T18:29:33.574479+00:00",
-  "parser_version": 3,
+  "generated_at_utc": "2026-12-05T17:03:31.138723+00:00",
+  "parser_version": 4,
   "source_pdf": "traffic-regulations.pdf",
   "source": {
     "id": "somerville_traffic_regulations_pdf",
@@ -64,29 +64,6 @@
       "to": "",
       "restriction": "Police Parking Only",
       "raw_text": "East Somerville Community School |  | First parking space on the right as you enter the lot from Glen Street |  | Police Parking Only"
-    },
-    {
-      "schedule": "D",
-      "page": 110,
-      "row": 18,
-      "location": "Evergreen Av",
-      "side": "South",
-      "from": "37 feet west of School St",
-      "to": "",
-      "restriction": "NPHTC",
-      "raw_text": "Evergreen Av | South | 37 feet west of School St |  | NPHTC"
-    },
-    {
-      "schedule": "D",
-      "page": 110,
-      "row": 19,
-      "location": "Evergreen Av",
-      "side": "",
-      "from": "Opposite #63",
-      "to": "4 spaces",
-      "restriction": "Restricted for use by actively charging electric vehicles only, permit required, 3 hour limit",
-      "raw_text": " |  | Opposite #63 | 4 spaces | Restricted for use by actively\ncharging electric vehicles only, permit required, 3 hour limit",
-      "end_page": 111
     },
     {
       "schedule": "D",
@@ -154,17 +131,6 @@
       "to": "",
       "restriction": "NPAT",
       "raw_text": " | South | Along curb, except where designated |  | NPAT"
-    },
-    {
-      "schedule": "D",
-      "page": 117,
-      "row": 19,
-      "location": "Indiana Av",
-      "side": "West",
-      "from": "Broadway",
-      "to": "Ext. 50ft North",
-      "restriction": "2 Hr Parking except by permit 8a-2:30a",
-      "raw_text": "Indiana Av | West | Broadway | Ext. 50ft North | 2 Hr Parking except by permit 8a-2:30a"
     },
     {
       "schedule": "D",
@@ -253,39 +219,6 @@
       "to": "Mystic Av",
       "restriction": "No Commercial Parking",
       "raw_text": "New Rd |  | Grand Union Blvd | Mystic Av | No Commercial Parking"
-    },
-    {
-      "schedule": "D",
-      "page": 124,
-      "row": 7,
-      "location": "New Washington",
-      "side": "",
-      "from": "From 2-hr parking signs",
-      "to": "To approx 150/200ft from Wash St to innerbelt",
-      "restriction": "NPAT Commercial Veh",
-      "raw_text": "New Washington |  | From 2-hr parking signs | To approx 150/200ft from Wash St to innerbelt | NPAT Commercial Veh"
-    },
-    {
-      "schedule": "D",
-      "page": 124,
-      "row": 8,
-      "location": "New Washington",
-      "side": "All",
-      "from": "",
-      "to": "",
-      "restriction": "No Parking 12AM to 7AM",
-      "raw_text": " | All |  |  | No Parking 12AM to 7AM"
-    },
-    {
-      "schedule": "D",
-      "page": 124,
-      "row": 9,
-      "location": "New Washington",
-      "side": "North",
-      "from": "141 ft west of Inner Belt Rd",
-      "to": "Extending 83 ft west",
-      "restriction": "Pick Up and Drop Off Only",
-      "raw_text": " | North | 141 ft west of Inner Belt Rd | Extending 83 ft west | Pick Up and Drop Off Only"
     },
     {
       "schedule": "D",
@@ -440,7 +373,7 @@
       "to": "",
       "restriction": "Upon expiration of Loading Zone until 10pm",
       "raw_text": "Loading Zones |  | Davis Square (all) |  | Upon expiration of Loading Zone until 10pm",
-      "action": "other"
+      "action": "meter_listed"
     },
     {
       "schedule": "F",
@@ -862,6 +795,36 @@
       "schedule_d_rows": [
         {
           "page": 124,
+          "row": 7,
+          "location": "New Washington",
+          "side": "",
+          "from": "From 2-hr parking signs",
+          "to": "To approx 150/200ft from Wash St to innerbelt",
+          "restriction": "NPAT Commercial Veh",
+          "raw_text": "New Washington |  | From 2-hr parking signs | To approx 150/200ft from Wash St to innerbelt | NPAT Commercial Veh"
+        },
+        {
+          "page": 124,
+          "row": 8,
+          "location": "New Washington",
+          "side": "All",
+          "from": "",
+          "to": "",
+          "restriction": "No Parking 12AM to 7AM",
+          "raw_text": " | All |  |  | No Parking 12AM to 7AM"
+        },
+        {
+          "page": 124,
+          "row": 9,
+          "location": "New Washington",
+          "side": "North",
+          "from": "141 ft west of Inner Belt Rd",
+          "to": "Extending 83 ft west",
+          "restriction": "Pick Up and Drop Off Only",
+          "raw_text": " | North | 141 ft west of Inner Belt Rd | Extending 83 ft west | Pick Up and Drop Off Only"
+        },
+        {
+          "page": 124,
           "row": 13,
           "location": "New Washington St",
           "side": "",
@@ -923,9 +886,9 @@
     },
     "GRAND UNION BLVD": {
       "street_name": "GRAND UNION BLVD",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
         {
@@ -937,7 +900,7 @@
           "to": "280 ft. south of Foley St.",
           "restriction": "",
           "raw_text": "Grand Union Blvd | East | 400 ft. south of Foley St. | 280 ft. south of Foley St. | ",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 138,
@@ -948,7 +911,7 @@
           "to": "Foley St.",
           "restriction": "",
           "raw_text": " | West | Opposite Canal St. | Foley St. | ",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -1258,7 +1221,7 @@
           "to": "50 feet west of Lowell St",
           "restriction": "2 hour limit",
           "raw_text": "Somerville Ave | North | 110 feet west of Lowell Street | 50 feet west of Lowell St | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 139,
@@ -1685,9 +1648,9 @@
     },
     "CLARENDON AVE": {
       "street_name": "CLARENDON AVE",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": true,
       "schedule_f_rows": [
         {
@@ -1699,7 +1662,7 @@
           "to": "155 feet south",
           "restriction": "2 hour limit",
           "raw_text": "Clarendon Ave | East | Broadway | 155 feet south | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -1847,7 +1810,7 @@
     "JOSEPHINE AVE": {
       "street_name": "JOSEPHINE AVE",
       "has_metered_segment": true,
-      "meter_count_estimate": 3,
+      "meter_count_estimate": 1,
       "meter_count_confidence": "approx",
       "has_time_limited_segment": true,
       "schedule_f_rows": [
@@ -1860,7 +1823,7 @@
           "to": "60 ft south of Broadway",
           "restriction": "2 meters (restricted for use by actively charging electric vehicles only)",
           "raw_text": "Josephine Ave | East | 20 ft south of Broadway | 60 ft south of Broadway | 2 meters (restricted for use by actively charging electric vehicles only)",
-          "action": "meter_listed"
+          "action": "other"
         },
         {
           "page": 138,
@@ -1907,9 +1870,9 @@
     },
     "MIDDLESEX AVE": {
       "street_name": "MIDDLESEX AVE",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
         {
@@ -1921,7 +1884,7 @@
           "to": "Fellsway",
           "restriction": "415 ft",
           "raw_text": "Middlesex Avenue | East | Cummings Street | Fellsway | 415 ft",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 139,
@@ -1932,7 +1895,7 @@
           "to": "Cummings Street",
           "restriction": "105 ft",
           "raw_text": " |  | Foley Street | Cummings Street | 105 ft",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 139,
@@ -1943,7 +1906,7 @@
           "to": "McGrath Hwy*",
           "restriction": "60 ft",
           "raw_text": " | West | Cummings Street | McGrath Hwy* | 60 ft",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -2026,7 +1989,29 @@
       "meter_count_confidence": "none",
       "has_time_limited_segment": false,
       "schedule_f_rows": [],
-      "schedule_d_rows": []
+      "schedule_d_rows": [
+        {
+          "page": 110,
+          "row": 18,
+          "location": "Evergreen Av",
+          "side": "South",
+          "from": "37 feet west of School St",
+          "to": "",
+          "restriction": "NPHTC",
+          "raw_text": "Evergreen Av | South | 37 feet west of School St |  | NPHTC"
+        },
+        {
+          "page": 110,
+          "row": 19,
+          "location": "Evergreen Av",
+          "side": "",
+          "from": "Opposite #63",
+          "to": "4 spaces",
+          "restriction": "Restricted for use by actively charging electric vehicles only, permit required, 3 hour limit",
+          "raw_text": " |  | Opposite #63 | 4 spaces | Restricted for use by actively\ncharging electric vehicles only, permit required, 3 hour limit",
+          "end_page": 111
+        }
+      ]
     },
     "WILLOUGHBY ST": {
       "street_name": "WILLOUGHBY ST",
@@ -2158,7 +2143,7 @@
           "to": "",
           "restriction": "",
           "raw_text": " | North | #415 |  | ",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -2855,7 +2840,7 @@
           "to": "70 feet west of Cedar",
           "restriction": "2 hour limit",
           "raw_text": "Highland Ave | South | 30 feet west of Cedar | 70 feet west of Cedar | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 138,
@@ -4709,9 +4694,9 @@
     },
     "MARSHALL ST": {
       "street_name": "MARSHALL ST",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
         {
@@ -4723,7 +4708,7 @@
           "to": "128 feet south",
           "restriction": "2 hour limit",
           "raw_text": "Marshall St | West | Broadway | 128 feet south | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -4770,9 +4755,9 @@
     },
     "SARGENT AVE": {
       "street_name": "SARGENT AVE",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
         {
@@ -4784,7 +4769,7 @@
           "to": "63 feet west",
           "restriction": "2 hour limit",
           "raw_text": "Sargent Avenue | West | Broadway | 63 feet west | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -4935,9 +4920,20 @@
       "has_metered_segment": false,
       "meter_count_estimate": null,
       "meter_count_confidence": "none",
-      "has_time_limited_segment": false,
+      "has_time_limited_segment": true,
       "schedule_f_rows": [],
-      "schedule_d_rows": []
+      "schedule_d_rows": [
+        {
+          "page": 117,
+          "row": 19,
+          "location": "Indiana Av",
+          "side": "West",
+          "from": "Broadway",
+          "to": "Ext. 50ft North",
+          "restriction": "2 Hr Parking except by permit 8a-2:30a",
+          "raw_text": "Indiana Av | West | Broadway | Ext. 50ft North | 2 Hr Parking except by permit 8a-2:30a"
+        }
+      ]
     },
     "BENEDICT ST": {
       "street_name": "BENEDICT ST",
@@ -5195,7 +5191,7 @@
     "IBBETSON ST": {
       "street_name": "IBBETSON ST",
       "has_metered_segment": true,
-      "meter_count_estimate": 4,
+      "meter_count_estimate": 1,
       "meter_count_confidence": "approx",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
@@ -5219,7 +5215,7 @@
           "to": "At Somerville Ave",
           "restriction": "3 meters (two meters restricted for use by actively charging electric vehicles only)",
           "raw_text": " | West |  | At Somerville Ave | 3 meters (two meters restricted for use by actively charging electric vehicles only)",
-          "action": "meter_listed"
+          "action": "other"
         }
       ],
       "schedule_d_rows": []
@@ -6137,7 +6133,7 @@
           "to": "85 feet east of Irving St",
           "restriction": "8:00am-8:00pm, RPP 12:00am-8:00am",
           "raw_text": "Holland Street | North | 40 feet east of Irving Street | 85 feet east of Irving St | 8:00am-8:00pm, RPP 12:00am-8:00am",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 138,
@@ -6148,7 +6144,7 @@
           "to": "145 feet south of Simpson Avenue",
           "restriction": "8:00am-8:00pm, RPP 12:00am-8:00am",
           "raw_text": " |  | 20 feet south of Simpson Avenue | 145 feet south of Simpson Avenue | 8:00am-8:00pm, RPP 12:00am-8:00am",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 138,
@@ -6159,7 +6155,7 @@
           "to": "150 feet south of Broadway",
           "restriction": "8:00am-8:00pm, RPP 12:00am-8:00am",
           "raw_text": " |  | 570 feet south of Broadway | 150 feet south of Broadway | 8:00am-8:00pm, RPP 12:00am-8:00am",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 138,
@@ -6429,7 +6425,7 @@
     "NEWBURY ST": {
       "street_name": "NEWBURY ST",
       "has_metered_segment": true,
-      "meter_count_estimate": 6,
+      "meter_count_estimate": 2,
       "meter_count_confidence": "approx",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
@@ -6442,7 +6438,7 @@
           "to": "",
           "restriction": "4 meters (restricted for use by actively charging electric vehicles only)",
           "raw_text": "Newbury Street | East | 20 ft south of Holland Street |  | 4 meters (restricted for use by actively charging electric vehicles only)",
-          "action": "meter_listed"
+          "action": "other"
         },
         {
           "page": 139,
@@ -6812,9 +6808,9 @@
     },
     "MEACHAM RD": {
       "street_name": "MEACHAM RD",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": true,
       "schedule_f_rows": [
         {
@@ -6826,7 +6822,7 @@
           "to": "Dover Street",
           "restriction": "2 hour limit",
           "raw_text": "Meacham Road | East | 200 feet west of Dover Street | Dover Street | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 139,
@@ -6837,7 +6833,7 @@
           "to": "58 feet east",
           "restriction": "",
           "raw_text": " |  | 35 feet east of Dover Street | 58 feet east | ",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -6938,9 +6934,9 @@
     },
     "MEDFORD ST": {
       "street_name": "MEDFORD ST",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": true,
       "schedule_f_rows": [
         {
@@ -6952,7 +6948,7 @@
           "to": "Trull Street",
           "restriction": "2 hour limit",
           "raw_text": "Medford Street | South | 78 feet south of Lowell Street | Trull Street | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -7299,9 +7295,9 @@
     },
     "HERBERT ST": {
       "street_name": "HERBERT ST",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": true,
       "schedule_f_rows": [
         {
@@ -7313,7 +7309,7 @@
           "to": "Day Street",
           "restriction": "2 hour limit",
           "raw_text": "Herbert Street | South | Chester Street | Day Street | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -7417,9 +7413,9 @@
     },
     "CENTRAL ST": {
       "street_name": "CENTRAL ST",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": true,
       "schedule_f_rows": [
         {
@@ -7431,7 +7427,7 @@
           "to": "",
           "restriction": "(2) 2Hr Parking",
           "raw_text": "Central St | West |  |  | (2) 2Hr Parking",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -8417,9 +8413,9 @@
     },
     "BONNER AVE": {
       "street_name": "BONNER AVE",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
         {
@@ -8431,7 +8427,7 @@
           "to": "10 ft. south of the fire hydrant near the driveway for 237 Washington St",
           "restriction": "8:00am-8:00pm",
           "raw_text": "Bonner Avenue | East | 20 ft. north of Washington St | 10 ft. south of the fire hydrant near the driveway for 237 Washington St | 8:00am-8:00pm",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -9075,9 +9071,9 @@
     },
     "CURTIS ST": {
       "street_name": "CURTIS ST",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
         {
@@ -9089,7 +9085,7 @@
           "to": "180 feet north of Broadway",
           "restriction": "8:00am-8:00pm, RPP 12:00am-8:00am",
           "raw_text": "Curtis Street | West | 95 feet north of Broadway | 180 feet north of Broadway | 8:00am-8:00pm, RPP 12:00am-8:00am",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -10717,9 +10713,9 @@
     },
     "BEACON ST": {
       "street_name": "BEACON ST",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": true,
       "schedule_f_rows": [
         {
@@ -10731,7 +10727,7 @@
           "to": "Museum St",
           "restriction": "",
           "raw_text": "Beacon Street |  | Washington St | Museum St | ",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -11452,7 +11448,7 @@
     "STONE AVE": {
       "street_name": "STONE AVE",
       "has_metered_segment": true,
-      "meter_count_estimate": 7,
+      "meter_count_estimate": 2,
       "meter_count_confidence": "approx",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
@@ -11465,7 +11461,7 @@
           "to": "135 ft north",
           "restriction": "5 meters (3rd & 4th meters are restricted for use by actively charging electric vehicles only)",
           "raw_text": "Stone Avenue | East | 30 ft north Union Square | 135 ft north | 5 meters (3rd & 4th meters are restricted for use by actively charging electric vehicles only)",
-          "action": "meter_listed"
+          "action": "other"
         },
         {
           "page": 139,
@@ -12064,7 +12060,7 @@
           "to": "40 feet east of Strathmore Road",
           "restriction": "2 hour limit",
           "raw_text": "Broadway | North | 20 feet east of Strathmore Road | 40 feet east of Strathmore Road | 2 hour limit",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 137,
@@ -12097,7 +12093,7 @@
           "to": "",
           "restriction": "",
           "raw_text": " |  | #91 |  | ",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 137,
@@ -12108,7 +12104,7 @@
           "to": "#139",
           "restriction": "8:00am-8:00pm",
           "raw_text": " |  | #125 | #139 | 8:00am-8:00pm",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 137,
@@ -12152,7 +12148,7 @@
           "to": "130 ft. west of Pearson Rd",
           "restriction": "",
           "raw_text": " |  | 20 ft. west of Pearson Rd | 130 ft. west of Pearson Rd | ",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 137,
@@ -12196,7 +12192,7 @@
           "to": "",
           "restriction": "",
           "raw_text": " |  | #1204 |  | ",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 137,
@@ -12207,7 +12203,7 @@
           "to": "",
           "restriction": "",
           "raw_text": " |  | #1212 |  | ",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 137,
@@ -12262,7 +12258,7 @@
           "to": "Glen St.",
           "restriction": "",
           "raw_text": " |  | Rush St. | Glen St. | ",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 137,
@@ -12273,7 +12269,7 @@
           "to": "#102",
           "restriction": "",
           "raw_text": " |  | #110 | #102 | ",
-          "action": "other"
+          "action": "meter_listed"
         },
         {
           "page": 137,
@@ -12284,7 +12280,7 @@
           "to": "65 ft. east of Franklin St.",
           "restriction": "",
           "raw_text": " |  | 35 ft. east of Franklin St. | 65 ft. east of Franklin St. | ",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": [
@@ -13915,9 +13911,9 @@
     },
     "CANAL ST": {
       "street_name": "CANAL ST",
-      "has_metered_segment": false,
+      "has_metered_segment": true,
       "meter_count_estimate": null,
-      "meter_count_confidence": "none",
+      "meter_count_confidence": "unknown",
       "has_time_limited_segment": false,
       "schedule_f_rows": [
         {
@@ -13929,7 +13925,7 @@
           "to": "",
           "restriction": "24 Minute Time Limit",
           "raw_text": "Canal St |  | #375 |  | 24 Minute Time Limit",
-          "action": "other"
+          "action": "meter_listed"
         }
       ],
       "schedule_d_rows": []

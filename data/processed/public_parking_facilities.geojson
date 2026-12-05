@@ -1,12 +1,12 @@
 {
   "type": "FeatureCollection",
   "properties": {
-    "generated_at_utc": "2026-11-17T20:08:01.907729+00:00",
-    "feature_count": 32,
+    "generated_at_utc": "2026-12-05T17:03:33.310998+00:00",
+    "feature_count": 38,
     "municipality_counts": {
       "Cambridge": 11,
       "Somerville": 20,
-      "Medford": 1
+      "Medford": 7
     },
     "sources": {
       "cambridge": {
@@ -183,6 +183,69 @@
         "source_bytes": 77638,
         "source_sha256": "b89200994781af1586b770e4b5e030d94e4b2afe2815237af12aeda0069d6023",
         "preservation": "visible-text-and-linked-pin"
+      },
+      "medford_geopdf_lots": {
+        "governors-avenue": {
+          "file": "data/raw/medford/maps/governors-avenue-parking-lot.pdf",
+          "url": "https://resources.finalsite.net/images/v1697746686/medfordmaorg/rezkajjesnyco2mtna7z/Governors_Avenue_Parking_Lot_publish.pdf",
+          "downloaded_at_utc": "2026-07-21T21:04:36.012240+00:00",
+          "last_modified": "Thu, 19 Oct 2023 20:18:08 GMT",
+          "sha256": "92816ce6e5e8c18443034e091f5c48d3dc36f455b284f4c75e8c43fa640bb4bf",
+          "zones": [
+            "Municipal",
+            "Municipal and Business"
+          ]
+        },
+        "lambert-street": {
+          "file": "data/raw/medford/maps/lambert-street-parking-lot.pdf",
+          "url": "https://resources.finalsite.net/images/v1697746732/medfordmaorg/jmseduw4n2j64ldumd6q/Lambert_Street_Parking_Lot_publish.pdf",
+          "downloaded_at_utc": "2026-07-21T21:04:36.848261+00:00",
+          "last_modified": "Thu, 19 Oct 2023 20:18:54 GMT",
+          "sha256": "8cbd241d3c4c1d694181d4be2114b8fafef688c744fd32a5383623a342bcdf5c",
+          "zones": [
+            "Municipal and Business"
+          ]
+        },
+        "morton-avenue": {
+          "file": "data/raw/medford/maps/morton-avenue-parking-lot.pdf",
+          "url": "https://resources.finalsite.net/images/v1744723552/medfordmaorg/iqyyguyjf53jmebkgdtb/Morton_Ave_Parking_Lot.pdf",
+          "downloaded_at_utc": "2026-07-21T21:04:37.224019+00:00",
+          "last_modified": "Tue, 15 Apr 2025 13:25:53 GMT",
+          "sha256": "bbd13adbb7a81c7bf57d85dbeb8de87d2bf51ad5d5536d36223dd5966cc4496e",
+          "zones": [
+            "Municipal and Business"
+          ]
+        },
+        "west-medford": {
+          "file": "data/raw/medford/maps/west-medford-parking-lot.pdf",
+          "url": "https://resources.finalsite.net/images/v1697746769/medfordmaorg/b66yo1a05xbr4zxjxzjm/West_Medford_Parking_Lot_publish.pdf",
+          "downloaded_at_utc": "2026-07-21T21:04:39.258011+00:00",
+          "last_modified": "Thu, 19 Oct 2023 20:19:30 GMT",
+          "sha256": "1f1ef714b9c2a71d05d7d36d3388d9e915fb85511f6858f6a0f17c835e57e490",
+          "zones": [
+            "Municipal and Business"
+          ]
+        },
+        "winthrop-street": {
+          "file": "data/raw/medford/maps/winthrop-street-parking-lot.pdf",
+          "url": "https://resources.finalsite.net/images/v1697746800/medfordmaorg/yjgt46c1myi6jq8jzajz/Winthrop_Street_Parking_Lot_publish.pdf",
+          "downloaded_at_utc": "2026-07-21T21:04:39.779579+00:00",
+          "last_modified": "Thu, 19 Oct 2023 20:20:02 GMT",
+          "sha256": "3d9d15c810214ff337f0404c756e9a2a2cf93bd7102499a0a3d6175ee269e517",
+          "zones": [
+            "Municipal and Business"
+          ]
+        },
+        "yale-street": {
+          "file": "data/raw/medford/maps/yale-street-parking-lot.pdf",
+          "url": "https://resources.finalsite.net/images/v1697746845/medfordmaorg/r6dkcubdf0favahi9onp/Yale_Street_Parking_Lot_publish.pdf",
+          "downloaded_at_utc": "2026-07-21T21:04:40.498845+00:00",
+          "last_modified": "Thu, 19 Oct 2023 20:20:47 GMT",
+          "sha256": "f8ea7926fe8f1c6f92fae4599af86f67437c14054e2efcb510f1e50b608d3266",
+          "zones": [
+            "Municipal and Business"
+          ]
+        }
       }
     },
     "note": "Facilities are public parking locations, not a promise that a space is currently available. Posted rates, hours, permits, temporary closures, and other restrictions control."
@@ -1178,12 +1241,202 @@
         "OWNERSHIP_TYPE": "Municipal and private sections",
         "OPERATOR": "City of Medford (municipal spaces)",
         "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
-        "PARKING_REGULATIONS": "Use signed public spaces. Check the posted rate and time limit.",
+        "PARKING_REGULATIONS": "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; not enforced after 6:00 p.m., Sundays, or recognized holidays. Use signed public spaces and check posted time limits.",
+        "TOTAL_SPACES": null,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed on city guide",
         "SPECIAL_RESTRICTIONS": "The city lot map also identifies business, commuter and privately owned areas.",
+        "SNOW_EMERGENCY_PARKING": "See current City guidance",
         "SOURCE_TITLE": "City of Medford, Parking in Medford Square",
         "SOURCE_URL": "https://www.medfordma.org/departments/parking/parking-in-medford-square",
         "DETAILS_URL": "https://www.medfordma.org/departments/parking/parking-in-medford-square",
         "SOURCE_FORMAT": "city-guide-and-linked-lot-pin",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.111279,
+          42.419261
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "medford:governors-avenue",
+        "MUNICIPALITY": "Medford",
+        "NAME": "Governors Avenue Parking Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Governors Avenue near High Street",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Medford",
+        "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
+        "PARKING_REGULATIONS": "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; not enforced after 6:00 p.m., Sundays, or recognized holidays. Use signed municipal spaces and confirm posted time limits.",
+        "TOTAL_SPACES": null,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in city lot map",
+        "SPECIAL_RESTRICTIONS": "City engineering map shows both Municipal and Business-permit parking areas; park only in signed municipal spaces.",
+        "SNOW_EMERGENCY_PARKING": "See current City guidance",
+        "SOURCE_TITLE": "City of Medford Engineering GIS, Governors Avenue Parking Lot map",
+        "SOURCE_URL": "https://www.medfordma.org/departments/parking",
+        "DETAILS_URL": "https://www.medfordma.org/fs/resource-manager/view/89080ffd-97bf-47a3-90aa-7cf4fc5e88be",
+        "SOURCE_FORMAT": "official-geopdf-map",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.091886,
+          42.423258
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "medford:lambert-street",
+        "MUNICIPALITY": "Medford",
+        "NAME": "Lambert Street Parking Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Lambert Street at Spring Street Ext (Haines Square)",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Medford",
+        "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
+        "PARKING_REGULATIONS": "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; not enforced after 6:00 p.m., Sundays, or recognized holidays. Use signed municipal spaces and confirm posted time limits.",
+        "TOTAL_SPACES": null,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in city lot map",
+        "SPECIAL_RESTRICTIONS": "City engineering map shows both Municipal and Business-permit parking areas; park only in signed municipal spaces.",
+        "SNOW_EMERGENCY_PARKING": "See current City guidance",
+        "SOURCE_TITLE": "City of Medford Engineering GIS, Lambert Street Parking Lot map",
+        "SOURCE_URL": "https://www.medfordma.org/departments/parking",
+        "DETAILS_URL": "https://www.medfordma.org/fs/resource-manager/view/4ccf7600-19f5-4615-8cdb-58998895b1c7",
+        "SOURCE_FORMAT": "official-geopdf-map",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.109085,
+          42.401096
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "medford:morton-avenue",
+        "MUNICIPALITY": "Medford",
+        "NAME": "Morton Avenue Parking Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Morton Avenue at Granville Avenue",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Medford",
+        "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
+        "PARKING_REGULATIONS": "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; not enforced after 6:00 p.m., Sundays, or recognized holidays. Use signed municipal spaces and confirm posted time limits.",
+        "TOTAL_SPACES": null,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in city lot map",
+        "SPECIAL_RESTRICTIONS": "City engineering map shows both Municipal and Business-permit parking areas; park only in signed municipal spaces.",
+        "SNOW_EMERGENCY_PARKING": "See current City guidance",
+        "SOURCE_TITLE": "City of Medford Engineering GIS, Morton Avenue Parking Lot map",
+        "SOURCE_URL": "https://www.medfordma.org/departments/parking",
+        "DETAILS_URL": "https://www.medfordma.org/fs/resource-manager/view/3f739b07-aae9-4492-9d02-1f1334c939ca",
+        "SOURCE_FORMAT": "official-geopdf-map",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.131709,
+          42.420786
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "medford:west-medford",
+        "MUNICIPALITY": "Medford",
+        "NAME": "West Medford Parking Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "High Street / Circuit Street (West Medford Square)",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Medford",
+        "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
+        "PARKING_REGULATIONS": "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; not enforced after 6:00 p.m., Sundays, or recognized holidays. Use signed municipal spaces and confirm posted time limits.",
+        "TOTAL_SPACES": null,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in city lot map",
+        "SPECIAL_RESTRICTIONS": "City engineering map shows both Municipal and Business-permit parking areas; park only in signed municipal spaces.",
+        "SNOW_EMERGENCY_PARKING": "See current City guidance",
+        "SOURCE_TITLE": "City of Medford Engineering GIS, West Medford Parking Lot map",
+        "SOURCE_URL": "https://www.medfordma.org/departments/parking",
+        "DETAILS_URL": "https://www.medfordma.org/fs/resource-manager/view/dd6de10c-0a48-407a-9df3-680b1a50f433",
+        "SOURCE_FORMAT": "official-geopdf-map",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.121228,
+          42.411675
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "medford:winthrop-street",
+        "MUNICIPALITY": "Medford",
+        "NAME": "Winthrop Street Parking Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Winthrop Street near Boston Avenue",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Medford",
+        "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
+        "PARKING_REGULATIONS": "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; not enforced after 6:00 p.m., Sundays, or recognized holidays. Use signed municipal spaces and confirm posted time limits.",
+        "TOTAL_SPACES": null,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in city lot map",
+        "SPECIAL_RESTRICTIONS": "City engineering map shows both Municipal and Business-permit parking areas; park only in signed municipal spaces.",
+        "SNOW_EMERGENCY_PARKING": "See current City guidance",
+        "SOURCE_TITLE": "City of Medford Engineering GIS, Winthrop Street Parking Lot map",
+        "SOURCE_URL": "https://www.medfordma.org/departments/parking",
+        "DETAILS_URL": "https://www.medfordma.org/fs/resource-manager/view/85a545cf-b6f9-4fad-9376-8066d0847cde",
+        "SOURCE_FORMAT": "official-geopdf-map",
+        "SOURCE_CONFIDENCE": "high"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.109758,
+          42.405108
+        ]
+      },
+      "properties": {
+        "FACILITY_ID": "medford:yale-street",
+        "MUNICIPALITY": "Medford",
+        "NAME": "Yale Street Parking Lot",
+        "FACILITY_TYPE": "Municipal Parking Lot",
+        "ADDRESS": "Yale Street at Dartmouth Street",
+        "OWNERSHIP_TYPE": "Municipal",
+        "OPERATOR": "City of Medford",
+        "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
+        "PARKING_REGULATIONS": "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; not enforced after 6:00 p.m., Sundays, or recognized holidays. Use signed municipal spaces and confirm posted time limits.",
+        "TOTAL_SPACES": null,
+        "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+        "EV_CHARGING": "Not listed in city lot map",
+        "SPECIAL_RESTRICTIONS": "City engineering map shows both Municipal and Business-permit parking areas; park only in signed municipal spaces.",
+        "SNOW_EMERGENCY_PARKING": "See current City guidance",
+        "SOURCE_TITLE": "City of Medford Engineering GIS, Yale Street Parking Lot map",
+        "SOURCE_URL": "https://www.medfordma.org/departments/parking",
+        "DETAILS_URL": "https://www.medfordma.org/fs/resource-manager/view/4f346969-fbba-4806-aa85-89ad87466fd6",
+        "SOURCE_FORMAT": "official-geopdf-map",
         "SOURCE_CONFIDENCE": "high"
       }
     }

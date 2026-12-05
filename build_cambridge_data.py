@@ -11,6 +11,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from street_names import normalize_street_name
+
 BASE_DIR = Path(__file__).parent
 OUTPUT_DIR = BASE_DIR / "data" / "processed" / "cambridge"
 STREETS_OUTPUT_PATH = OUTPUT_DIR / "streets.geojson"
@@ -104,40 +106,6 @@ def fetch_json(url: str) -> tuple[dict, dict]:
             "sha256": hashlib.sha256(content).hexdigest(),
         }
         return payload, metadata
-
-
-def normalize_street_name(value: str | None) -> str:
-    if not value:
-        return ""
-    text = value.upper().replace(".", " ")
-    tokens = "".join(ch if ch.isalnum() or ch.isspace() else " " for ch in text).split()
-    token_map = {
-        "STREET": "ST",
-        "ST": "ST",
-        "AVENUE": "AVE",
-        "AVE": "AVE",
-        "ROAD": "RD",
-        "RD": "RD",
-        "DRIVE": "DR",
-        "DR": "DR",
-        "PLACE": "PL",
-        "PL": "PL",
-        "COURT": "CT",
-        "CT": "CT",
-        "TERRACE": "TER",
-        "TER": "TER",
-        "PARKWAY": "PKWY",
-        "PKWY": "PKWY",
-        "SQUARE": "SQ",
-        "SQ": "SQ",
-        "LANE": "LN",
-        "LN": "LN",
-        "BOULEVARD": "BLVD",
-        "BLVD": "BLVD",
-        "CIRCLE": "CIR",
-        "CIR": "CIR",
-    }
-    return " ".join(token_map.get(token, token) for token in tokens)
 
 
 def normalize_street_feature(feature: dict) -> dict:

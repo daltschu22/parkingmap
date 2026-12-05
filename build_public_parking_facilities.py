@@ -9,6 +9,7 @@ feature properties use one shared schema for the map.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -21,6 +22,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+
+import pdfplumber
+from pypdf import PdfReader
 
 
 BASE_DIR = Path(__file__).parent
@@ -52,6 +56,59 @@ CAMBRIDGE_DETAILS_URL = "https://www.cambridgema.gov/iwantto/parkacarincambridge
 MEDFORD_SQUARE_URL = "https://www.medfordma.org/departments/parking/parking-in-medford-square"
 MEDFORD_LOT_PIN = "https://maps.app.goo.gl/hJgGM8vwts6oacF48"
 MEDFORD_SQUARE_RAW = BASE_DIR / "data/raw/medford/medford-square-parking.txt"
+MEDFORD_MAPS_DIR = BASE_DIR / "data/raw/medford/maps"
+MEDFORD_METER_HOURS_TEXT = (
+    "Meters enforced Monday-Saturday 8:30 a.m.-6:00 p.m.; "
+    "not enforced after 6:00 p.m., Sundays, or recognized holidays."
+)
+MEDFORD_MUNICIPAL_STROKES = {
+    (0.9, 0.0, 0.0): "Municipal",
+    (0.66, 0.0, 0.9): "Municipal and Business",
+}
+MEDFORD_GEOPDF_LOTS = [
+    {
+        "slug": "governors-avenue",
+        "file": "governors-avenue-parking-lot.pdf",
+        "name": "Governors Avenue Parking Lot",
+        "address": "Governors Avenue near High Street",
+        "details_url": "https://www.medfordma.org/fs/resource-manager/view/89080ffd-97bf-47a3-90aa-7cf4fc5e88be",
+    },
+    {
+        "slug": "lambert-street",
+        "file": "lambert-street-parking-lot.pdf",
+        "name": "Lambert Street Parking Lot",
+        "address": "Lambert Street at Spring Street Ext (Haines Square)",
+        "details_url": "https://www.medfordma.org/fs/resource-manager/view/4ccf7600-19f5-4615-8cdb-58998895b1c7",
+    },
+    {
+        "slug": "morton-avenue",
+        "file": "morton-avenue-parking-lot.pdf",
+        "name": "Morton Avenue Parking Lot",
+        "address": "Morton Avenue at Granville Avenue",
+        "details_url": "https://www.medfordma.org/fs/resource-manager/view/3f739b07-aae9-4492-9d02-1f1334c939ca",
+    },
+    {
+        "slug": "west-medford",
+        "file": "west-medford-parking-lot.pdf",
+        "name": "West Medford Parking Lot",
+        "address": "High Street / Circuit Street (West Medford Square)",
+        "details_url": "https://www.medfordma.org/fs/resource-manager/view/dd6de10c-0a48-407a-9df3-680b1a50f433",
+    },
+    {
+        "slug": "winthrop-street",
+        "file": "winthrop-street-parking-lot.pdf",
+        "name": "Winthrop Street Parking Lot",
+        "address": "Winthrop Street near Boston Avenue",
+        "details_url": "https://www.medfordma.org/fs/resource-manager/view/85a545cf-b6f9-4fad-9376-8066d0847cde",
+    },
+    {
+        "slug": "yale-street",
+        "file": "yale-street-parking-lot.pdf",
+        "name": "Yale Street Parking Lot",
+        "address": "Yale Street at Dartmouth Street",
+        "details_url": "https://www.medfordma.org/fs/resource-manager/view/4f346969-fbba-4806-aa85-89ad87466fd6",
+    },
+]
 
 SOMERVILLE_PARKING_PAGE_URL = (
     "https://www.somervillema.gov/departments/parking-department"
@@ -656,14 +713,120 @@ def parse_assembly_facilities(payload: object) -> list[dict]:
     return features
 
 
-def fetch_medford_square():
-    content, metadata = fetch_bytes(MEDFORD_SQUARE_URL)
-    page = visible_html_text(content)
-    if not all(part in page for part in ("Clippership Drive Lot", "81 Riverside Ave")) or MEDFORD_LOT_PIN.encode() not in content:
-        raise SourceValidationError("Medford Square's published lot or map pin has changed")
-    evidence = (page + "\nCity-linked lot pin: " + MEDFORD_LOT_PIN + "\n").encode()
-    metadata = preserved_metadata(metadata, evidence, "visible-text-and-linked-pin")
-    feature = {
+def _geopdf_municipal_centroid(pdf_path: Path) -> tuple[list[float], list[str]]:
+    """Extract the WGS84 centroid of municipal parking polygons from a Medford GeoPDF."""
+    reader = PdfReader(pdf_path)
+    viewport = reader.pages[0].get("/VP").get_object()[0].get_object()
+    bbox = [float(value) for value in viewport["/BBox"].get_object()]
+    measure = viewport["/Measure"].get_object()
+    gpts = [float(value) for value in measure["/GPTS"].get_object()]
+    lpts = [float(value) for value in measure["/LPTS"].get_object()]
+    src = [(lpts[i], lpts[i + 1]) for i in range(0, len(lpts), 2)]
+    dst = [(gpts[i], gpts[i + 1]) for i in range(0, len(gpts), 2)]
+    (x0, y0), (x1, y1), (x2, y2) = src[:3]
+    det = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+    if not det:
+        raise SourceValidationError(f"Degenerate GeoPDF transform in {pdf_path.name}")
+
+    def fit_axis(values: list[float]) -> tuple[float, float, float]:
+        v0, v1, v2 = values[:3]
+        b = ((v1 - v0) * (y2 - y0) - (v2 - v0) * (y1 - y0)) / det
+        c = ((x1 - x0) * (v2 - v0) - (x2 - x0) * (v1 - v0)) / det
+        a = v0 - b * x0 - c * y0
+        return a, b, c
+
+    lat_a, lat_b, lat_c = fit_axis([point[0] for point in dst])
+    lon_a, lon_b, lon_c = fit_axis([point[1] for point in dst])
+    minx, maxx = min(bbox[0], bbox[2]), max(bbox[0], bbox[2])
+    miny, maxy = min(bbox[1], bbox[3]), max(bbox[1], bbox[3])
+    y_flipped = bbox[1] > bbox[3]
+
+    points = []
+    zones = set()
+    with pdfplumber.open(pdf_path) as document:
+        page = document.pages[0]
+        height = float(page.height)
+        for curve in page.curves:
+            stroke = curve.get("stroking_color")
+            key = tuple(round(v, 2) for v in stroke) if isinstance(stroke, (list, tuple)) else stroke
+            if key not in MEDFORD_MUNICIPAL_STROKES:
+                continue
+            zones.add(MEDFORD_MUNICIPAL_STROKES[key])
+            for px, top in curve["pts"]:
+                py = height - top
+                lx = (px - minx) / (maxx - minx)
+                ly = (maxy - py) / (maxy - miny) if y_flipped else (py - miny) / (maxy - miny)
+                points.append((lx, ly))
+    if not points:
+        raise SourceValidationError(f"No municipal parking polygon found in {pdf_path.name}")
+    avg_lx = sum(p[0] for p in points) / len(points)
+    avg_ly = sum(p[1] for p in points) / len(points)
+    lat = round(lat_a + lat_b * avg_lx + lat_c * avg_ly, 6)
+    lon = round(lon_a + lon_b * avg_lx + lon_c * avg_ly, 6)
+    return [lon, lat], sorted(zones)
+
+
+def parse_medford_geopdf_lots() -> tuple[list[dict], dict]:
+    """Extract Medford municipal lots from preserved official Engineering GeoPDFs."""
+    features = []
+    sources = {}
+    for config in MEDFORD_GEOPDF_LOTS:
+        pdf_path = MEDFORD_MAPS_DIR / config["file"]
+        if not pdf_path.exists():
+            raise SourceValidationError(f"Missing preserved Medford lot map: {pdf_path}")
+        meta_path = pdf_path.with_suffix(".pdf.metadata.json")
+        metadata = json.loads(meta_path.read_text()) if meta_path.exists() else {}
+        digest = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+        if metadata.get("sha256") and metadata["sha256"] != digest:
+            raise SourceValidationError(f"Medford lot map SHA mismatch: {pdf_path.name}")
+        coordinates, zones = _geopdf_municipal_centroid(pdf_path)
+        has_shared_business = "Municipal and Business" in zones
+        features.append(
+            {
+                "type": "Feature",
+                "geometry": {"type": "Point", "coordinates": coordinates},
+                "properties": {
+                    "FACILITY_ID": f"medford:{config['slug']}",
+                    "MUNICIPALITY": "Medford",
+                    "NAME": config["name"],
+                    "FACILITY_TYPE": "Municipal Parking Lot",
+                    "ADDRESS": config["address"],
+                    "OWNERSHIP_TYPE": "Municipal",
+                    "OPERATOR": "City of Medford",
+                    "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
+                    "PARKING_REGULATIONS": (
+                        f"{MEDFORD_METER_HOURS_TEXT} Use signed municipal spaces and confirm posted time limits."
+                    ),
+                    "TOTAL_SPACES": None,
+                    "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+                    "EV_CHARGING": "Not listed in city lot map",
+                    "SPECIAL_RESTRICTIONS": (
+                        "City engineering map shows both Municipal and Business-permit parking areas; park only in signed municipal spaces."
+                        if has_shared_business
+                        else "Check posted signs for permit-only stalls."
+                    ),
+                    "SNOW_EMERGENCY_PARKING": "See current City guidance",
+                    "SOURCE_TITLE": f"City of Medford Engineering GIS, {config['name']} map",
+                    "SOURCE_URL": "https://www.medfordma.org/departments/parking",
+                    "DETAILS_URL": config["details_url"],
+                    "SOURCE_FORMAT": "official-geopdf-map",
+                    "SOURCE_CONFIDENCE": "high",
+                },
+            }
+        )
+        sources[config["slug"]] = {
+            "file": str(pdf_path.relative_to(BASE_DIR)),
+            "url": metadata.get("final_url") or config["details_url"],
+            "downloaded_at_utc": metadata.get("downloaded_at_utc"),
+            "last_modified": metadata.get("last_modified"),
+            "sha256": digest,
+            "zones": zones,
+        }
+    return features, sources
+
+
+def _clippership_feature() -> dict:
+    return {
         "type": "Feature",
         # Place coordinates of the city's linked lot pin. The map viewport has a different center.
         "geometry": {"type": "Point", "coordinates": [-71.1066163, 42.416756]},
@@ -676,8 +839,14 @@ def fetch_medford_square():
             "OWNERSHIP_TYPE": "Municipal and private sections",
             "OPERATOR": "City of Medford (municipal spaces)",
             "PUBLIC_ACCESS": "Public parking in signed municipal spaces",
-            "PARKING_REGULATIONS": "Use signed public spaces. Check the posted rate and time limit.",
+            "PARKING_REGULATIONS": (
+                f"{MEDFORD_METER_HOURS_TEXT} Use signed public spaces and check posted time limits."
+            ),
+            "TOTAL_SPACES": None,
+            "ACCESSIBLE_PARKING": "Check posted accessible spaces",
+            "EV_CHARGING": "Not listed on city guide",
             "SPECIAL_RESTRICTIONS": "The city lot map also identifies business, commuter and privately owned areas.",
+            "SNOW_EMERGENCY_PARKING": "See current City guidance",
             "SOURCE_TITLE": "City of Medford, Parking in Medford Square",
             "SOURCE_URL": MEDFORD_SQUARE_URL,
             "DETAILS_URL": MEDFORD_SQUARE_URL,
@@ -685,7 +854,16 @@ def fetch_medford_square():
             "SOURCE_CONFIDENCE": "high",
         },
     }
-    return feature, evidence, metadata
+
+
+def fetch_medford_square():
+    content, metadata = fetch_bytes(MEDFORD_SQUARE_URL)
+    page = visible_html_text(content)
+    if not all(part in page for part in ("Clippership Drive Lot", "81 Riverside Ave")) or MEDFORD_LOT_PIN.encode() not in content:
+        raise SourceValidationError("Medford Square's published lot or map pin has changed")
+    evidence = (page + "\nCity-linked lot pin: " + MEDFORD_LOT_PIN + "\n").encode()
+    metadata = preserved_metadata(metadata, evidence, "visible-text-and-linked-pin")
+    return _clippership_feature(), evidence, metadata
 
 
 def validate_combined(features: list[dict]) -> None:
@@ -774,7 +952,9 @@ def build() -> tuple[dict, list[tuple[Path, bytes, dict]]]:
     }
     somerville_features = somerville_municipal_features + assembly_features
     medford_feature, medford_evidence, medford_metadata = fetch_medford_square()
-    features = cambridge_features + somerville_features + [medford_feature]
+    medford_geopdf_features, medford_geopdf_sources = parse_medford_geopdf_lots()
+    medford_features = [medford_feature, *medford_geopdf_features]
+    features = cambridge_features + somerville_features + medford_features
     validate_combined(features)
 
     now = datetime.now(timezone.utc).isoformat()
@@ -786,10 +966,11 @@ def build() -> tuple[dict, list[tuple[Path, bytes, dict]]]:
             "municipality_counts": {
                 "Cambridge": len(cambridge_features),
                 "Somerville": len(somerville_features),
-                "Medford": 1,
+                "Medford": len(medford_features),
             },
             "sources": {
                 "medford_square": medford_metadata,
+                "medford_geopdf_lots": medford_geopdf_sources,
                 "cambridge": {
                     **cambridge_metadata,
                     "authority_url": CAMBRIDGE_SOURCE_URL,
@@ -894,7 +1075,57 @@ def build() -> tuple[dict, list[tuple[Path, bytes, dict]]]:
     return output, artifacts
 
 
+def build_from_snapshot() -> dict:
+    """Rebuild facilities offline from preserved raw snapshots and existing GeoJSON."""
+    existing = json.loads(OUTPUT_PATH.read_text())
+    cambridge_features = [
+        feature
+        for feature in existing["features"]
+        if feature["properties"]["MUNICIPALITY"] == "Cambridge"
+    ]
+    somerville_features = [
+        feature
+        for feature in existing["features"]
+        if feature["properties"]["MUNICIPALITY"] == "Somerville"
+    ]
+    medford_geopdf_features, medford_geopdf_sources = parse_medford_geopdf_lots()
+    medford_features = [_clippership_feature(), *medford_geopdf_features]
+    features = cambridge_features + somerville_features + medford_features
+    validate_combined(features)
+    sources = dict(existing["properties"]["sources"])
+    sources["medford_geopdf_lots"] = medford_geopdf_sources
+    return {
+        "type": "FeatureCollection",
+        "properties": {
+            **existing["properties"],
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "feature_count": len(features),
+            "municipality_counts": {
+                "Cambridge": len(cambridge_features),
+                "Somerville": len(somerville_features),
+                "Medford": len(medford_features),
+            },
+            "sources": sources,
+        },
+        "features": features,
+    }
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--from-snapshot",
+        action="store_true",
+        help="Rebuild public_parking_facilities.geojson from preserved local snapshots.",
+    )
+    if parser.parse_args().from_snapshot:
+        output = build_from_snapshot()
+        atomic_write(OUTPUT_PATH, (json.dumps(output, indent=2) + "\n").encode())
+        print(f"Wrote {OUTPUT_PATH} (from snapshot)")
+        print(f"Public parking facilities: {output['properties']['feature_count']}")
+        print(f"Municipalities: {output['properties']['municipality_counts']}")
+        return
+
     output, artifacts = build()
     for path, content, metadata in artifacts:
         atomic_write(path, content)

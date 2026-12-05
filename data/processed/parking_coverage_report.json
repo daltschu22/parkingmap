@@ -1,18 +1,19 @@
 {
-  "generated_at_utc": "2026-11-17T18:29:36.416234+00:00",
+  "generated_at_utc": "2026-12-05T17:07:18.977275+00:00",
   "note": "Each mapped centerline is counted once. A block-specific rule has matched endpoints. Street-level evidence includes citywide baselines and ownership. Unresolved segments may have individual mapped parking spaces or incomplete source rows.",
   "municipalities": {
     "somerville": {
-      "resident_permit_required": 1058,
-      "permit_with_time_limited_segments": 464,
+      "resident_permit_required": 1013,
+      "permit_with_time_limited_segments": 369,
       "private_rules_apply": 253,
       "unknown": 127,
-      "permit_with_metered_segments": 397
+      "permit_with_metered_segments": 537
     },
     "medford": {
-      "unknown": 1587,
+      "unknown": 1306,
       "resident_permit_segment_rules_known": 318,
       "resident_permit_required": 136,
+      "private_rules_apply": 281,
       "resident_permit_time_restricted": 104
     },
     "cambridge": {
@@ -28,8 +29,8 @@
     },
     "medford": {
       "block_specific_rule": 5,
-      "street_level_evidence_only": 553,
-      "unresolved": 1587,
+      "street_level_evidence_only": 834,
+      "unresolved": 1306,
       "total_segments": 2145
     },
     "cambridge": {

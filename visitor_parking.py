@@ -1,5 +1,7 @@
 """Compact visitor parking choices backed by a space, facility, or signed rule."""
 
+from __future__ import annotations
+
 import calendar
 import re
 from collections import defaultdict
@@ -9,97 +11,241 @@ from destinations import exact_address
 
 
 # Only convert explicitly published time spans to daily restrictions.
-CLOCK = r"(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])m?"
-SPAN = re.compile(rf"(?<![\d:]){CLOCK}\s*(?:-|to)\s*{CLOCK}\b", re.I)
-PERMIT_ONLY = re.compile(r"\b(?:rpp(?: only)?|permit(?: parking)? only)(?: from)?\s*$", re.I)
+CLOCK = r"(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*([ap])\.?m?\.?"
+CLOCK_OPT_MERIDIAN = r"(1[0-2]|0?[1-9])(?::([0-5]\d))?(?:\s*([ap])\.?m?\.?)?"
+SPAN = re.compile(rf"(?<![\d:]){CLOCK}\s*(?:-|–|to)\s*{CLOCK}\b", re.I)
+SPAN_FLEX = re.compile(rf"(?<![\d:]){CLOCK_OPT_MERIDIAN}\s*(?:-|–|to)\s*{CLOCK}\b", re.I)
+PERMIT_ONLY = re.compile(
+    r"\b(?:rpp(?: only)?|(?:resident\s+)?permit(?:\s+parking)?(?:\s+only)?)(?: from)?\s*$",
+    re.I,
+)
 
 
-def time_window(match):
-    def minutes(hour, minute, half):
-        return (int(hour) % 12 + (12 if half.lower() == "p" else 0)) * 60 + int(minute or 0)
-    return [minutes(*match.group(1, 2, 3)), minutes(*match.group(4, 5, 6))]
+def _to_minutes(hour: str, minute: str | None, half: str) -> int:
+    return (int(hour) % 12 + (12 if half.lower() == "p" else 0)) * 60 + int(minute or 0)
 
 
-def daily_hours(rule):
+def time_window(match: re.Match) -> list[int]:
+    h1, m1, half1, h2, m2, half2 = match.group(1, 2, 3, 4, 5, 6)
+    if not half1:
+        # Infer omitted starting meridian (e.g., "2:30-8am" -> 2:30am-8am, "6-10 p.m." -> 6pm-10pm).
+        start_same = _to_minutes(h1, m1, half2)
+        end = _to_minutes(h2, m2, half2)
+        if start_same < end:
+            half1 = half2
+        else:
+            half1 = "a" if half2.lower() == "p" else "p"
+    return [_to_minutes(h1, m1, half1), _to_minutes(h2, m2, half2)]
+
+
+def _fix_known_time_typos(text: str) -> str:
+    # Somerville Schedule D (Hill St) prints "2:3am- 8:00am" for "2:30am-8:00am".
+    return re.sub(r"\b2:3(?=\s*[ap]\.?m)", "2:30", text, flags=re.I)
+
+
+def daily_hours(rule: str) -> dict:
+    cleaned = _fix_known_time_typos(rule or "")
     result = {}
-    for match in SPAN.finditer(rule):
-        if PERMIT_ONLY.search(rule[:match.start()]):
+    for match in SPAN_FLEX.finditer(cleaned):
+        prefix = cleaned[: match.start()]
+        if PERMIT_ONLY.search(prefix) and not re.search(r"\bexcept\s+(?:by\s+)?permit\s*$", prefix, re.I):
             result["permit_window"] = time_window(match)
         elif "visitor_window" not in result:
             result["visitor_window"] = time_window(match)
-    if re.search(r"\bmon(?:day)?\s*[-–]\s*fri(?:day)?\b", rule, re.I) and "visitor_window" in result:
+    if re.search(r"\bmon(?:day)?\s*[-–]\s*fri(?:day)?\b", cleaned, re.I) and "visitor_window" in result:
         result["visitor_days"] = [1, 2, 3, 4, 5]
         return result
     # Preserve other day-qualified schedules in the original text.
-    if re.search(r"\b(?:mon|tue|wed|thu|fri|sat|sun)", rule, re.I):
+    if re.search(r"\b(?:mon|tue|wed|thu|fri|sat|sun)", cleaned, re.I):
         return {}
     return result
 
 
-def meter_schedule(hours):
+def parse_max_minutes(text: str | None) -> int | None:
+    """Extract a published maximum stay duration in minutes, if present."""
+    if not text:
+        return None
+    cleaned = text.casefold()
+    if re.search(r"\b(?:½|1/2)\s*[- ]?\s*(?:hour|hr)\b", cleaned):
+        return 30
+    match = re.search(
+        r"\b(\d+)\s*[- ]?\s*(hours?|hrs?|h|minutes?|mins?)\b"
+        r"(?:\s*(?:max(?:imum)?|limit|parking|meter|except))?",
+        cleaned,
+    )
+    if not match:
+        return None
+    # Skip durations like "0-3 hours free" (not a hard stay cap) or "for 90 days".
+    prefix = cleaned[: match.start()]
+    if re.search(r"\b0\s*[-–]\s*$", prefix):
+        return None
+    value = int(match.group(1))
+    unit = match.group(2)
+    minutes = value * 60 if unit.startswith("h") else value
+    return minutes if 5 <= minutes <= 720 else None
+
+
+def meter_schedule(hours: str | None) -> list[dict] | None:
     """Only return a payment schedule when every published clause is understood."""
+    if not (hours or "").strip():
+        return None
     schedule = []
     for clause in (hours or "").replace("–", "-").split(";"):
         clause = clause.strip()
+        if not clause:
+            continue
         span = SPAN.match(clause)
         if not span:
             return None
-        days = re.sub(r"[ ()-]", "", clause[span.end():]).lower()
-        masks = {"": [1, 2, 3, 4, 5, 6], "monfri": [1, 2, 3, 4, 5],
-                 "monsat": [1, 2, 3, 4, 5, 6], "sat": [6]}
+        days = re.sub(r"[ ()-]", "", clause[span.end() :]).lower()
+        masks = {
+            "": [1, 2, 3, 4, 5, 6],
+            "monfri": [1, 2, 3, 4, 5],
+            "monsat": [1, 2, 3, 4, 5, 6],
+            "sat": [6],
+        }
         if days not in masks:
             return None
         schedule.append({"days": masks[days], "window": time_window(span)})
-    return schedule
+    return schedule or None
 
 
-def closure_hours(restrictions):
-    # The city's lot inventory publishes closures as weekday/time and optional seasons.
-    if not restrictions or not restrictions.startswith("No Parking-"):
+def facility_meter_schedule(municipality: str, regulations: str) -> tuple[list[dict] | None, bool, bool]:
+    """Return (meter_schedule, free_sunday, free_holidays) for municipal paid lots."""
+    text = regulations or ""
+    low = text.casefold()
+    if "open 24/7" in low or "0-3 hours free" in low or "customer" in low:
+        return None, False, False
+
+    if municipality == "Cambridge" and "monday-saturday" in low:
+        spans = [time_window(m) for m in SPAN_FLEX.finditer(text)]
+        if spans:
+            start = min(w[0] for w in spans)
+            end = max(w[1] for w in spans)
+            return [{"days": [1, 2, 3, 4, 5, 6], "window": [start, end]}], True, True
+
+    if municipality == "Somerville" and low.startswith("metered parking"):
+        spans = [time_window(m) for m in SPAN_FLEX.finditer(text)]
+        if spans:
+            return [{"days": [1, 2, 3, 4, 5, 6], "window": spans[0]}], True, True
+
+    if municipality == "Medford" and "monday-saturday" in low:
+        spans = [time_window(m) for m in SPAN_FLEX.finditer(text)]
+        if spans:
+            return [{"days": [1, 2, 3, 4, 5, 6], "window": spans[0]}], True, True
+
+    return None, False, False
+
+
+def closure_hours(restrictions: str | None) -> dict:
+    """Parse all weekday/seasonal closure clauses from municipal lot restrictions."""
+    if not restrictions:
         return {}
-    clause = restrictions.split(";")[0]
     weekdays = ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
-    day = next((i for i, name in enumerate(weekdays) if name + "s" in clause), None)
-    span = SPAN.search(clause)
-    if day is None or not span:
+    closures = []
+    for raw_clause in restrictions.split(";"):
+        clause = raw_clause.strip()
+        if "No Parking-" not in clause:
+            continue
+        day = next((i for i, name in enumerate(weekdays) if name + "s" in clause), None)
+        span = SPAN.search(clause)
+        if day is None or not span:
+            continue
+        months = [i for i, name in enumerate(calendar.month_name) if name and name in clause]
+        if months and len(months) != 2:
+            continue
+        closures.append(
+            {
+                "day": day,
+                "months": months,
+                "weeks": [1, 3] if "1st & 3rd" in clause else [],
+                "window": time_window(span),
+            }
+        )
+    if not closures:
         return {}
-    months = [i for i, name in enumerate(calendar.month_name) if name and name in clause]
-    if months and len(months) != 2:
-        return {}
-    return {"closure": {"day": day, "months": months, "weeks": [1, 3] if "1st & 3rd" in clause else [],
-                        "window": time_window(span)}}
+    return {"closure": closures[0], "closures": closures}
 
 
 SUNDAY_EXCEPTION = re.compile(
     r"\b(?:except(?:ing)?|exclud(?:ing|es))\s+sundays?\b|"
-    r"\bsundays?(?:\s*(?:&|and)\s*holidays?)?\s+excluded\b", re.I
+    r"\bsundays?(?:\s*(?:&|and)\s*holidays?)?\s+excluded\b|"
+    r"\b(?:monday|mon)\s*[-–]\s*(?:friday|fri|saturday|sat)\b",
+    re.I,
 )
 
 
-def medford_sunday_rule(rows):
+def medford_permit_schedule(rows: list[dict] | None) -> dict | None:
+    """Parse unambiguous street-level Medford permit enforcement windows.
+
+    Returns {days, window, holidays_excluded} when all rows for a street specify
+    the same clean street-level schedule (never for 24/7 or partial rows).
+    """
+    if not rows or not all(r.get("scope") == "street_level_time_window" for r in rows):
+        return None
+    text = (rows[0].get("restriction_text") or "").strip()
+    if not text or "24/7" in text:
+        return None
+    if len({(r.get("restriction_text") or "").strip() for r in rows}) > 1:
+        return None
+
+    low = text.casefold()
+    holidays_excluded = "holiday" in low
+    span = SPAN_FLEX.search(text)
+    window = time_window(span) if span else None
+
+    if re.search(r"\bmon(?:day)?\s*[-–]\s*fri(?:day)?\b", low):
+        days = [1, 2, 3, 4, 5]
+    elif re.search(r"\bmon(?:day)?\s*[-–]\s*sat(?:urday)?\b", low) or SUNDAY_EXCEPTION.search(text):
+        days = [1, 2, 3, 4, 5, 6]
+    elif window is not None:
+        days = [0, 1, 2, 3, 4, 5, 6]
+    else:
+        return None
+
+    return {
+        "days": days,
+        "window": window,
+        "holidays_excluded": holidays_excluded,
+    }
+
+
+def medford_sunday_rule(rows: list[dict] | None):
     """Only a street-wide, explicit exception can be applied to every block."""
-    if rows and all(r.get("scope") == "street_level_time_window" and
-                    SUNDAY_EXCEPTION.search(r.get("restriction_text", "")) for r in rows):
+    schedule = medford_permit_schedule(rows)
+    if schedule and 0 not in schedule["days"]:
         return rows[0]
     return None
 
 
 def medford_sunday_options(streets, rules, normalize, source):
-    # Publish one reference per named street. It identifies a permit exception only.
+    """Yield Medford street-wide off-hours/Sunday permit-exception options."""
     for street, rows in rules.items():
         for row in rows:
-            match = re.fullmatch(r"24/7\. Sundays excluded in front of ([0-9, and]+) (.+) only\.",
-                                 row.get("restriction_text", ""), re.I)
+            match = re.fullmatch(
+                r"24/7\. Sundays excluded in front of ([0-9, and]+) (.+) only\.",
+                row.get("restriction_text", ""),
+                re.I,
+            )
             if not match or normalize(match[2]) != street:
                 continue
             for number in re.findall(r"\d+", match[1]):
                 address = f"{number} {row['street_name']}"
                 point = exact_address(address, "Medford")
                 if point:
-                    yield dict(kind="sunday", name=row["street_name"], city="Medford", point=point,
-                               anchor=address, anchor_type="address", where=f"In front of {address}",
-                               rule=row["restriction_text"], source=f"{source}#page={row['page']}",
-                               citation=f"Medford permit list · p. {row['page']}")
+                    yield dict(
+                        kind="sunday",
+                        name=row["street_name"],
+                        city="Medford",
+                        point=point,
+                        anchor=address,
+                        anchor_type="address",
+                        where=f"In front of {address}",
+                        rule=row["restriction_text"],
+                        permit_schedule={"days": [1, 2, 3, 4, 5, 6], "window": None, "holidays_excluded": False},
+                        source=f"{source}#page={row['page']}",
+                        citation=f"Medford permit list · p. {row['page']}",
+                    )
     seen = set()
     for feature in streets:
         props = feature["properties"]
@@ -107,17 +253,33 @@ def medford_sunday_options(streets, rules, normalize, source):
         key = normalize(name)
         if key in seen or props.get("OWNERSHIP") != "Public":
             continue
-        row = medford_sunday_rule(rules.get(key))
-        if not row:
+        rows = rules.get(key)
+        schedule = medford_permit_schedule(rows)
+        if not schedule:
             continue
-        line = feature["geometry"]["coordinates"]
+        # Only emit a visitor option if there is a real non-enforced period (e.g., Sunday or off-hours).
+        if schedule["days"] == [0, 1, 2, 3, 4, 5, 6] and schedule["window"] is None:
+            continue
+        row = rows[0]
+        geom = feature["geometry"]
+        line = geom["coordinates"][0] if geom["type"] == "MultiLineString" else geom["coordinates"]
         a, b = line[(len(line) - 1) // 2], line[len(line) // 2]
         point = [round((a[i] + b[i]) / 2, 6) for i in (1, 0)]
         seen.add(key)
-        yield dict(kind="sunday", name=name.title(), city="Medford", point=point,
-                   anchor=name.title(), anchor_type="street", where="Street reference · check the signed curb",
-                   rule=row["restriction_text"], source=f"{source}#page={row['page']}",
-                   citation=f"Medford permit list · p. {row['page']}")
+        yield dict(
+            kind="sunday",
+            name=name.title(),
+            city="Medford",
+            point=point,
+            anchor=name.title(),
+            anchor_type="street",
+            where="Street reference · check the signed curb",
+            rule=row["restriction_text"],
+            permit_schedule=schedule,
+            free_holidays=schedule["holidays_excluded"],
+            source=f"{source}#page={row['page']}",
+            citation=f"Medford permit list · p. {row['page']}",
+        )
 
 
 def public_time_limit(restriction: str) -> bool:
@@ -191,21 +353,25 @@ def somerville_options(streets, rules, normalize, source):
                     # Strip only positional prefixes so a longer cross street cannot
                     # be mistaken for a shorter one with the same suffix.
                     candidate = re.sub(
-                        r"^(?:AT |(?:APPROX(?:IMATELY)? )?\d+ (?:FT|FEET) (?:NORTH|SOUTH|EAST|WEST) OF )",
+                        r"^(?:AT |OPPOSITE |(?:APPROX(?:IMATELY)? )?\d+ (?:FT|FEET) (?:NORTH|SOUTH|EAST|WEST) OF )",
                         "",
                         " ".join(words),
                     )
-                    candidate = re.sub(r" AV$", " AVE", candidate)
                     if len(crossings.get(candidate, ())) == 1:
                         anchor = candidate
                         break
                 limits = " → ".join(t for t in (row["from"], row["to"]) if t)
                 anchor_type = "intersection"
                 traces = []
-                if anchor and row["side"]:
+                if anchor:
                     x, y = next(iter(crossings[anchor]))
-                    where = f"{row['side']} side · {limits}"
-                    traces = match_section(row, anchor, outgoing[street, (x, y)], crossings, normalize)
+                    if row["side"]:
+                        where = f"{row['side']} side · {limits}"
+                        traces = match_section(
+                            row, anchor, outgoing[street, (x, y)], crossings, normalize
+                        )
+                    else:
+                        where = f"Check signs for side · {limits}" if limits else f"Near {anchor.title()}"
                 elif (
                     number := re.fullmatch(r"#?(\d+[A-Za-z]?)", row["from"].strip())
                 ) and not row["to"]:
@@ -224,74 +390,122 @@ def somerville_options(streets, rules, normalize, source):
                     )
                 else:
                     continue
+                hours = daily_hours(restriction)
+                display_rule = restriction or "Metered parking (citywide hours: Mon–Sat 8am–8pm)"
+                extra: dict = {**hours}
+                max_min = parse_max_minutes(restriction)
+                if max_min is not None:
+                    extra["max_minutes"] = max_min
+                if kind == "meter":
+                    # Somerville Parking Department: meters active Mon–Sat 8am–8pm, free Sundays & holidays.
+                    meter_win = hours.get("visitor_window") or [480, 1200]
+                    meter_days = hours.get("visitor_days") or [1, 2, 3, 4, 5, 6]
+                    extra["meter_schedule"] = [{"days": meter_days, "window": meter_win}]
+                    extra["free_sunday"] = True
+                    extra["free_holidays"] = True
+                if traces:
+                    extra["section_traces"] = traces
                 yield dict(
                     kind=kind,
                     name=street.title(),
                     city="Somerville",
                     point=[y, x],
                     where=where,
-                    rule=restriction,
+                    rule=display_rule,
                     anchor=anchor.title(),
                     anchor_type=anchor_type,
                     sunday_permit_exception=ownership[street] == {"Public"},
-                    **daily_hours(restriction),
-                    **({"section_traces": traces} if traces else {}),
+                    **extra,
                     source=f"{source}#page={row['page']}",
                     citation=f"Schedule {schedule.upper()} · p. {row['page']}",
                 )
 
 
+def _polygon_centroid(geom: dict) -> tuple[float, float]:
+    ring = (
+        geom["coordinates"][0]
+        if geom["type"] == "MultiPolygon"
+        else geom["coordinates"]
+    )[0]
+    pts = ring[:-1] if ring[0] == ring[-1] else ring
+    lon, lat = (sum(pt[i] for pt in pts) / len(pts) for i in (0, 1))
+    return lat, lon
+
+
 def cambridge_options(features, source):
-    # Choose one actual in-service space per block and tariff for the overview.
-    # The full polygons for all individual spaces remain available at street zoom.
-    seen = set()
-    for f in features:
-        p = f["properties"]
-        if str(p.get("STATUS", "")).casefold() != "in service":
+    """Aggregate in-service Cambridge meter spaces by block and tariff with space counts."""
+    groups: dict[tuple, list[tuple[dict, float, float]]] = defaultdict(list)
+    for feature in features:
+        props = feature["properties"]
+        if str(props.get("STATUS", "")).casefold() != "in service":
             continue
         key = (
-            p.get("MATCHED_SEGMENT_ID") or p["SPACE_ID"],
-            p.get("RATE"),
-            p.get("MAX_TIME"),
-            p.get("OPERATION_HOURS"),
+            props.get("MATCHED_SEGMENT_ID") or props["SPACE_ID"],
+            props.get("RATE"),
+            props.get("MAX_TIME"),
+            props.get("OPERATION_HOURS"),
         )
-        if key in seen:
-            continue
-        seen.add(key)
-        geom = f["geometry"]
-        ring = (
-            geom["coordinates"][0]
-            if geom["type"] == "MultiPolygon"
-            else geom["coordinates"]
-        )[0]
-        pts = ring[:-1] if ring[0] == ring[-1] else ring
-        lon, lat = (sum(pt[i] for pt in pts) / len(pts) for i in (0, 1))
+        lat, lon = _polygon_centroid(feature["geometry"])
+        groups[key].append((props, lat, lon))
+
+    for items in groups.values():
+        props = items[0][0]
+        count = len(items)
+        avg_lat = round(sum(item[1] for item in items) / count, 6)
+        avg_lon = round(sum(item[2] for item in items) / count, 6)
+        where = (
+            f"{count} meter spaces on this block · e.g. Space {props['SPACE_ID']}"
+            if count > 1
+            else f"Space {props['SPACE_ID']}"
+        )
+        max_min = parse_max_minutes(props.get("MAX_TIME"))
         yield dict(
             kind="meter",
-            name=p.get("MATCHED_STREET") or "Meter space",
+            name=props.get("MATCHED_STREET") or "Meter space",
             city="Cambridge",
-            point=[round(lat, 6), round(lon, 6)],
-            where=f"Space {p['SPACE_ID']}",
+            point=[avg_lat, avg_lon],
+            where=where,
+            space_count=count,
             rule=" · ".join(
-                str(v) for v in (p.get("MAX_TIME"), p.get("OPERATION_HOURS")) if v
+                str(v) for v in (props.get("MAX_TIME"), props.get("OPERATION_HOURS")) if v
             ),
-            rate=p.get("RATE"),
-            meter_schedule=meter_schedule(p.get("OPERATION_HOURS")),
+            rate=props.get("RATE"),
+            meter_schedule=meter_schedule(props.get("OPERATION_HOURS")),
+            free_sunday=True,
+            free_holidays=True,
+            **({"max_minutes": max_min} if max_min is not None else {}),
             source=source,
             citation="Cambridge meter inventory",
         )
 
 
 def facility_options(features):
-    for f in features:
-        p = f["properties"]
+    for feature in features:
+        p = feature["properties"]
         regs = p.get("PARKING_REGULATIONS") or ""
         special = p.get("SPECIAL_RESTRICTIONS")
-        if special in ("No", "None", "N/A"):
+        if special in ("No", "None", "N/A", ""):
             special = None
-        # These facilities have a published visitor tariff, including a daily reset.
+        # Assembly Row garages publish 0-3 hours free with a daily 5 a.m. reset.
         free = regs.startswith("0-3 hours free;")
-        x, y = f["geometry"]["coordinates"][:2]
+        x, y = feature["geometry"]["coordinates"][:2]
+        m_sched, free_sun, free_hol = facility_meter_schedule(p["MUNICIPALITY"], regs)
+        max_min = parse_max_minutes(regs)
+        extra: dict = {}
+        if p["MUNICIPALITY"] == "Somerville":
+            extra.update(daily_hours(regs))
+        if m_sched:
+            extra["meter_schedule"] = m_sched
+        if free_sun:
+            extra["free_sunday"] = True
+        if free_hol:
+            extra["free_holidays"] = True
+        if max_min is not None:
+            extra["max_minutes"] = max_min
+        if free:
+            extra["free_minutes"] = 180
+        extra.update(closure_hours(special))
+
         yield dict(
             kind="free" if free else "lot",
             name=p["NAME"],
@@ -300,10 +514,16 @@ def facility_options(features):
             where=p.get("ADDRESS") or p["FACILITY_TYPE"],
             rule=regs or p["PUBLIC_ACCESS"],
             facility=p["FACILITY_ID"],
+            facility_type=p.get("FACILITY_TYPE"),
+            ownership_type=p.get("OWNERSHIP_TYPE"),
+            operator=p.get("OPERATOR"),
+            total_spaces=p.get("TOTAL_SPACES"),
+            accessible_parking=p.get("ACCESSIBLE_PARKING"),
+            ev_charging=p.get("EV_CHARGING"),
+            snow_emergency=p.get("SNOW_EMERGENCY_PARKING"),
             restrictions=special,
-            **(daily_hours(regs) if p["MUNICIPALITY"] == "Somerville" else {}),
-            **closure_hours(special),
             access=p["PUBLIC_ACCESS"],
             source=p.get("DETAILS_URL") or p.get("SOURCE_URL"),
-            citation="Facility details",
+            citation=p.get("SOURCE_TITLE") or "Official details",
+            **extra,
         )

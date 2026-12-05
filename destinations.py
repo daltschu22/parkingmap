@@ -1,5 +1,7 @@
 """Search public address points and named destinations in the covered municipalities."""
 
+from __future__ import annotations
+
 import gzip
 import json
 import re
@@ -7,50 +9,62 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
+from street_names import normalize_street_name
+
 SNAPSHOT = Path(__file__).parent / "data/processed/destinations.json.gz"
 CITIES = ("Cambridge", "Medford", "Somerville")
 
+# Well-known civic hubs and campuses anchored strictly to MassGIS civic addresses
+# already present in destinations.json.gz (no invented coordinates).
+LOCAL_HUBS = (
+    ("Inman Square", "1310 Cambridge Street", "Cambridge", "Neighborhood square"),
+    ("Medford Square", "10 High Street", "Medford", "Neighborhood square"),
+    ("Medford City Hall", "85 George P. Hassett Drive", "Medford", "Civic landmark"),
+    ("Teele Square", "1154 Broadway", "Somerville", "Neighborhood square"),
+    ("West Medford Square", "458 High Street", "Medford", "Neighborhood square"),
+    ("Haines Square", "410 Salem Street", "Medford", "Neighborhood square"),
+    ("Assembly Row", "355 Artisan Way", "Somerville", "Neighborhood square"),
+    ("Bow Market", "1 Bow Market Way", "Somerville", "Venue"),
+    ("MIT", "77 Massachusetts Avenue", "Cambridge", "Campus"),
+    ("Harvard University", "1350 Massachusetts Avenue", "Cambridge", "Campus"),
+    ("Tufts University", "419 Boston Avenue", "Medford", "Campus"),
+)
 
-def normalize_street_name(value: str | None) -> str:
-    """Normalize street names for loose matching across GIS and PDF text."""
-    if not value:
-        return ""
+KIND_PRIORITY = {
+    "Neighborhood square": 0,
+    "MBTA station": 1,
+    "Campus": 2,
+    "Parking facility": 3,
+    "Venue": 4,
+    "Civic landmark": 5,
+    "Street address": 6,
+    "Food & dining": 7,
+    "Theater": 7,
+    "Retail / market": 8,
+    "Building": 9,
+    "Local business": 10,
+}
 
-    text = re.sub(r"[^A-Za-z0-9 ]+", " ", value.upper())
-    text = re.sub(r"\s+", " ", text).strip()
-    if not text:
-        return ""
 
-    token_map = {
-        "STREET": "ST",
-        "ST": "ST",
-        "AVENUE": "AVE",
-        "AVE": "AVE",
-        "ROAD": "RD",
-        "RD": "RD",
-        "DRIVE": "DR",
-        "DR": "DR",
-        "PLACE": "PL",
-        "PL": "PL",
-        "COURT": "CT",
-        "CT": "CT",
-        "TERRACE": "TER",
-        "TER": "TER",
-        "PARKWAY": "PKWY",
-        "PKWY": "PKWY",
-        "SQUARE": "SQ",
-        "SQ": "SQ",
-        "HIGHWAY": "HWY",
-        "HWY": "HWY",
-        "LANE": "LN",
-        "LN": "LN",
-        "BOULEVARD": "BLVD",
-        "BLVD": "BLVD",
-        "CIRCLE": "CIR",
-        "CIR": "CIR",
-    }
-    tokens = [token_map.get(token, token) for token in text.split()]
-    return " ".join(tokens)
+def _valid_building_name(name: str) -> bool:
+    """Drop bare numeric unit/building IDs (e.g. '1', '2') from MassGIS buildings."""
+    cleaned = name.strip()
+    if len(cleaned) < 2:
+        return False
+    if re.fullmatch(r"[\d\W]+", cleaned):
+        return False
+    return True
+
+
+def _classify_somerville_license(name: str) -> str:
+    lower = name.casefold()
+    if re.search(r"\b(?:theatre|theater|cinema)\b", lower):
+        return "Theater"
+    if re.search(r"\b(?:target|whole foods|market basket|cvs|walgreens|pharmacy|supermarket)\b", lower):
+        return "Retail / market"
+    if re.search(r"\b(?:foundation|university|visiting nurses|church|school|association|club)\b", lower):
+        return "Local business"
+    return "Food & dining"
 
 
 @lru_cache(maxsize=1)
@@ -62,10 +76,14 @@ def destination_index():
     for city, records in data["cities"].items():
         for name, zipcode, lat, lon in records["addresses"]:
             key = normalize_street_name(name)
+            if not key:
+                continue
             numbers[key.split()[0]].append((key, city, zipcode, name, (lat, lon)))
         # Alternate building points at the same civic address are a single search result.
         seen = set()
         for name, address, lat, lon in records["places"]:
+            if not _valid_building_name(name):
+                continue
             if (name, address) not in seen:
                 places.append(
                     (
@@ -78,33 +96,63 @@ def destination_index():
                     )
                 )
                 seen.add((name, address))
-    for venue, address, town, _source in data.get("venues", []):
+
+    def _lookup_address(address: str, town: str):
         key = normalize_street_name(address)
-        matches = {p for n, city, _, _, p in numbers[key.split()[0]] if n == key and city == town}
-        if len(matches) == 1:
-            places.append((normalize_street_name(venue), venue, address, town, matches.pop(), "Venue"))
-    verified = {(key, city, point): address for key, _, address, city, point, kind in places if kind == "Venue"}
+        if not key:
+            return None
+        matches = {
+            p
+            for n, city, _, _, p in numbers[key.split()[0]]
+            if n == key and city == town
+        }
+        return matches.pop() if len(matches) == 1 else None
+
+    for hub_name, address, town, kind in LOCAL_HUBS:
+        point = _lookup_address(address, town)
+        if point:
+            places.append((normalize_street_name(hub_name), hub_name, address, town, point, kind))
+
+    for venue, address, town, _source in data.get("venues", []):
+        point = _lookup_address(address, town)
+        if point:
+            places.append((normalize_street_name(venue), venue, address, town, point, "Venue"))
+
+    verified = {
+        (key, city, point): address
+        for key, _, address, city, point, kind in places
+        if kind == "Venue"
+    }
     for name, address, lat, lon in data.get("somerville_restaurants", {}).get("entries", []):
         key = normalize_street_name(name)
         point = (lat, lon)
         address = verified.get((key, "Somerville", point), address)
-        places.append((key, name, address, "Somerville", point, "Restaurant"))
-    square_stations = {
-        "place-davis": "Davis Square",
-        "place-portr": "Porter Square",
-        "place-cntsq": "Central Square",
-        "place-harsq": "Harvard Square",
-        "place-knncl": "Kendall Square",
+        places.append((key, name, address, "Somerville", point, _classify_somerville_license(name)))
+
+    station_aliases = {
+        "place-davis": ("Davis Square",),
+        "place-portr": ("Porter Square",),
+        "place-cntsq": ("Central Square",),
+        "place-harsq": ("Harvard Square",),
+        "place-knncl": ("Kendall Square",),
+        "place-astao": ("Assembly Square",),
+        "place-balsq": ("Ball Square",),
+        "place-mgngl": ("Magoun Square",),
+        "place-gilmn": ("Gilman Square",),
+        "place-unsqu": ("Union Square",),
     }
     for stop_id, name, city, lat, lon in data["stations"]:
         station = (f"{name} Station", "", city, (lat, lon), "MBTA station")
-        for alias in {name, station[0], square_stations.get(stop_id, name)}:
+        aliases = {name, station[0], *station_aliases.get(stop_id, ())}
+        for alias in aliases:
             places.append((normalize_street_name(alias), *station))
     return numbers, places
 
 
-def exact_address(label, city):
+def exact_address(label: str, city: str):
     key = normalize_street_name(label)
+    if not key:
+        return None
     matches = {
         point
         for name, town, _, _, point in destination_index()[0].get(key.split()[0], ())
@@ -113,7 +161,14 @@ def exact_address(label, city):
     return next(iter(matches)) if len(matches) == 1 else None
 
 
-def search_destinations(query, facilities):
+def _tokens_prefix_match(term_tokens: list[str], candidate_tokens: list[str]) -> bool:
+    return all(
+        any(cand.startswith(tok) for cand in candidate_tokens)
+        for tok in term_tokens
+    )
+
+
+def search_destinations(query: str, facilities: list[dict]) -> list[dict]:
     if re.match(r"^\s*\d", query):
         query = re.sub(
             r"(?:,?\s+(?:apt\.?|unit|suite|ste\.?)\s*#?\s*|\s+#)\w+(?:-\w+)?\b",
@@ -134,19 +189,33 @@ def search_destinations(query, facilities):
         key = key[: -len(city)].strip()
     if len(key) < 2:
         return []
+
     numbers, places = destination_index()
     results = []
-    if key[0].isdigit():
-        if " " not in key:
-            return []
-        for candidate, town, postal, name, point in numbers.get(key.split()[0], ()):
+    key_tokens = key.split()
+
+    # 1. Street address lookup when query begins with a house number + street prefix.
+    if key[0].isdigit() and " " in key:
+        street_tokens = key_tokens[1:]
+        for candidate, town, postal, name, point in numbers.get(key_tokens[0], ()):
             if (city and town != city) or (zipcode and postal != zipcode):
                 continue
-            if candidate == key or candidate.startswith(key + " "):
-                results.append(
-                    (int(candidate != key), name, "", town, point, "Street address")
-                )
-    elif not zipcode:
+            cand_street = candidate.split()[1:]
+            if candidate == key:
+                rank = 0
+            elif candidate.startswith(key + " "):
+                rank = 1
+            elif len(street_tokens) <= len(cand_street) and all(
+                cand_street[i].startswith(street_tokens[i])
+                for i in range(len(street_tokens))
+            ):
+                rank = 2
+            else:
+                continue
+            results.append((rank, KIND_PRIORITY["Street address"], name, "", town, point, "Street address"))
+
+    # 2. Named places & facilities (always searched, including digit-leading names like '3 Little Figs').
+    if not zipcode:
         facility_names = [
             (
                 normalize_street_name(p["properties"]["NAME"]),
@@ -162,22 +231,36 @@ def search_destinations(query, facilities):
             if city and town != city:
                 continue
             term = key
-            if kind == "Restaurant":
+            if kind == "Food & dining":
                 term = re.sub(r"\s+RESTAURANT$", "", key)
+            term_tokens = term.split()
+            cand_tokens = candidate.split()
+            if not cand_tokens:
+                continue
             if candidate in {term, full_key}:
                 rank = 0
-            elif all(word in candidate.split() for word in term.split()):
+            elif all(word in cand_tokens for word in term_tokens):
                 rank = 1
+            elif len(term) >= 3 and _tokens_prefix_match(term_tokens, cand_tokens):
+                rank = 2
             else:
                 continue
-            results.append((rank, name, address, town, point, kind))
+            results.append((rank, KIND_PRIORITY.get(kind, 9), name, address, town, point, kind))
+
     unique = {}
-    best_rank = min((row[0] for row in results), default=None)
-    for rank, name, address, town, point, kind in sorted(results):
-        if rank != best_rank:
-            break
-        unique.setdefault(
-            (name, address, town, point),
-            dict(name=name, city=town, address=address, point=point, kind=kind),
+    for rank, _kind_order, name, address, town, point, kind in sorted(results):
+        # Keep exact + word matches ahead of pure prefix matches, but never hide
+        # close secondary matches when only 1-2 exact hits exist.
+        dedupe_key = (name.casefold(), address.casefold(), town, point)
+        if dedupe_key in unique:
+            continue
+        unique[dedupe_key] = dict(
+            name=name,
+            city=town,
+            address=address,
+            point=list(point),
+            kind=kind,
         )
-    return list(unique.values())[:10]
+        if len(unique) >= 10:
+            break
+    return list(unique.values())

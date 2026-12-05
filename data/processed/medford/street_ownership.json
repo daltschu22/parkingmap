@@ -1,0 +1,8104 @@
+{
+  "generated_at_utc": "2026-12-05T17:07:18.030919+00:00",
+  "municipality": "medford",
+  "source_id": "medford_public_private_ways_pdf",
+  "source_file": "data/raw/medford/public-roads-private-ways.pdf",
+  "source_url": "https://resources.finalsite.net/images/v1747056086/medfordmaorg/zspmon7ddw7b09uiwezx/StreetList-2025_1.pdf",
+  "source_last_modified": "Mon, 12 May 2025 13:21:28 GMT",
+  "source_downloaded_at_utc": "2026-07-21T21:04:30.626092+00:00",
+  "source_sha256": "8b5df8d4ea3a60f918c9967f7536de713eb2daadf18885b7f95a729b61e8897d",
+  "counts": {
+    "Public": 412,
+    "Private": 247,
+    "MixedOrPartial": 44
+  },
+  "streets": {
+    "ABBOTT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Abbott Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ADAM CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Adam Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ADAMS PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Adams Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ADAMS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Adams Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ALAN DALE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Alan Dale Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ALBION ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Albion Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ALDEN LN": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Alden Lane",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ALEXANDER AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Alexander Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ALFRED ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Alfred Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ALFRED TER": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Alfred Terrace",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ALLEN CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Allen Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ALLSTON CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Allston Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ALLSTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Allston Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ALLSTON TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Allston Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ALMONT CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Almont Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ALMONT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Almont Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ALTO DR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Alto Drive",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "AMARANTH AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Amaranth Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "AMES ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Ames Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "AMHERST ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Amherst Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ANDOVER SRTEET": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Andover Srteet",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ANDREWS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Andrews Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "APACHE TRAIL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Apache Trail",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "AQUAVIA RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Aquavia Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ARDEN RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Arden Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ARLINGTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Arlington Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ASH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Ash Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ASHCROFT RD": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Ashcroft Road",
+          "raw_status": "Public Road from Lawrence Rd to Sherwood Rd",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 2,
+          "street_name": "Ashcroft Road",
+          "raw_status": "Private Way from Cedar Rd to Lawrence Rd",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "ASHLAND PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Ashland Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ASHLAND ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Ashland Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "AUBURN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Auburn Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "AUSTIN RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Austin Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BADGER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Badger Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BAILEY ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bailey Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BARBARA LN": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Barbara Lane",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BARNARD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Barnard Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BARRETT ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Barrett Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BAXTER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Baxter Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BAXTER TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Baxter Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BEECH ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Beech Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BELLE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Belle Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BELLEVUE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bellevue Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BELLEVUE TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bellevue Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BENHAM ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Benham Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BENJAMIN CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Benjamin Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BENMOR ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Benmor Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BENNETT PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bennett Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BENNETT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bennett Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BENTON RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Benton Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BERWICK RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Berwick Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BILLINGS AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Billings Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BLAISDELL RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Blaisdell Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BLAKE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Blake Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BLAKELY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Blakely Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BONNER AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bonner Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BOSTON AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Boston Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BOW ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bow Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BOWDOIN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bowdoin Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BOWEN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bowen Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BOWEN ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bowen Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BOWER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bower Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BOWERS ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 3,
+          "street_name": "Bowers Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BOYLSTON TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Boylston Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BOYNTON RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Boynton Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BRACKETT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brackett Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BRADBURY AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Bradbury Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BRADBURY RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Bradbury Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BRADFORD AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Bradford Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BRADLEE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Bradlee Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BRADSHAW ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Bradshaw Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BRAEMORE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Braemore Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BRAINARD AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brainard Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BREWSTER RD": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brewster Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        },
+        {
+          "page": 4,
+          "street_name": "Brewster Road",
+          "raw_status": "Private Way from Upton Ter to Brookside Blvd",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "BRISTOL RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Bristol Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BROADWAY": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Broadway",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BROGAN RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brogan Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BROOKINGS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brookings Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BROOKS LN": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brooks Lane",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BROOKS PARK": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brooks Park",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BROOKS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brooks Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BROOKSIDE BLVD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brookside Boulevard",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BROOKSIDE PKWY": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Brookside Parkway",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BURBANK RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Burbank Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BURGET AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Burget Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BURNSIDE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Burnside Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BUSSELL RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Bussell Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "BUTLER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Butler Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "BUZZELL LN": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Buzzell Lane",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CABOT RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Cabot Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CANAL ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Canal Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CAPEN ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 4,
+          "street_name": "Capen Street",
+          "raw_status": "Public Road from Winthrop St westerly to Somerville Line",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 4,
+          "street_name": "Capen Street",
+          "raw_status": "Private Way from Winthrop St easterly to Packard Ave",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "CARBERRY ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Carberry Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CARNEY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Carney Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CAROLINA ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Carolina Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CEDAR CLIFF RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Cedar Cliff Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CEDAR CLIFF TER": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Cedar Cliff Terrace",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CEDAR RD": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Cedar Road",
+          "raw_status": "Public Road from Governors Ave to Summit Rd",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 5,
+          "street_name": "Cedar Road",
+          "raw_status": "Private Way from Forest St to Governors Ave",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "CEDAR RD EXT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Cedar Road Ext",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CEDAR RD NORTH": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Cedar Rd North",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        },
+        {
+          "page": 5,
+          "street_name": "Cedar Rd North",
+          "raw_status": "Private Way from Lund Road going south to dead end",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "CENTRAL AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Central Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CENTURY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Century Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CENTURY ST EXT": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Century Street Ext",
+          "raw_status": "Private Way from Playstead Rd to B&M Railroad",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "CHANDLER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Chandler Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CHARDON RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Chardon Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CHARLEMONT RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Charlemont Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CHARLES ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Charles Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CHARLTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Charlton Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CHARNWOOD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Charnwood Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CHERRY CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Cherry Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CHERRY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Cherry Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CHESTER AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Chester Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CHESTNUT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Chestnut Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CHIPMAN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Chipman Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CIRCUIT RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Circuit Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CIRCUIT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Circuit Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CITY HALL MALL": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "City Hall Mall",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CLARK ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Clark Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CLAYTON AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Clayton Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CLEMATIS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Clematis Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CLEVELAND ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Cleveland Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CLEWLEY RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Clewley Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CLIFTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 5,
+          "street_name": "Clifton Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CLIPPERSHIP DR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Clippership Drive",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "COBB ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cobb Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CODDING AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Codding Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "COLBERT RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Colbert Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "COLBY ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Colby Street",
+          "raw_status": "Public Road from Yale St to Bowdoin St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 6,
+          "street_name": "Colby Street",
+          "raw_status": "Private Way from Bowdoin St to Andover St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "COLLEGE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "College Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "COLLINGS CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Collings Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "COLUMBIA RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Columbia Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "COMMERCIAL ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Commercial Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CONGRESS AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Congress Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CONSTITUTION WAY": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Constitution Way",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "COOK CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cook Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "COOLIDGE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Coolidge Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "COOPER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cooper Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "COREY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Corey Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CORPORATION WAY": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Corporation Way",
+          "raw_status": "Public Road former name, now River's Edge Drive",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CORRINE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Corrine Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "COTTAGE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cottage Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "COTTING ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cotting Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CRADDOCK AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Craddock Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CRANE ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Crane Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CRESCENT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Crescent Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CREST RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Crest Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CROCKER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Crocker Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CROSS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cross Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CROWLEY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Crowley Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Court Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CUDWORTH ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cudworth Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CUMMINGS ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cummings Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "CURTIS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Curtis Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CUSHING ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cushing Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "CYPRESS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 6,
+          "street_name": "Cypress Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "DALY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Daly Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DAMON RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Damon Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DANIELS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Daniels Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "DARTMOUTH ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dartmouth Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        },
+        {
+          "page": 7,
+          "street_name": "Dartmouth Street",
+          "raw_status": "Private Way from Bowdoin St to Buzzell Lane",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "DEARBORN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dearborn Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "DELL AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dell Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DEPOT SQ": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Depot Square",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "DEXTER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dexter Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "DIANNE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dianne Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DOANE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Doane Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DOBLE AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Doble Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DOONAN ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Doonan Street",
+          "raw_status": "Public Road from Park Ave to Doane Rd",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 7,
+          "street_name": "Doonan Street",
+          "raw_status": "Private Way from Highland Ave to Park Ave",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "DOUGLAS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Douglas Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "DOVER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dover Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DRAPER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Draper Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DUDLEY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dudley Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "DUNBAR AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dunbar Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "DUTTON CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dutton Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "DWYER CIR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Dwyer Circle",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EARHART LANDING": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Earhart Landing",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EARL AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Earl Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EARLY AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Early Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EAST ALBION ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "East Albion Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EAST BORDER CIR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "East Border Circle",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EAST BORDER RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "East Border Road",
+          "raw_status": "Public Road MassDOT Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EASTMAN ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Eastman Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EDISON AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 7,
+          "street_name": "Edison Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EDWARD PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Edward Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EDWARD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Edward Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EIGHTH ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Eighth Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ELIOT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Eliot Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ELLIS AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Ellis Avenue",
+          "raw_status": "Public Road from Main St to Willis Ave",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "ELLSMERE TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Ellsmere Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ELLSWORTH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Ellsworth Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ELM ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Elm Street",
+          "raw_status": "Public Road DCR Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EMERALD ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Emerald Street",
+          "raw_status": "Public Road from Spring St to Hill Ave",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 8,
+          "street_name": "Emerald Street",
+          "raw_status": "Private Way from Linwood St to Malden Line",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "EMERSON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Emerson Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EMERY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Emery Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EMILE CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Emile Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ENGLEHUTT RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Englehutt Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ESSEX ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Essex Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EUGENE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Eugene Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EVANS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Evans Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EVERETT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Everett Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "EVERLYN AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Everlyn Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EXCHANGE AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Exchange Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "EXETER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Exeter Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FAIRFIELD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Fairfield Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FAIRMONT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Fairmont Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FAIRVIEW RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Fairview Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FARM RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Farm Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FARRAGUT AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Farragut Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FARVIEW AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Farview Ave",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FELLS AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Fells Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FELLS AVE TER": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Fells Ave Terrace",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FELLS PKWY": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Fells Pkwy",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FELLSVIEW AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 8,
+          "street_name": "Fellsview Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FELLSVIEW RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fellsview Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FELLSWAY EAST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fellsway East",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FELLSWAY MYSTIC RIVER": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fellsway Mystic River",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FELLSWAY RT 28": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fellsway RT 28",
+          "raw_status": "Public Road MassDOT Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FELLSWAY WEST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fellsway West",
+          "raw_status": "Public Road DCR Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FELLSWOOD CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fellswood Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FERN RD": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fern Road",
+          "raw_status": "Public Road Private Way From 176 Fern Rd to 113 Watervale Rd",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "FIFIELD CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fifield Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FIFTH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fifth Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FIRST ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "First Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FLEMING ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fleming Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FLORENCE AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Florence Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FLORENCE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Florence Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FOREST ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Forest Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FOSS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Foss Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FOSTER CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Foster Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FOUNTAIN CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fountain Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FOUNTAIN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fountain Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FOUNTAIN TER": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fountain Terrace",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FOURTH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fourth Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FRANKLIN AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Franklin Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FRANKLIN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Franklin Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FREDERICK AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Frederick Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FREEDOM WAY": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Freedom Way",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FRYE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Frye Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FULBRIGHT ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fulbright Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "FULTON SPRING RD": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fulton Spring Road",
+          "raw_status": "Public Road from Fulton Street to Fern Road",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 9,
+          "street_name": "Fulton Spring Road",
+          "raw_status": "Private Way from Fellsway West to Fulton Street",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "FULTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fulton Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "FULTON TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Fulton Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GARDEN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 9,
+          "street_name": "Garden Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GARDINER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gardiner Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GARFIELD AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Garfield Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GASTON ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gaston Street",
+          "raw_status": "Public Road from Taft St to Fulton St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 10,
+          "street_name": "Gaston Street",
+          "raw_status": "Private Way from Fulton St to Morgan Ave.",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "GEORGE P HASSETT DR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "George P. Hassett Drive",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GEORGE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "George Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GIBSON CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gibson Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GIBSON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gibson Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GILSON AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gilson Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GIRARD RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Girard Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GLEASON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gleason Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GLENWOOD AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Glenwood Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GOLDEN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Golden Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GOLDEN CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Golden Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GOLDSMITH AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Goldsmith Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GORDON RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gordon Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GORHAM RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gorham Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GOURLEY RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Gourley Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GOVERNORS AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Governors Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GRACE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Grace Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GRANDVIEW AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Grandview Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GRANITE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Granite Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GRANT AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Grant Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GRANVILLE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Granville Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GREEN RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Green Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GREENHALGE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Greenhalge Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GREENLEAF AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Greenleaf Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GREENWOOD ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Greenwood Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GROVE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Grove Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "GROVER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Grover Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GROVER RD EXT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Grover Road Ext",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "GUILD ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 10,
+          "street_name": "Guild Street",
+          "raw_status": "Public Road from Foss St to #43 Guild St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 10,
+          "street_name": "Guild Street",
+          "raw_status": "Private Way from end of accepted portion to Taft St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "HADLEY PL": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hadley Place",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HADLEY ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hadley Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HAINES ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Haines Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HALE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hale Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HALL AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hall Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HALL ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hall Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HAMILTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hamilton Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HAMLIN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hamlin Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HAMMOND PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hammond Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HANCOCK AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hancock Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HANCOCK CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hancock Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HANCOCK ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hancock Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HAROLD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Harold Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HARRIS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Harris Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HARRISON ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Harrison Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HARVARD AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Harvard Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HARVARD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Harvard Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HARVARD TER": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Harvard Terrace",
+          "raw_status": "Private Way from Harvard St to Yale St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "HASTINGS LN": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hastings Lane",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HATCH RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hatch Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HATCH ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hatch Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HAWTHORN ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hawthorn Street",
+          "raw_status": "Private Way Lincoln to Arlington",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 11,
+          "street_name": "Hawthorn Street",
+          "raw_status": "Public Road Jerome to Lincoln",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "HEADLAND WAY": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Headland Way",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HELD CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Held Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HENLEY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Henley Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HENRY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Henry Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HICKORY AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hickory Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HICKS AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Hicks Avenue",
+          "raw_status": "Public Road from Main St to Willis Ave",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 11,
+          "street_name": "Hicks Avenue",
+          "raw_status": "Private Way from Colbert Rd to Mystic Ave",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "HIGGINS AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 11,
+          "street_name": "Higgins Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HIGH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "High Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HIGHLAND AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Highland Avenue",
+          "raw_status": "Public Road DCR Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HIGHLAND TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Highland Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HILLCROFT PARK": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hillcroft Park",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HILLSBORO RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hillsboro Rd",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HILLSDALE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hillsdale Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HILLSIDE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hillside Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HINSDALE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hinsdale Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HOBBS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hobbs Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HOLMES RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Holmes Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HOLTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Holton Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HOMER CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Homer Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HOOKER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hooker Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HORNE AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Horne Avenue",
+          "raw_status": "Public Road from Ralph St to Palmer St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 12,
+          "street_name": "Horne Avenue",
+          "raw_status": "Private Way from St Denis Ave to Ralph St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "HOWARD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Howard Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HOWLAND CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Howland Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "HUME AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hume Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HUNEWILL AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hunewill Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HURLCROFT AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hurlcroft Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "HUTCHINS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Hutchins Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "INTERSTATE 93": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Interstate 93",
+          "raw_status": "Public Road MassDOT",
+          "kind": "Public"
+        }
+      ]
+    },
+    "INTERVALE AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Intervale Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "IRVING ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Irving Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "IVY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Ivy Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "JACKSON RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Jackson Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "JAMES ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "James Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "JEREMIAH CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Jeremiah Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "JEROME ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 12,
+          "street_name": "Jerome Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "JOAN RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Joan Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "JOHNSON AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Johnson Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "JOSEPH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Joseph Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "JOSEPHINE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Josephine Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "JOYCE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Joyce Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "JUDKINS RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Judkins Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "JUDKINS SQ": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Judkins Square",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "KEITH RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Keith Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "KENMERE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Kenmere Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "KENWAY ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Kenway Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "KIDDER HILL RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Kidder Hill Rd",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "KILEY AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Kiley Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "KILGORE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Kilgore Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "KILSYTH RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Kilsyth Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "KING AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "King Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "KNOLLWOOD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Knollwood Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LAIRD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Laird Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LAKEVIEW RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Lakeview Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LAMBERT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Lambert Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LANDRY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Landry Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LAPHAM ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Lapham Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LARKIN RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Larkin Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LAUREL ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Laurel Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LAURIAT PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Lauriat Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LAWLER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Lawler Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LAWRENCE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Lawrence Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LAWRENCE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Lawrence Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LEAHY SQ": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Leahy Square",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LEE ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 13,
+          "street_name": "Lee Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LEIGHTON ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Leighton Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LEON CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Leon Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LEONARD CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Leonard Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LEWIS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lewis Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LEYDEN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Leyden Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LEYDEN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Leyden Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LIBERTY AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Liberty Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LIGHT GUARD DRIV": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Light Guard Driv",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LILA AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lila Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LINCOLN RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lincoln Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LINCOLN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lincoln Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LINDEN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Linden Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LINWOOD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Linwood Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LOCKE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Locke Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LOCUST ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Locust Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LOGAN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Logan Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LONG ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Long Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LOOKOUT RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lookout Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LORRAINE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lorraine Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LOVERING RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lovering Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LOWELL CT": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lowell Court",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LUND RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lund Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "LUTHER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Luther Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "LYMAN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Lyman Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MABELLE AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Mabelle Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MACKLIN RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Macklin Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MADISON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Madison Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MAGOUN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Magoun Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MAIN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Main Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MALDEN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 14,
+          "street_name": "Malden Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MALVERN TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Malvern Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MAMMOLA WAY": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Mammola Way",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MANGLES ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Mangles Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MANNING ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Manning Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MAPLE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Maple Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MAPLE PARK AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Maple Park Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MARINE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Marine Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MARION ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Marion Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MARSHALL ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Marshall Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MARSTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Marston Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MARTIN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Martin Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MASON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Mason Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MASSACHUSETTS AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Massachusetts Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MAURICE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Maurice Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MAVERICK ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Maverick Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MAYBERRY AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Mayberry Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MAYNARD AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Maynard Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MCCALL ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "McCall Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MCCORMACK AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "McCormack Avenue",
+          "raw_status": "Public Road from Winslow Ave southerly to #99 McCormack",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 15,
+          "street_name": "McCormack Avenue",
+          "raw_status": "Private Way from #103 McCormack to end",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "MCDONALD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "McDonald Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MEDFORD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Medford Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MEECHAM ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Meecham Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "METCALF ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Metcalf Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "METROPOLITAN RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Metropolitan Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MIDDLESEX AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Middlesex Avenue",
+          "raw_status": "Public Road MassDOT",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MIDDLESEX FELLS PKWY": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Middlesex Fells Parkway",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MIDDLESEX FELLS RES": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Middlesex Fells Res",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MITCHELL AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Mitchell Avenue",
+          "raw_status": "Public Road from Trainer Ave to #92, 93 Mitchell Ave",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 15,
+          "street_name": "Mitchell Avenue",
+          "raw_status": "Private Way from Winslow Ave to Lila Ave",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "MONMOUTH AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Monmouth Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MONUMENT ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Monument Street",
+          "raw_status": "Public Road from High St to Arlington St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 15,
+          "street_name": "Monument Street",
+          "raw_status": "Private Way from Arlington St to Mystic River Reservation",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "MONUMENT TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 15,
+          "street_name": "Monument Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MORGAN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Morgan Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MORRISON ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Morrison Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MORTON AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Morton Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MURRAY HILL RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Murray Hill Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MURRAY ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Murray Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MYRTLE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Myrtle Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MYSTIC AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Mystic Avenue",
+          "raw_status": "Public Road MassDOT from Crescent St to Somerville",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "MYSTIC FELLS PKWY": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Mystic Fells Parkway",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MYSTIC RIVER RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Mystic River Road",
+          "raw_status": "Public Road DCR Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MYSTIC RIVER RESERV": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Mystic River Reserv",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MYSTIC ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Mystic Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "MYSTIC ST EXT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Mystic Street Ext",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "MYSTIC VALLEY PARKW": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Mystic Valley Parkw",
+          "raw_status": "Public Road DCR Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "NAOMI ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Naomi Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "NATHANIEL RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Nathaniel Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "NAVARRO CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Navarro Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "NEWBERN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Newbern Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "NEWCOMB ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Newcomb Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "NEWPORT AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Newport Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "NEWTON RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Newton Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "NINTH ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Ninth Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "NORTH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "North Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "NORTON AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Norton Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "NORWICH CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Norwich Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "OAK BLUFF": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Oak Bluff",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "OAK RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Oak Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "OAK RIDGE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Oak Ridge Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "OAKLAND PARK": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Oakland Park",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "OAKLAND ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Oakland Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "OAKLAND ST EXT": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 16,
+          "street_name": "Oakland Street Ext",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ORCHARD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Orchard Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "OSBORNE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Osborne Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "OSGOOD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Osgood Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "OTIS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Otis Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PACKARD AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Packard Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PALMER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Palmer Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PARIS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Paris Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PARK AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Park Avenue",
+          "raw_status": "Public Road from Fulton St to Palmer St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 17,
+          "street_name": "Park Avenue",
+          "raw_status": "Private Way from Doonan St to Highland Ter",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "PARK ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Park Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PARK ST CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Park Street Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PAUL RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Paul Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PEARL ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pearl Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PEARSON RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pearson Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PEMBROKE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pembroke Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PIEDMONT RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Piedmont Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PIERCE AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pierce Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PIGGOTT RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Piggott Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PILGRIM RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pilgrim Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PINERIDGE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pineridge Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PINERIDGE TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pineridge Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PINKERT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pinkert Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PINKHAM RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pinkham Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PITCHER AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pitcher Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PKWY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Parkway Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PLAYSTEAD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Playstead Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PLEASANT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pleasant Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "POND CIR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Pond Circle",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "POOLE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Poole Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PORTER RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Porter Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "POWDER HOUSE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Powder House Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "POWDER HOUSE RD EXT": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 17,
+          "street_name": "Powder House Road Ext",
+          "raw_status": "Private Way from Luther St northerly",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "POWDER HOUSE TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Powder House Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PRESCOTT ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Prescott Street",
+          "raw_status": "Public Road from Canal St to Mystic St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 18,
+          "street_name": "Prescott Street",
+          "raw_status": "Private Way from Mystic St easterly",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "PRESIDENTS LANDING": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Presidents Landing",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "PRINCETON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Princeton Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "PRISCILLA LN": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Priscilla Lane",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "QUINCY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Quincy Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "RADCLIFF ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Radcliff Street",
+          "raw_status": "Public Road from Yale St to Bowdoin St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 18,
+          "street_name": "Radcliff Street",
+          "raw_status": "Private Way from Bowdoin St to end",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "RALPH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Ralph Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "RAMSHEAD RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Ramshead Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RAND ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Rand Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RAVINE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Ravine Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "RAYMOND ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Raymond Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "REARDON RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Reardon Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "REGIS RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Regis Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RENFREW ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Renfrew Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "REVERE BEACH PKWY": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Revere Beach Parkway",
+          "raw_status": "Public Road DCR Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "REVERE PL": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Revere Place",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "REYNOLDS PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Reynolds Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RHINECLIFF STREE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Rhinecliff Stree",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RICE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Rice Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "RICHARDS ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Richards Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RIDGEWAY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Ridgeway Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RIPLEY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Ripley Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RITA DR": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Rita Drive",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RIVER S EDGE DR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "River's Edge Drive",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "RIVER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "River Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "RIVERSIDE AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Riverside Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROBERTS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 18,
+          "street_name": "Roberts Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROBISON RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Robison Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ROCK GLEN CIR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Rock Glen Circle",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROCK GLEN RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Rock Glen Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROCKHILL ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Rockhill Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ROCKWELL AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Rockwell Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROCKWOOD TER": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Rockwood Terrace",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROLAND ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Roland Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RONAELE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Ronaele Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ROOSEVELT CIR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Roosevelt Circle",
+          "raw_status": "Public Road MassDOT",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROOSEVELT RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Roosevelt Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROSINA ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Rosina Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "ROSS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Ross Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "ROYALL ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Royall Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "RURAL AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Rural Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "RUSSELL ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Russell Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SABLES CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Sables Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SAGAMORE AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Sagamore Avenue",
+          "raw_status": "Public Road from High Street to Ravine Road",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 19,
+          "street_name": "Sagamore Avenue",
+          "raw_status": "Private Way from Ravine Road to Mystic Valley Parkway",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "SAGAMORE PARK": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Sagamore Park",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SAINT CLARE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Saint Clare Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SAINT CLEMENTS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Saint Clements Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SAINT DENIS AVEN": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Saint Denis Aven",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SAINT FRANCIS STREE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Saint Francis Stree",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SAINT JAMES RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Saint James Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SAINT MARY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Saint Mary Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SALEM ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Salem Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SALTONSTALL RD": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Saltonstall Road",
+          "raw_status": "Public Road from Grace Rd to Grove St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 19,
+          "street_name": "Saltonstall Road",
+          "raw_status": "Private Way from Pine Ridge Rd to Grace Rd",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "SAMSON RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Samson Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SANGER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Sanger Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SARGENT RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Sargent Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SAUNDERS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 19,
+          "street_name": "Saunders Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SAVIN ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Savin Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SAWYER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sawyer Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SCHOFIELD SQ": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Schofield Square",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SCHOOLHOUSE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Schoolhouse Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SCOTT ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Scott Street",
+          "raw_status": "Public Road from Saunders St westerly to #11 Scott St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 20,
+          "street_name": "Scott Street",
+          "raw_status": "Private Way from end of acceptance to Bailey St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "SECOND ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Second Street",
+          "raw_status": "Public Road from Cradock Ave to Sydney St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 20,
+          "street_name": "Second Street",
+          "raw_status": "Private Way from Sydney St to end",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "SEVENTH ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Seventh Street",
+          "raw_status": "Public Road from Middlesex Ave easterly to #21-23 Seventh St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 20,
+          "street_name": "Seventh Street",
+          "raw_status": "Private Way from end of acceptance to Cradock Ave",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "SHAPLEY AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Shapley Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SHARON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sharon Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SHEPHARD RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Shephard Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SHERIDAN AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sheridan Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SHERMAN CT": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sherman Court",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SHERMAN PL": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sherman Place",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SHERMAN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sherman Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SHERWOOD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sherwood Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SHIP AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Ship Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SHIRLEY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Shirley Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SHORT ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Short Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SIMONDS CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Simonds Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SIXTH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sixth Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SMITH LN": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Smith Lane",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SMITH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Smith Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SOUTH BORDER RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "South Border Road",
+          "raw_status": "Public Road DCR Jurisdiction",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SOUTH ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "South Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SOUTH ST CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "South Street Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SPENCER RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Spencer Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SPRAGUE CT": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Sprague Court",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SPRING ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Spring Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SPRING ST EXT": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Spring Street Ext",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "STANLEY AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Stanley Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "STATION LANDING": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 20,
+          "street_name": "Station Landing",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "STEARNS AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Stearns Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "STERLING ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sterling Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "STEVENS ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Stevens Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "STICKNEY RD": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Stickney Road",
+          "raw_status": "Public Road from Samson Rd to Hutchins Rd",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 21,
+          "street_name": "Stickney Road",
+          "raw_status": "Private Way from Hutchins Rd to dead end",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "STOUGHTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Stoughton Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "STOWERS AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Stowers Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "STRATHMORE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Strathmore Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "STURGES ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sturges Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "STURTEVANT TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sturtevant Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SUFFOLK ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Suffolk Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SUMMER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Summer Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SUMMIT RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Summit Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SUMNER AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sumner Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SUNNYSIDE TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sunnyside Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SUNSET AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sunset Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SURREY ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Surrey Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        },
+        {
+          "page": 21,
+          "street_name": "Surrey Street",
+          "raw_status": "Private Way south of Malden St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "SWAN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Swan Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SYCAMORE AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sycamore Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "SYDNEY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sydney Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SYLVIA RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Sylvia Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "SYMMES ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 21,
+          "street_name": "Symmes Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "TAFT ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Taft Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "TAINTER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tainter Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TALBOT ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Talbot Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "TAMAR DR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tamar Drive",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TAYLOR ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Taylor Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TEELE CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Teele Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "TEMPLE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Temple Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TER RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Terrace Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TERRIER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Terrier Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "TESLA AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tesla Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TETON LN": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Teton Lane",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "THATCHER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Thatcher Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "THIRD ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Third Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "THOMAS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Thomas Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "THRESA AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Thresa Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "TONTINE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tontine Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TOURO AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Touro Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TRAINCROFT": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Traincroft",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TRAINCROFT NORTHWEST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Traincroft Northwest",
+          "raw_status": "Private Way northwest from 118 Traincroft to Badger Rd",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "TRAINER AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Trainer Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "TROUT AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Trout Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TUCKER ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tucker Street",
+          "raw_status": "Public Road off #797 Highland Ave",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 22,
+          "street_name": "Tucker Street",
+          "raw_status": "Private Way of #843 Highland Ave",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "TUFTS PARK": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tufts Park",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TUFTS SQ": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tufts Square",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TUFTS ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tufts Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TURRELL RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Turrell Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "TYLER AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 22,
+          "street_name": "Tyler Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "UNION ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Union Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "UNIVERSITY AVENU": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "University Avenu",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "UPLAND RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Upland Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "UPTON TER": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Upton Terrace",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "USHER RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Usher Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "VALLEY PARK ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Valley Park Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "VALLEY PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Valley Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "VALLEY RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Valley Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "VALLEY ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Valley Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "VASSAR ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Vassar Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "VERNON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Vernon Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "VIA MARINO": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Via Marino",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "VICTOR ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Victor Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "VINE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Vine Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "VISTA AVE": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Vista Avenue",
+          "raw_status": "Public Road from Fern Rd to Fells Ave",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 23,
+          "street_name": "Vista Avenue",
+          "raw_status": "Private Way from Fells Ave to end",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "WADDELL ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Waddell Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WAGNER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Wagner Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WALKER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Walker Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WALKLING CT": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Walkling Court",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WALNUT ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Walnut Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WALSH ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Walsh Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WALTER ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Walter Street",
+          "raw_status": "Public Road from Woodrow Ave to Englehutt Road",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 23,
+          "street_name": "Walter Street",
+          "raw_status": "Private Way from before Englehutt Rd to Brookside Pkwy",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "WAREHAM ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Wareham Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WARNER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Warner Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WARREN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Warren Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WASHINGTON PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 23,
+          "street_name": "Washington Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WASHINGTON SQ": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Washington Square",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WASHINGTON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Washington Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WASON ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wason Street",
+          "raw_status": "Public Road from Highland Ave to Fulton St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 24,
+          "street_name": "Wason Street",
+          "raw_status": "Private Way from Fulton St to Sturges St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "WATER ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Water Street",
+          "raw_status": "Public Road from Forest St to I-93",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 24,
+          "street_name": "Water Street",
+          "raw_status": "Private Way from Fulton St to Fountain St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "WATERVALE RD": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Watervale Road",
+          "raw_status": "Public Road Private Way From 113 Watervale Rd to 176 Fern Rd",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "WEBBER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Webber Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WEBSTER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Webster Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WEDGEMERE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wedgemere Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WELGATE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Welgate Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WELLESLEY ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wellesley Street",
+          "raw_status": "Public Road from Main St to Dartmouth St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 24,
+          "street_name": "Wellesley Street",
+          "raw_status": "Private Way from Dartmouth St to Colby St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "WELLINGTON RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wellington Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WEST DOVER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "West Dover Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WEST ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "West Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WESTVALE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Westvale Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WESTWOOD RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Westwood Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WHEELER AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wheeler Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WHEELWRIGHT RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wheelwright Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WHITMAN RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Whitman Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WHITNEY RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Whitney Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WHITTEMORE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Whittemore Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WHITTIER RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Whittier Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WHITTLE TER": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Whittle Terrace",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WHYTE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Whyte Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WICKLOW AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wicklow Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WILDWOOD RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wildwood Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WILLIAM PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "William Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WILLIAM ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "William Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WILLIARD AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Williard Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WILLIS AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Willis Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WILSON ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Wilson Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WINCHESTER CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 24,
+          "street_name": "Winchester Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WINCHESTER PL": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winchester Place",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WINCHESTER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winchester Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WINDSOR RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Windsor Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WINFORD WAY": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winford Way",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WINSLOW AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winslow Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WINTER HILL RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winter Hill Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WINTER ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winter Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WINTHROP CIR": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winthrop Circle",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WINTHROP CT": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winthrop Court",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WINTHROP PARK": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winthrop Park",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WINTHROP ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Winthrop Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WOBURN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woburn Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WOLCOTT PARK": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Wolcott Park",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WOLCOTT ST": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Wolcott Street",
+          "raw_status": "Public Road from High St to Wyman St to Austin St",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 25,
+          "street_name": "Wolcott Street",
+          "raw_status": "Private Way from Wyman St to Woburn St",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    },
+    "WOODBINE RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woodbine Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WOODLAND AVE": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woodland Avenue",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WOODLAND RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woodland Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        },
+        {
+          "page": 25,
+          "street_name": "Woodland Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WOODROW AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woodrow Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WOODRUFF AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woodruff Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WOODS EDGE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woods Edge Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WOODS RD": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woods Road",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WOODSIDE RD": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Woodside Road",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WORSTER ST": {
+      "ownership": "Private",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Worster Street",
+          "raw_status": "Private Way",
+          "kind": "Private"
+        }
+      ]
+    },
+    "WRIGHT AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Wright Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WRIGHTS POND BEACH ACCESS": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Wrights Pond Beach Access",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "WYMAN ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Wyman Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "YALE ST": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Yale Street",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "YEOMANS AVE": {
+      "ownership": "Public",
+      "rows": [
+        {
+          "page": 25,
+          "street_name": "Yeomans Avenue",
+          "raw_status": "Public Road",
+          "kind": "Public"
+        }
+      ]
+    },
+    "Z SCANS ROADWAYS STREETSLIST STREETLIST 2025 PDF": {
+      "ownership": "MixedOrPartial",
+      "rows": [
+        {
+          "page": 2,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "1 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 3,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "2 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 4,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "3 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 5,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "4 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 6,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "5 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 7,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "6 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 8,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "7 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 9,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "8 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 10,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "9 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 11,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "10 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 12,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "11 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 13,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "12 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 14,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "13 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 15,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "14 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 16,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "15 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 17,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "16 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 18,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "17 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 19,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "18 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 20,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "19 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 21,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "20 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 22,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "21 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 23,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "22 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 24,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "23 of 24",
+          "kind": "MixedOrPartial"
+        },
+        {
+          "page": 25,
+          "street_name": "Z:\\Scans\\Roadways\\_StreetsList\\_StreetList-2025.pdf",
+          "raw_status": "24 of 24",
+          "kind": "MixedOrPartial"
+        }
+      ]
+    }
+  }
+}

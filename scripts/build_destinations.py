@@ -67,7 +67,9 @@ def download_city(city):
             key = (label, str(row["POSTCODE"] or "")[:5])
             addresses[key].add(point)
             if row["BUILDING_NAME"]:
-                names.add((row["BUILDING_NAME"].strip().title(), label, *point))
+                bname = row["BUILDING_NAME"].strip().title()
+                if len(bname) >= 2 and any(ch.isalpha() for ch in bname):
+                    names.add((bname, label, *point))
         total += len(batch)
     if total != expected or not addresses:
         raise ValueError(f"Incomplete MassGIS snapshot for {city}: {total}/{expected}")

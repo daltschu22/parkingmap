@@ -34,7 +34,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-APP_VERSION = "2026-12-05-boston-brookline-revere-v1"
+APP_VERSION = "2026-12-06-no-permit-default-v1"
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"

@@ -646,6 +646,15 @@ a:focus-visible {
     font-weight: 800;
 }
 
+.evidence-control-symbol--permit-off {
+    width: 0.7rem;
+    height: 0.7rem;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: #475569;
+    border: 1.5px solid #cbd5e1;
+}
+
 .layer-state-note {
     color: var(--amber);
     font-style: normal;

@@ -1071,6 +1071,7 @@ function updateActiveLayerCount() {
         if (note) note.textContent = '';
         activeVisible++;
     }
+    if (document.getElementById('include-permit-offhours')?.checked) activeVisible++;
     if (document.getElementById('street-context')?.checked) activeVisible++;
     const label = document.getElementById('active-layer-count');
     if (label) label.textContent = `${activeVisible} on`;
@@ -1080,12 +1081,13 @@ function updateMapEvidenceKey() {
     const container = document.getElementById('map-evidence-key-items');
     const control = document.querySelector('.map-evidence-key');
     if (!container || !control) return;
+    const showPermitOff = Boolean(document.getElementById('include-permit-offhours')?.checked);
     container.innerHTML =
         '<span class="map-evidence-key-colors">' +
         '<span><i class="key-dot key-dot--meter"></i>Meter</span>' +
         '<span><i class="key-dot key-dot--free"></i>Time limit / Free</span>' +
         '<span><i class="key-dot key-dot--lot"></i>Lot</span>' +
-        '<span><i class="key-dot key-dot--sunday"></i>Permit off</span>' +
+        (showPermitOff ? '<span><i class="key-dot key-dot--sunday"></i>Permit off</span>' : '') +
         '</span>' +
         '<span class="map-evidence-key-row"><i class="visitor-section-key"></i>Approximate signed stretch</span>' +
         '<span class="map-evidence-key-row"><i class="visitor-reference-key"></i>Address or intersection reference</span>' +

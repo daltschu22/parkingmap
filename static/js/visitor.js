@@ -7,6 +7,7 @@ const visitorLabels = {
     sunday: 'Permit off'
 };
 let visitorFilter = 'all';
+let includePermitOffHours = false;
 let visitorChoices = [];
 let visitorListSize = 5;
 let visitorLoaded = false;
@@ -232,7 +233,8 @@ function visitorLayerVisible(key) {
     return key === 'public-facilities' && visitorFilter === 'lot';
 }
 
-function visitorMatches(option, local) {
+function visitorMatches(option, local, allowPermitOffHours = includePermitOffHours) {
+    if (option.kind === 'sunday' && !allowPermitOffHours) return false;
     return visitorFilter === 'all' ||
         option.kind === visitorFilter ||
         (visitorFilter === 'lot' && Boolean(option.facility)) ||
@@ -809,6 +811,21 @@ if (typeof document !== 'undefined') {
         });
 
         const params = new URLSearchParams(window.location.search);
+        const permitToggle = document.getElementById('include-permit-offhours');
+        includePermitOffHours = params.get('permit_offhours') === '1';
+        if (permitToggle) {
+            permitToggle.checked = includePermitOffHours;
+            permitToggle.addEventListener('change', () => {
+                includePermitOffHours = permitToggle.checked;
+                visitorListSize = 5;
+                const url = new URL(location.href);
+                if (includePermitOffHours) url.searchParams.set('permit_offhours', '1');
+                else url.searchParams.delete('permit_offhours');
+                history.replaceState(null, '', url);
+                renderVisitorChoices();
+                if (typeof updateMapEvidenceKey === 'function') updateMapEvidenceKey();
+            });
+        }
         const requestedFilter = params.get('filter');
         if (requestedFilter && document.querySelector(`[data-parking-filter="${requestedFilter}"]`)) {
             visitorFilter = requestedFilter;
@@ -853,7 +870,7 @@ if (typeof document !== 'undefined') {
             reqCity &&
             Number.isFinite(reqLat) &&
             Number.isFinite(reqLng) &&
-            reqLat > 42.3 && reqLat < 42.5 &&
+            reqLat > 42.22 && reqLat < 42.5 &&
             reqLng > -71.25 && reqLng < -70.95
         ) {
             focusDestination({ name: requested, city: reqCity, address: '', point: [reqLat, reqLng], kind: 'Destination' });
@@ -906,6 +923,7 @@ if (typeof module !== 'undefined' && module.exports) {
         noSundayMeterFee,
         noMeterFee,
         visitorEligible,
+        visitorMatches,
         stayWarnings,
         mapRule,
         sundayNote

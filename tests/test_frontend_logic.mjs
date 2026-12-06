@@ -193,4 +193,8 @@ test('Brookline overnight ban, Boston tow-away, and Revere multi-window permit s
     assert.equal(visitor.visitorEligible(revereDouble, arrival.parseArrival('2026-06-16T09:00')), false);
     assert.equal(visitor.visitorEligible(revereDouble, arrival.parseArrival('2026-06-16T14:00')), true);
     assert.equal(visitor.visitorEligible(revereDouble, arrival.parseArrival('2026-11-26T09:00')), true); // Holiday
+    // Off-hours resident-permit streets are filtered out by default unless opted in.
+    assert.equal(visitor.visitorMatches(revereDouble, arrival.parseArrival('2026-06-16T14:00')), false);
+    assert.equal(visitor.visitorMatches(revereDouble, arrival.parseArrival('2026-06-16T14:00'), true), true);
+    assert.equal(visitor.visitorMatches(brooklineMeter, arrival.parseArrival('2026-06-16T14:00')), true);
 });

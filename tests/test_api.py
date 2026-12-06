@@ -17,8 +17,17 @@ def test_health_is_lightweight_and_hardened():
     assert response.json() == {"status": "ok", "app_version": APP_VERSION}
     assert response.headers["x-content-type-options"] == "nosniff"
     assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["cross-origin-resource-policy"] == "same-origin"
     assert "geolocation=(self)" in response.headers["permissions-policy"]
     assert "default-src 'self'" in response.headers["content-security-policy"]
+    assert "base-uri 'none'" in response.headers["content-security-policy"]
+    assert "form-action 'self'" in response.headers["content-security-policy"]
+    assert "strict-transport-security" not in response.headers
+
+    https_response = client.get("/api/health", headers={"X-Forwarded-Proto": "https"})
+    assert https_response.headers["strict-transport-security"] == (
+        "max-age=31536000; includeSubDomains"
+    )
 
     head_response = client.head("/api/health")
     assert head_response.status_code == 200

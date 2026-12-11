@@ -42,14 +42,14 @@ def load_jsonl(path: Path) -> list[dict]:
 
 def normalize_text(value: str | None) -> str:
     text = str(value or "").upper()
-    text = text.replace("0", "O")
     text = re.sub(r"[^A-Z0-9:.' -]+", " ", text)
     text = re.sub(r"\s+", " ", text)
     return text.strip()
 
 
 def compact_text(value: str | None) -> str:
-    return re.sub(r"[^A-Z0-9]+", "", normalize_text(value))
+    # Correct OCR substitutions for keyword matching only. Times need their digits.
+    return re.sub(r"[^A-Z0-9]+", "", normalize_text(value)).replace("0", "O")
 
 
 def row_id(row: dict, prefix: str) -> str:

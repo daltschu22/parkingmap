@@ -39,6 +39,7 @@ const COLORS = {
 
 let allStreetsLayer = null;
 let streetLoad = null;
+let pendingStreetBbox = null;
 let streetsLoadedBounds = null;
 let streetsLoadSeq = 0;
 let meterEvidenceLayer = null;
@@ -128,6 +129,7 @@ function setPanelExpanded(expanded) {
     const toggle = document.getElementById('sheet-toggle');
     if (!panel) return;
     if (!expanded && isMobile()) {
+        setSuggestionsOpen(false);
         const editor = document.getElementById('arrival-editor');
         if (document.activeElement?.closest('#sidebar-body, #arrival-form')) toggle.focus({preventScroll: true});
         editor.open = false;
@@ -283,24 +285,9 @@ function setBaseLayer(layerName) {
 
 const CAMBRIDGE_BOUNDS = L.latLngBounds([42.350, -71.165], [42.406, -71.060]);
 
-function inWindow(minute, [start, end]) {
-    return start < end ? minute >= start && minute < end : minute >= start || minute < end;
-}
-
-function isPermitScheduleActive(schedule, local) {
-    if (!schedule) return true;
-    if (schedule.holidays_excluded && local.holiday) return false;
-    if (Array.isArray(schedule.days) && !schedule.days.includes(local.day)) return false;
-    if (Array.isArray(schedule.windows) && schedule.windows.length) {
-        return schedule.windows.some(win => inWindow(local.minute, win));
-    }
-    if (Array.isArray(schedule.window) && !inWindow(local.minute, schedule.window)) return false;
-    return true;
-}
-
 function isStreetPermitSuspended(properties, local) {
     if (properties.PERMIT_SCHEDULE) {
-        return !isPermitScheduleActive(properties.PERMIT_SCHEDULE, local);
+        return !_isPermitScheduleActive(properties.PERMIT_SCHEDULE, local);
     }
     if (!properties.SUNDAY_PERMIT_EXCEPTION) return false;
     const isSomerville = String(properties.MUNICIPALITY || '').trim().toLowerCase() === 'somerville';
@@ -458,7 +445,7 @@ function getAtGlanceAnswer(properties = {}) {
     const displayStatus = getFeatureDisplayStatus(properties);
     const local = arrivalClock();
 
-    if (properties.PERMIT_SCHEDULE && !isPermitScheduleActive(properties.PERMIT_SCHEDULE, local)) {
+    if (properties.PERMIT_SCHEDULE && !_isPermitScheduleActive(properties.PERMIT_SCHEDULE, local)) {
         const why = local.holiday && properties.PERMIT_SCHEDULE.holidays_excluded
             ? `on ${local.holiday}`
             : (local.day === 0 ? 'on the selected Sunday' : 'at the selected arrival time');
@@ -712,14 +699,24 @@ function showMeterDetails(properties = {}, expand = true) {
     const status = properties.STATUS || 'Unknown';
     const active = isActiveMeter(properties);
     const local = arrivalClock();
-    const feeWaived = noMeterFee({
+    const option = {
         kind: 'meter',
         city,
+        closures: properties.CLOSURES,
+        permit_window: properties.PERMIT_WINDOW,
+        limit_warning: properties.LIMIT_WARNING,
+        max_minutes: properties.MAX_MINUTES,
         meter_schedule: properties.PAYMENT_SCHEDULE,
         free_sunday: properties.FREE_SUNDAY !== false,
         free_holidays: true
-    }, local);
-    const street = properties.MATCHED_STREET || properties.NEAREST_STREET || properties.STNAME || city;
+    };
+    const restriction = restrictionAt(option, local);
+    const feeWaived = !restriction && noMeterFee(option, local);
+    const warnings = restriction ? [] : stayWarnings(option, local, stayMinutes()).warnings;
+    const title = restriction ? restriction + ' at arrival' : !active ? status
+        : feeWaived ? 'No meter fee at arrival' : 'Meter is in service';
+    const nearest = properties.MATCHED_STREET || properties.NEAREST_STREET;
+    const street = properties.STNAME || nearest || city;
     const matchDistance = Number(properties.MATCH_DISTANCE_METERS);
     const sourceLinks = {
         Cambridge: ['Cambridge GIS traffic data', 'https://github.com/cambridgegis/cambridgegis_data/tree/main/Traffic'],
@@ -727,7 +724,7 @@ function showMeterDetails(properties = {}, expand = true) {
         Boston: ['City of Boston BTD Parking Meters', 'https://www.boston.gov/departments/parking-clerk/how-use-parking-meters']
     };
     const [sourceLabel, fallbackSourceUrl] = sourceLinks[city] || ['Municipal GIS', ''];
-    const rateDisplay = feeWaived
+    const rateDisplay = restriction ? 'See restriction' : feeWaived
         ? 'No fee at arrival'
         : (properties.RATE ? formatMeterRate(properties.RATE) : (city === 'Boston' ? '$1.25–$3.75/hr (by zone)' : 'Check meter'));
     const rows = [
@@ -737,19 +734,20 @@ function showMeterDetails(properties = {}, expand = true) {
         ['Payment zone', properties.PAY_BY_PHONE_ZONE],
         ['Policy / tariff', properties.RATE_DESC || properties.PAY_POLICY],
         ['Source last edited', formatDate(properties.LAST_EDITED_DATE)],
-        ['Nearest street match', Number.isFinite(matchDistance) ? `${street} · ${matchDistance.toFixed(1)} m (approximate)` : street],
+        ['Nearest street match', nearest && Number.isFinite(matchDistance) ? `${nearest} · ${matchDistance.toFixed(1)} m (approximate)` : nearest],
         ['Source', sourceLabel, properties.SOURCE_URL || fallbackSourceUrl]
     ];
     const extraNote = city === 'Brookline'
         ? ' Brookline prohibits street parking >1 hr between 2:00 AM and 6:00 AM every night.'
         : (properties.TOW_AWAY ? ` Tow-away enforced ${properties.TOW_AWAY}.` : '');
     container.innerHTML = `
-        <article class="parking-answer parking-answer--${active ? 'allowed' : 'caution'}">
+        <article class="parking-answer parking-answer--${restriction ? 'restricted' : 'caution'}">
             <p class="answer-eyebrow">Mapped meter space</p>
             <p class="answer-location">${escapeHtml(street)} · ${escapeHtml(city)}</p>
-            <h3 class="answer-title">${escapeHtml(active ? (feeWaived ? 'No meter fee at arrival' : 'Meter is in service') : status)}</h3>
+            <h3 class="answer-title">${escapeHtml(title)}</h3>
+            ${warnings.map(w => `<p class="stay-warning">${escapeHtml(w)}</p>`).join('')}
             <p class="answer-summary">This marker represents a specific meter space, not the whole street. Confirm the meter display and curb signs.${escapeHtml(extraNote)}</p>
-            ${renderFacts([['Hours', properties.OPERATION_HOURS || 'Check meter'], ['Rate', rateDisplay], ['Posted maximum', properties.MAX_TIME || 'Check meter']])}
+            ${renderFacts([['Hours', properties.OPERATION_HOURS || 'Check meter'], ['Rate', rateDisplay], ['Posted maximum', properties.LIMIT_WARNING ? 'Conflicting limits' : properties.MAX_TIME || 'Check meter']])}
             <p class="answer-freshness">Availability and meter status are not live.</p>
         </article>
         <details class="answer-details"><summary>Meter details</summary><div class="answer-detail-body">${renderDetailRows(rows)}</div></details>`;
@@ -789,36 +787,9 @@ function showFacilityDetails(feature = {}) {
         openParkingOption(matched, false);
         return;
     }
-    const coordinates = feature.geometry?.coordinates || [];
-    const longitude = Number(coordinates[0]);
-    const latitude = Number(coordinates[1]);
-    if (typeof openParkingOption === 'function' && Number.isFinite(latitude) && Number.isFinite(longitude)) {
-        openParkingOption({
-            kind: (properties.PARKING_REGULATIONS || '').startsWith('0-3 hours free;') ? 'free' : 'lot',
-            name: properties.NAME || 'Public parking facility',
-            city: properties.MUNICIPALITY || '',
-            point: [latitude, longitude],
-            where: properties.ADDRESS || properties.FACILITY_TYPE || '',
-            rule: properties.PARKING_REGULATIONS || properties.PUBLIC_ACCESS || 'Check posted facility rules before parking.',
-            facility: properties.FACILITY_ID || 'facility',
-            facility_type: properties.FACILITY_TYPE,
-            ownership_type: properties.OWNERSHIP_TYPE,
-            operator: properties.OPERATOR,
-            total_spaces: properties.TOTAL_SPACES,
-            accessible_parking: properties.ACCESSIBLE_PARKING,
-            ev_charging: properties.EV_CHARGING,
-            snow_emergency: properties.SNOW_EMERGENCY_PARKING,
-            restrictions: ['No', 'None', 'N/A', ''].includes(properties.SPECIAL_RESTRICTIONS) ? null : properties.SPECIAL_RESTRICTIONS,
-            access: properties.PUBLIC_ACCESS,
-            source: properties.DETAILS_URL || properties.SOURCE_URL,
-            citation: properties.SOURCE_TITLE || 'Official details'
-        }, false);
-        return;
-    }
-    detailRequestVersion++;
-    selectedStreetLayer = null;
-    refreshSelectionStyles();
-    showSelectionPanel();
+    setAppStatus(visitorLoaded ? 'Visitor rules are unavailable for this facility.' :
+        'Facility rules are still loading. Please retry shortly.', true);
+    if (isMobile()) setPanelExpanded(true);
 }
 
 async function openSegment(id, key) {
@@ -871,6 +842,8 @@ function loadStreets(targetBounds = null) {
         padded.getEast().toFixed(5),
         padded.getNorth().toFixed(5)
     ].join(',');
+    if (streetLoad && pendingStreetBbox === bboxParam) return streetLoad;
+    pendingStreetBbox = bboxParam;
     const seq = ++streetsLoadSeq;
     const selectedId = selectedStreetLayer?.feature?.id || null;
     streetLoad = fetchJson(`/api/streets?view=map&bbox=${bboxParam}`).then(data => {
@@ -1149,12 +1122,15 @@ function searchBounds(result) {
 }
 
 async function focusSearchResult(result, recenter = true) {
+    const version = searchRequestVersion;
+    setSuggestionsOpen(false);
     const resultBounds = searchBounds(result);
     if (recenter) map.fitBounds(resultBounds, { padding: [55, 55], maxZoom: 17 });
     const key = `${result.municipality}:${result.name}`.toUpperCase();
     searchResultStreetKeys.clear();
     searchResultStreetKeys.add(key);
     await loadStreets(resultBounds);
+    if (version !== searchRequestVersion) return;
     if (result.segment_ids.length === 1) {
         void openSegment(result.segment_ids[0], key);
     } else {
@@ -1176,31 +1152,26 @@ async function focusSearchResult(result, recenter = true) {
         showSelectionPanel(true, recenter);
         refreshTimedDetail = () => focusSearchResult(result, false);
     }
-    const searchResults = document.getElementById('search-results');
-    if (searchResults) searchResults.hidden = true;
 }
 
-function renderSearchResults(results) {
+function renderSearchResults(results, includeSingle = false) {
     const container = document.getElementById('search-results');
     if (!container) return;
-    if (results.length <= 1) {
-        container.hidden = true;
-        container.replaceChildren();
-        return;
-    }
+    if (!results.length || (!includeSingle && results.length === 1)) return setSuggestionsOpen(false);
     container.innerHTML = results.slice(0, 8).map((result, index) => {
         return `<button type="button" class="search-result-button" data-result-index="${index}">
             <span><span class="search-result-name">${escapeHtml(result.name)}</span><span class="search-result-city">${escapeHtml(result.municipality)}</span></span>
             <span class="search-result-count">${result.segment_ids.length} segment${result.segment_ids.length === 1 ? '' : 's'}</span>
         </button>`;
     }).join('');
-    container.hidden = false;
+    setSuggestionsOpen(true);
     container.querySelectorAll('[data-result-index]').forEach((button) => {
         button.addEventListener('click', () => focusSearchResult(results[Number(button.dataset.resultIndex)]));
     });
 }
 
 async function searchStreets(query, fromDestination = false) {
+    setSuggestionsOpen(false);
     const requestVersion = ++searchRequestVersion;
     const signal = nextSearchSignal();
     try {
@@ -1273,13 +1244,9 @@ function clearSearch({ resetView = true } = {}) {
     clearStreetSelection();
     const input = document.getElementById('search-input');
     const clearButton = document.getElementById('clear-search-btn');
-    const results = document.getElementById('search-results');
     if (input) input.value = '';
     if (clearButton) clearButton.hidden = true;
-    if (results) {
-        results.hidden = true;
-        results.replaceChildren();
-    }
+    setSuggestionsOpen(false);
     refreshSelectionStyles();
     if (resetView) map.setView(DEFAULT_MAP_VIEW.center, DEFAULT_MAP_VIEW.zoom);
 }
@@ -1342,8 +1309,7 @@ function setupControls() {
         searchRequestVersion++;
         abortActiveSearch();
         if (clearButton) clearButton.hidden = !input.value;
-        if (typeof scheduleAutocomplete === 'function') scheduleAutocomplete(input.value);
-        else document.getElementById('search-results').hidden = true;
+        scheduleAutocomplete(input.value);
     });
     input?.addEventListener('keydown', (event) => {
         if (event.isComposing || event.keyCode === 229) return;

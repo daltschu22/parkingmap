@@ -5,6 +5,7 @@ Parking Map - Interactive street parking-rule visualization.
 from contextlib import asynccontextmanager
 import hashlib
 import json
+import logging
 import os
 import re
 import threading
@@ -15,8 +16,11 @@ from typing import Literal
 from destinations import search_destinations
 from street_names import normalize_street_name as _normalize_street_name
 from visitor_parking import (
+    BROOKLINE_OVERNIGHT,
     boston_options,
     boston_pay_policy_schedule,
+    boston_tow_away_closures,
+    brookline_limit_warning,
     brookline_options,
     cambridge_options,
     facility_options,
@@ -24,6 +28,7 @@ from visitor_parking import (
     medford_sunday_options,
     medford_sunday_rule,
     meter_schedule,
+    parse_max_minutes,
     revere_options,
     somerville_options,
 )
@@ -58,9 +63,9 @@ STATIC_VERSION = _compute_static_version()
 def _warm_caches_background() -> None:
     try:
         _visitor_options()
-        _encoded_map_streets()
+        _map_street_features_indexed()
     except Exception:
-        pass
+        logging.getLogger(__name__).exception("Parking data warmup failed")
 
 
 @asynccontextmanager
@@ -193,7 +198,9 @@ async def add_response_headers(request: Request, call_next):
         "connect-src 'self'; object-src 'none'; base-uri 'none'; "
         "form-action 'self'; frame-ancestors 'none'"
     )
-    if request.url.path.startswith("/api/"):
+    if response.status_code >= 400 or request.url.path in {"/api/health", "/api/version"}:
+        response.headers["Cache-Control"] = "no-store"
+    elif request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = (
             "public, max-age=300, stale-while-revalidate=3600"
         )
@@ -509,12 +516,12 @@ def load_cambridge_meter_spaces():
     global _cambridge_meter_spaces_cache
     if _cambridge_meter_spaces_cache is None:
         if CAMBRIDGE_METER_SPACES_PATH.exists():
-            _cambridge_meter_spaces_cache = json.loads(
-                CAMBRIDGE_METER_SPACES_PATH.read_text()
-            )
-            for feature in _cambridge_meter_spaces_cache["features"]:
+            meters = json.loads(CAMBRIDGE_METER_SPACES_PATH.read_text())
+            for feature in meters["features"]:
                 props = feature["properties"]
                 props["PAYMENT_SCHEDULE"] = meter_schedule(props.get("OPERATION_HOURS"))
+                props["MAX_MINUTES"] = parse_max_minutes(props.get("MAX_TIME"))
+            _cambridge_meter_spaces_cache = meters
         else:
             _cambridge_meter_spaces_cache = {
                 "type": "FeatureCollection",
@@ -688,10 +695,14 @@ def load_brookline_meters():
     global _brookline_meters_cache
     if _brookline_meters_cache is None:
         if BROOKLINE_METERS_PATH.exists():
-            _brookline_meters_cache = json.loads(BROOKLINE_METERS_PATH.read_text())
-            for feature in _brookline_meters_cache["features"]:
+            meters = json.loads(BROOKLINE_METERS_PATH.read_text())
+            for feature in meters["features"]:
                 props = feature["properties"]
                 props["PAYMENT_SCHEDULE"] = meter_schedule(props.get("OPERATION_HOURS"))
+                props["LIMIT_WARNING"] = brookline_limit_warning(props)
+                props["MAX_MINUTES"] = None if props["LIMIT_WARNING"] else parse_max_minutes(props.get("MAX_TIME"))
+                props["PERMIT_WINDOW"] = BROOKLINE_OVERNIGHT
+            _brookline_meters_cache = meters
         else:
             _brookline_meters_cache = {"type": "FeatureCollection", "features": []}
     return _brookline_meters_cache
@@ -733,12 +744,15 @@ def load_boston_meters():
     global _boston_meters_cache
     if _boston_meters_cache is None:
         if BOSTON_METERS_PATH.exists():
-            _boston_meters_cache = json.loads(BOSTON_METERS_PATH.read_text())
-            for feature in _boston_meters_cache["features"]:
+            meters = json.loads(BOSTON_METERS_PATH.read_text())
+            for feature in meters["features"]:
                 props = feature["properties"]
-                sched, _max_m, free_sun = boston_pay_policy_schedule(props.get("PAY_POLICY"))
+                sched, max_m, free_sun = boston_pay_policy_schedule(props.get("PAY_POLICY"))
                 props["PAYMENT_SCHEDULE"] = sched
+                props["MAX_MINUTES"] = max_m
+                props["CLOSURES"] = boston_tow_away_closures(props.get("TOW_AWAY"))
                 props["FREE_SUNDAY"] = free_sun
+            _boston_meters_cache = meters
         else:
             _boston_meters_cache = {"type": "FeatureCollection", "features": []}
     return _boston_meters_cache

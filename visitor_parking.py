@@ -45,6 +45,7 @@ def _fix_known_time_typos(text: str) -> str:
 
 def daily_hours(rule: str) -> dict:
     cleaned = _fix_known_time_typos(rule or "")
+    cleaned = re.sub(r"\b(?:12\s*)?noon\b", "12pm", cleaned, flags=re.I)
     result = {}
     for match in SPAN_FLEX.finditer(cleaned):
         prefix = cleaned[: match.start()]
@@ -52,8 +53,11 @@ def daily_hours(rule: str) -> dict:
             result["permit_window"] = time_window(match)
         elif "visitor_window" not in result:
             result["visitor_window"] = time_window(match)
-    if re.search(r"\bmon(?:day)?\s*[-–]\s*fri(?:day)?\b", cleaned, re.I) and "visitor_window" in result:
+    days = re.search(r"\bmon(?:day)?\s*[-–]\s*(fri(?:day)?|sat(?:urday)?)\b", cleaned, re.I)
+    if days and "visitor_window" in result:
         result["visitor_days"] = [1, 2, 3, 4, 5]
+        if days[1].lower().startswith("sat"):
+            result["visitor_days"].append(6)
         return result
     # Preserve other day-qualified schedules in the original text.
     if re.search(r"\b(?:mon|tue|wed|thu|fri|sat|sun)", cleaned, re.I):
@@ -572,7 +576,10 @@ def boston_options(features, source):
             continue
         lon, lat = feature["geometry"]["coordinates"][:2]
         key = (
-            props.get("MATCHED_SEGMENT_ID") or f"{props.get('STNAME')}|{props.get('BLOCK')}",
+            # A nearby centerline may be a crossing street or a tunnel.
+            props.get("STNAME"),
+            props.get("BLOCK"),
+            props.get("MATCHED_SEGMENT_ID") or props["SPACE_ID"],
             props.get("SIDE_OF_STREET") or "",
             props.get("PAY_POLICY") or "",
             props.get("TOW_AWAY") or "",
@@ -585,7 +592,8 @@ def boston_options(features, source):
         avg_lat = round(sum(item[1] for item in items) / count, 6)
         avg_lon = round(sum(item[2] for item in items) / count, 6)
         side = _DIR_LABELS.get((props.get("SIDE_OF_STREET") or "").upper(), "")
-        zone = props.get("PAY_BY_PHONE_ZONE")
+        zones = {item.get("PAY_BY_PHONE_ZONE") for item, _, _ in items}
+        zone = zones.pop() if len(zones) == 1 else None
         where_parts = [side] if side else []
         where_parts.append(
             f"{count} meters on this block" if count > 1 else f"Meter {props['SPACE_ID']}"
@@ -607,7 +615,7 @@ def boston_options(features, source):
             extra["restrictions"] = f"Tow-away zone: {props['TOW_AWAY']}."
         yield dict(
             kind="meter",
-            name=props.get("MATCHED_STREET") or props.get("STNAME") or "Boston meter",
+            name=props.get("STNAME") or props.get("MATCHED_STREET") or "Boston meter",
             city="Boston",
             point=[avg_lat, avg_lon],
             where=" · ".join(where_parts),
@@ -621,6 +629,21 @@ def boston_options(features, source):
         )
 
 
+BROOKLINE_OVERNIGHT = [120, 360]
+
+
+def brookline_limit_warning(props: dict) -> str | None:
+    """Keep conflicting GIS limits visible without choosing a winner."""
+    numeric = parse_max_minutes(props.get("MAX_TIME"))
+    description = parse_max_minutes(props.get("RATE_DESC"))
+    if numeric and description and numeric != description:
+        return (
+            f"Conflicting GIS limits ({description / 60:g} hr and {numeric / 60:g} hr). "
+            "Check the posted maximum before parking."
+        )
+    return None
+
+
 def brookline_options(features, source):
     """Aggregate active public Brookline meters by block and tariff."""
     groups: dict[tuple, list[tuple[dict, float, float]]] = defaultdict(list)
@@ -631,7 +654,11 @@ def brookline_options(features, source):
         lon, lat = feature["geometry"]["coordinates"][:2]
         key = (
             props.get("MATCHED_SEGMENT_ID") or props.get("BLOCK") or props["SPACE_ID"],
-            props.get("RATE_DESC") or props.get("OPERATION_HOURS") or "",
+            props.get("BLOCK"),
+            props.get("RATE_DESC"),
+            props.get("OPERATION_HOURS"),
+            props.get("MAX_TIME"),
+            props.get("RATE"),
         )
         groups[key].append((props, lat, lon))
 
@@ -645,7 +672,9 @@ def brookline_options(features, source):
             if count > 1
             else f"Meter {props['SPACE_ID']}"
         )
-        max_min = parse_max_minutes(props.get("MAX_TIME"))
+        limit_warning = brookline_limit_warning(props)
+        maximum = None if limit_warning else props.get("MAX_TIME")
+        max_min = parse_max_minutes(maximum)
         m_sched = meter_schedule(props.get("OPERATION_HOURS"))
         yield dict(
             kind="meter",
@@ -655,14 +684,15 @@ def brookline_options(features, source):
             where=where,
             space_count=count,
             rule=" · ".join(
-                str(v) for v in (props.get("MAX_TIME"), props.get("OPERATION_HOURS")) if v
+                str(v) for v in (maximum, props.get("OPERATION_HOURS")) if v
             ),
-            rate=props.get("RATE") or "2.00",
+            **({"limit_warning": limit_warning} if limit_warning else {}),
+            rate=props.get("RATE"),
             meter_schedule=m_sched,
             free_sunday=True,
             free_holidays=True,
             # Brookline prohibits street parking >1 hr between 2:00 AM and 6:00 AM every night.
-            permit_window=[120, 360],
+            permit_window=BROOKLINE_OVERNIGHT,
             restrictions="Townwide overnight street parking ban: no parking >1 hr 2:00 AM–6:00 AM.",
             **({"max_minutes": max_min} if max_min is not None else {}),
             source=source,
@@ -672,7 +702,6 @@ def brookline_options(features, source):
 
 def revere_options(streets, source):
     """Yield Revere visitor options for blocks with scheduled-only resident permits."""
-    seen = set()
     for feature in streets:
         props = feature["properties"]
         if props.get("PARKING_ACCESS") != "resident_permit_time_restricted":
@@ -682,23 +711,23 @@ def revere_options(streets, source):
             continue
         name = props.get("STNAME") or ""
         label = props.get("REVERE_RESTRICTION_LABEL") or ""
-        key = (name.upper(), label)
-        if not name or key in seen:
+        if not name:
             continue
         geom = feature["geometry"]
         line = geom["coordinates"][0] if geom["type"] == "MultiLineString" else geom["coordinates"]
         a, b = line[(len(line) - 1) // 2], line[len(line) // 2]
         point = [round((a[i] + b[i]) / 2, 6) for i in (1, 0)]
-        seen.add(key)
         from_to = " to ".join(t for t in (props.get("FROM_STREET"), props.get("TO_STREET")) if t)
+        location = " · ".join(t for t in (from_to, props.get("REVERE_COMMENTS")) if t)
         yield dict(
             kind="sunday",
             name=name,
             city="Revere",
+            segment_id=f"revere:{props['REVERE_OBJECTID']}",
             point=point,
             anchor=name,
-            anchor_type="street",
-            where=f"{from_to} · check posted signs" if from_to else "Street reference · check posted signs",
+            anchor_type="block",
+            where=f"{location or 'Block reference'} · check posted signs",
             rule=f"Resident permit required {label}",
             permit_schedule=schedule,
             free_holidays=bool(schedule.get("holidays_excluded")),
@@ -720,6 +749,18 @@ def facility_options(features):
         m_sched, free_sun, free_hol = facility_meter_schedule(p["MUNICIPALITY"], regs)
         max_min = parse_max_minutes(regs)
         extra: dict = {}
+        if p["MUNICIPALITY"] == "Cambridge" and m_sched:
+            # Read the maximum following each published payment window.
+            spans = list(SPAN_FLEX.finditer(regs))
+            if len(spans) > 1:
+                max_min = None
+                limits = []
+                for span in spans:
+                    limit = parse_max_minutes(regs[span.end():].split(";", 1)[0])
+                    if limit:
+                        limits.append({"window": time_window(span), "max_minutes": limit})
+                if len(limits) == len(spans):
+                    extra["stay_limits"] = limits
         if p["MUNICIPALITY"] == "Somerville":
             extra.update(daily_hours(regs))
         if m_sched:
@@ -732,6 +773,7 @@ def facility_options(features):
             extra["max_minutes"] = max_min
         if free:
             extra["free_minutes"] = 180
+            extra["reset_minute"] = 300
         extra.update(closure_hours(special))
 
         yield dict(

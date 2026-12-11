@@ -1242,7 +1242,7 @@ a:focus-visible {
 #arrival-editor { flex: 1 1 auto; min-width: 0; }
 #arrival-editor summary { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; cursor: pointer; font-size: .8rem; color: var(--muted); }
 #arrival-label { color: var(--ink); }
-.holiday-pill {
+.holiday-pill:not([hidden]) {
     display: inline-block;
     padding: 0.1rem 0.4rem;
     border-radius: 999px;
@@ -1280,3 +1280,10 @@ a:focus-visible {
 #arrival-form input { width: 100%; color-scheme: dark; }
 #arrival-form button { cursor: pointer; }
 #arrival-form [type=submit] { background: #075985; color: white; }
+
+/* Keep arrival actions reachable on short screens and with the keyboard open. */
+@media (max-width: 860px) and (max-height: 580px) {
+    .sidebar:not(.sheet-collapsed) { overflow-y: auto; }
+    .sidebar:not(.sheet-collapsed) > * { flex-shrink: 0; }
+    .sidebar:not(.sheet-collapsed) .sidebar-body { flex: none; }
+}

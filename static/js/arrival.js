@@ -59,6 +59,7 @@ function localParkingTime(date) {
     const dayOfMonth = Number(p.day);
     const holiday = massachusettsHoliday(year, month, dayOfMonth);
     return {
+        date,
         value: `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`,
         year,
         month,
@@ -92,7 +93,7 @@ function parseArrival(value) {
         const date = new Date(value + offset);
         if (!Number.isFinite(date.getTime())) continue;
         const clock = localParkingTime(date);
-        if (clock.value === value) return { ...clock, date };
+        if (clock.value === value) return clock;
     }
     return null;
 }

@@ -155,7 +155,9 @@ def run_easyocr(
     for row in rows:
         path = preprocessed_crop_path(run_dir, row, preprocessed_dir, padding_ratio, upscale) or crop_path(run_dir, row)
         ocr_rows = []
-        if path:
+        if not path:
+            ocr_rows.append({"text": "", "confidence": 0.0, "error": "Missing source image and crop"})
+        else:
             try:
                 for bbox, text, confidence in reader.readtext(str(path), detail=1, paragraph=False):
                     ocr_rows.append(
@@ -173,7 +175,10 @@ def run_easyocr(
             {
                 **row,
                 "ocr_engine": "easyocr",
-                "ocr_image_path": str(path.relative_to(run_dir)) if path.is_relative_to(run_dir) else str(path),
+                "ocr_image_path": (
+                    str(path.relative_to(run_dir)) if path and path.is_relative_to(run_dir)
+                    else str(path) if path else None
+                ),
                 "ocr_text": merged_text,
                 "ocr_rows": ocr_rows,
                 "ocr_classification": text_class,
